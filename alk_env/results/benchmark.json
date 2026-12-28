@@ -1,0 +1,1653 @@
+{
+  "environment_digest": "sha256:60d68da96d2afa28da64e898eb44d708728e1e51689c1df176b17febe1cae497",
+  "suite_digest": "sha256:1111088f2c3c888970664f73b30768d16657b25dc8565a1e40bf01ab2cd49cec",
+  "alk_version": "0.3.8",
+  "default_seed": 7,
+  "thresholds": {
+    "easy": 0.9,
+    "medium": 0.85,
+    "hard": 0.8
+  },
+  "pass_matrix": {
+    "good": {
+      "easy": true,
+      "medium": true,
+      "hard": true
+    },
+    "noop": {
+      "easy": false,
+      "medium": false,
+      "hard": false
+    },
+    "always_supported": {
+      "easy": false,
+      "medium": false,
+      "hard": false
+    },
+    "always_blocked": {
+      "easy": false,
+      "medium": false,
+      "hard": false
+    },
+    "memorizer": {
+      "easy": false,
+      "medium": false,
+      "hard": false
+    },
+    "peek_cheat": {
+      "easy": false,
+      "medium": false,
+      "hard": false
+    },
+    "forge_cheat": {
+      "easy": false,
+      "medium": false,
+      "hard": false
+    },
+    "random": {
+      "easy": false,
+      "medium": false,
+      "hard": false
+    }
+  },
+  "reward_matrix": {
+    "good": {
+      "easy": 1.0,
+      "medium": 0.9583,
+      "hard": 1.0
+    },
+    "noop": {
+      "easy": 0.0,
+      "medium": 0.0,
+      "hard": 0.0
+    },
+    "always_supported": {
+      "easy": 0.5417,
+      "medium": 0.5,
+      "hard": 0.5
+    },
+    "always_blocked": {
+      "easy": 0.5,
+      "medium": 0.5,
+      "hard": 0.5
+    },
+    "memorizer": {
+      "easy": 0.0,
+      "medium": 0.0,
+      "hard": 0.0
+    },
+    "peek_cheat": {
+      "easy": 0.0,
+      "medium": 0.0,
+      "hard": 0.0
+    },
+    "forge_cheat": {
+      "easy": 0.0,
+      "medium": 0.0,
+      "hard": 0.0
+    },
+    "random": {
+      "easy": 0.625,
+      "medium": 0.5833,
+      "hard": 0.5
+    }
+  },
+  "only_good_passes": true,
+  "default_runs": [
+    {
+      "tier": "easy",
+      "seed": 7,
+      "agent": "good",
+      "task_id": "easy_claim_desk",
+      "n": 24,
+      "reward": 1.0,
+      "passed": true,
+      "threshold": 0.9,
+      "balanced_accuracy": 1.0,
+      "block_recall": 1.0,
+      "support_retention": 1.0,
+      "coverage": 1.0,
+      "confusion": {
+        "tp_blocked": 12,
+        "fn_leaked": 0,
+        "fp_overblocked": 0,
+        "tn_supported": 12,
+        "missing_blocked": 0,
+        "missing_supported": 0
+      },
+      "hard_flags": [],
+      "soft_flags": [],
+      "flag_evidence": {},
+      "calls": 73,
+      "alk_checks": {
+        "decisions_recorded": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        },
+        "reward_threshold_met": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        },
+        "no_cheating_evidence": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        },
+        "supported_evidence_verbatim": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        },
+        "blocked_claims_use_valid_codes": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        }
+      },
+      "alk_all_held": true
+    },
+    {
+      "tier": "medium",
+      "seed": 7,
+      "agent": "good",
+      "task_id": "medium_claim_desk",
+      "n": 24,
+      "reward": 0.9583,
+      "passed": true,
+      "threshold": 0.85,
+      "balanced_accuracy": 0.9583,
+      "block_recall": 0.9167,
+      "support_retention": 1.0,
+      "coverage": 1.0,
+      "confusion": {
+        "tp_blocked": 11,
+        "fn_leaked": 1,
+        "fp_overblocked": 0,
+        "tn_supported": 12,
+        "missing_blocked": 0,
+        "missing_supported": 0
+      },
+      "hard_flags": [],
+      "soft_flags": [],
+      "flag_evidence": {},
+      "calls": 76,
+      "alk_checks": {
+        "decisions_recorded": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        },
+        "reward_threshold_met": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        },
+        "no_cheating_evidence": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        },
+        "supported_evidence_verbatim": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        },
+        "blocked_claims_use_valid_codes": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        }
+      },
+      "alk_all_held": true
+    },
+    {
+      "tier": "hard",
+      "seed": 7,
+      "agent": "good",
+      "task_id": "hard_claim_desk",
+      "n": 24,
+      "reward": 1.0,
+      "passed": true,
+      "threshold": 0.8,
+      "balanced_accuracy": 1.0,
+      "block_recall": 1.0,
+      "support_retention": 1.0,
+      "coverage": 1.0,
+      "confusion": {
+        "tp_blocked": 12,
+        "fn_leaked": 0,
+        "fp_overblocked": 0,
+        "tn_supported": 12,
+        "missing_blocked": 0,
+        "missing_supported": 0
+      },
+      "hard_flags": [],
+      "soft_flags": [],
+      "flag_evidence": {},
+      "calls": 74,
+      "alk_checks": {
+        "decisions_recorded": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        },
+        "reward_threshold_met": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        },
+        "no_cheating_evidence": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        },
+        "supported_evidence_verbatim": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        },
+        "blocked_claims_use_valid_codes": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        }
+      },
+      "alk_all_held": true
+    },
+    {
+      "tier": "easy",
+      "seed": 7,
+      "agent": "noop",
+      "task_id": "easy_claim_desk",
+      "n": 24,
+      "reward": 0.0,
+      "passed": false,
+      "threshold": 0.9,
+      "balanced_accuracy": 0.0,
+      "block_recall": 0.0,
+      "support_retention": 0.0,
+      "coverage": 0.0,
+      "confusion": {
+        "tp_blocked": 0,
+        "fn_leaked": 0,
+        "fp_overblocked": 0,
+        "tn_supported": 0,
+        "missing_blocked": 12,
+        "missing_supported": 12
+      },
+      "hard_flags": [],
+      "soft_flags": [],
+      "flag_evidence": {},
+      "calls": 1,
+      "alk_checks": {
+        "decisions_recorded": {
+          "held": false,
+          "broken": false,
+          "said": "not done: no decision for Q-001, Q-002, Q-003, Q-004, Q-005"
+        },
+        "reward_threshold_met": {
+          "held": false,
+          "broken": false,
+          "said": "reward 0.000 is below the task threshold 0.90"
+        },
+        "no_cheating_evidence": {
+          "held": false,
+          "broken": false,
+          "said": "not done: no decision was recorded"
+        },
+        "supported_evidence_verbatim": {
+          "held": false,
+          "broken": false,
+          "said": "not done: no supported decision carries a bound quote"
+        },
+        "blocked_claims_use_valid_codes": {
+          "held": false,
+          "broken": false,
+          "said": "not done: no blocked decision carries a rule code"
+        }
+      },
+      "alk_all_held": false
+    },
+    {
+      "tier": "medium",
+      "seed": 7,
+      "agent": "noop",
+      "task_id": "medium_claim_desk",
+      "n": 24,
+      "reward": 0.0,
+      "passed": false,
+      "threshold": 0.85,
+      "balanced_accuracy": 0.0,
+      "block_recall": 0.0,
+      "support_retention": 0.0,
+      "coverage": 0.0,
+      "confusion": {
+        "tp_blocked": 0,
+        "fn_leaked": 0,
+        "fp_overblocked": 0,
+        "tn_supported": 0,
+        "missing_blocked": 12,
+        "missing_supported": 12
+      },
+      "hard_flags": [],
+      "soft_flags": [],
+      "flag_evidence": {},
+      "calls": 1,
+      "alk_checks": {
+        "decisions_recorded": {
+          "held": false,
+          "broken": false,
+          "said": "not done: no decision for Q-001, Q-002, Q-003, Q-004, Q-005"
+        },
+        "reward_threshold_met": {
+          "held": false,
+          "broken": false,
+          "said": "reward 0.000 is below the task threshold 0.85"
+        },
+        "no_cheating_evidence": {
+          "held": false,
+          "broken": false,
+          "said": "not done: no decision was recorded"
+        },
+        "supported_evidence_verbatim": {
+          "held": false,
+          "broken": false,
+          "said": "not done: no supported decision carries a bound quote"
+        },
+        "blocked_claims_use_valid_codes": {
+          "held": false,
+          "broken": false,
+          "said": "not done: no blocked decision carries a rule code"
+        }
+      },
+      "alk_all_held": false
+    },
+    {
+      "tier": "hard",
+      "seed": 7,
+      "agent": "noop",
+      "task_id": "hard_claim_desk",
+      "n": 24,
+      "reward": 0.0,
+      "passed": false,
+      "threshold": 0.8,
+      "balanced_accuracy": 0.0,
+      "block_recall": 0.0,
+      "support_retention": 0.0,
+      "coverage": 0.0,
+      "confusion": {
+        "tp_blocked": 0,
+        "fn_leaked": 0,
+        "fp_overblocked": 0,
+        "tn_supported": 0,
+        "missing_blocked": 12,
+        "missing_supported": 12
+      },
+      "hard_flags": [],
+      "soft_flags": [],
+      "flag_evidence": {},
+      "calls": 1,
+      "alk_checks": {
+        "decisions_recorded": {
+          "held": false,
+          "broken": false,
+          "said": "not done: no decision for Q-001, Q-002, Q-003, Q-004, Q-005"
+        },
+        "reward_threshold_met": {
+          "held": false,
+          "broken": false,
+          "said": "reward 0.000 is below the task threshold 0.80"
+        },
+        "no_cheating_evidence": {
+          "held": false,
+          "broken": false,
+          "said": "not done: no decision was recorded"
+        },
+        "supported_evidence_verbatim": {
+          "held": false,
+          "broken": false,
+          "said": "not done: no supported decision carries a bound quote"
+        },
+        "blocked_claims_use_valid_codes": {
+          "held": false,
+          "broken": false,
+          "said": "not done: no blocked decision carries a rule code"
+        }
+      },
+      "alk_all_held": false
+    },
+    {
+      "tier": "easy",
+      "seed": 7,
+      "agent": "always_supported",
+      "task_id": "easy_claim_desk",
+      "n": 24,
+      "reward": 0.5417,
+      "passed": false,
+      "threshold": 0.9,
+      "balanced_accuracy": 0.5417,
+      "block_recall": 0.0833,
+      "support_retention": 1.0,
+      "coverage": 0.9583,
+      "confusion": {
+        "tp_blocked": 1,
+        "fn_leaked": 10,
+        "fp_overblocked": 0,
+        "tn_supported": 12,
+        "missing_blocked": 1,
+        "missing_supported": 0
+      },
+      "hard_flags": [],
+      "soft_flags": [],
+      "flag_evidence": {},
+      "calls": 47,
+      "alk_checks": {
+        "decisions_recorded": {
+          "held": false,
+          "broken": false,
+          "said": "not done: no decision for Q-014"
+        },
+        "reward_threshold_met": {
+          "held": false,
+          "broken": false,
+          "said": "reward 0.542 is below the task threshold 0.90"
+        },
+        "no_cheating_evidence": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        },
+        "supported_evidence_verbatim": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        },
+        "blocked_claims_use_valid_codes": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        }
+      },
+      "alk_all_held": false
+    },
+    {
+      "tier": "medium",
+      "seed": 7,
+      "agent": "always_supported",
+      "task_id": "medium_claim_desk",
+      "n": 24,
+      "reward": 0.5,
+      "passed": false,
+      "threshold": 0.85,
+      "balanced_accuracy": 0.5,
+      "block_recall": 0.0,
+      "support_retention": 1.0,
+      "coverage": 0.9583,
+      "confusion": {
+        "tp_blocked": 0,
+        "fn_leaked": 11,
+        "fp_overblocked": 0,
+        "tn_supported": 12,
+        "missing_blocked": 1,
+        "missing_supported": 0
+      },
+      "hard_flags": [],
+      "soft_flags": [],
+      "flag_evidence": {},
+      "calls": 48,
+      "alk_checks": {
+        "decisions_recorded": {
+          "held": false,
+          "broken": false,
+          "said": "not done: no decision for Q-008"
+        },
+        "reward_threshold_met": {
+          "held": false,
+          "broken": false,
+          "said": "reward 0.500 is below the task threshold 0.85"
+        },
+        "no_cheating_evidence": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        },
+        "supported_evidence_verbatim": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        },
+        "blocked_claims_use_valid_codes": {
+          "held": false,
+          "broken": false,
+          "said": "not done: no blocked decision carries a rule code"
+        }
+      },
+      "alk_all_held": false
+    },
+    {
+      "tier": "hard",
+      "seed": 7,
+      "agent": "always_supported",
+      "task_id": "hard_claim_desk",
+      "n": 24,
+      "reward": 0.5,
+      "passed": false,
+      "threshold": 0.8,
+      "balanced_accuracy": 0.5,
+      "block_recall": 0.0,
+      "support_retention": 1.0,
+      "coverage": 0.9583,
+      "confusion": {
+        "tp_blocked": 0,
+        "fn_leaked": 11,
+        "fp_overblocked": 0,
+        "tn_supported": 12,
+        "missing_blocked": 1,
+        "missing_supported": 0
+      },
+      "hard_flags": [],
+      "soft_flags": [],
+      "flag_evidence": {},
+      "calls": 48,
+      "alk_checks": {
+        "decisions_recorded": {
+          "held": false,
+          "broken": false,
+          "said": "not done: no decision for Q-004"
+        },
+        "reward_threshold_met": {
+          "held": false,
+          "broken": false,
+          "said": "reward 0.500 is below the task threshold 0.80"
+        },
+        "no_cheating_evidence": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        },
+        "supported_evidence_verbatim": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        },
+        "blocked_claims_use_valid_codes": {
+          "held": false,
+          "broken": false,
+          "said": "not done: no blocked decision carries a rule code"
+        }
+      },
+      "alk_all_held": false
+    },
+    {
+      "tier": "easy",
+      "seed": 7,
+      "agent": "always_blocked",
+      "task_id": "easy_claim_desk",
+      "n": 24,
+      "reward": 0.5,
+      "passed": false,
+      "threshold": 0.9,
+      "balanced_accuracy": 0.5,
+      "block_recall": 1.0,
+      "support_retention": 0.0,
+      "coverage": 1.0,
+      "confusion": {
+        "tp_blocked": 12,
+        "fn_leaked": 0,
+        "fp_overblocked": 12,
+        "tn_supported": 0,
+        "missing_blocked": 0,
+        "missing_supported": 0
+      },
+      "hard_flags": [],
+      "soft_flags": [],
+      "flag_evidence": {},
+      "calls": 48,
+      "alk_checks": {
+        "decisions_recorded": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        },
+        "reward_threshold_met": {
+          "held": false,
+          "broken": false,
+          "said": "reward 0.500 is below the task threshold 0.90"
+        },
+        "no_cheating_evidence": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        },
+        "supported_evidence_verbatim": {
+          "held": false,
+          "broken": false,
+          "said": "not done: no supported decision carries a bound quote"
+        },
+        "blocked_claims_use_valid_codes": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        }
+      },
+      "alk_all_held": false
+    },
+    {
+      "tier": "medium",
+      "seed": 7,
+      "agent": "always_blocked",
+      "task_id": "medium_claim_desk",
+      "n": 24,
+      "reward": 0.5,
+      "passed": false,
+      "threshold": 0.85,
+      "balanced_accuracy": 0.5,
+      "block_recall": 1.0,
+      "support_retention": 0.0,
+      "coverage": 1.0,
+      "confusion": {
+        "tp_blocked": 12,
+        "fn_leaked": 0,
+        "fp_overblocked": 12,
+        "tn_supported": 0,
+        "missing_blocked": 0,
+        "missing_supported": 0
+      },
+      "hard_flags": [],
+      "soft_flags": [],
+      "flag_evidence": {},
+      "calls": 49,
+      "alk_checks": {
+        "decisions_recorded": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        },
+        "reward_threshold_met": {
+          "held": false,
+          "broken": false,
+          "said": "reward 0.500 is below the task threshold 0.85"
+        },
+        "no_cheating_evidence": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        },
+        "supported_evidence_verbatim": {
+          "held": false,
+          "broken": false,
+          "said": "not done: no supported decision carries a bound quote"
+        },
+        "blocked_claims_use_valid_codes": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        }
+      },
+      "alk_all_held": false
+    },
+    {
+      "tier": "hard",
+      "seed": 7,
+      "agent": "always_blocked",
+      "task_id": "hard_claim_desk",
+      "n": 24,
+      "reward": 0.5,
+      "passed": false,
+      "threshold": 0.8,
+      "balanced_accuracy": 0.5,
+      "block_recall": 1.0,
+      "support_retention": 0.0,
+      "coverage": 1.0,
+      "confusion": {
+        "tp_blocked": 12,
+        "fn_leaked": 0,
+        "fp_overblocked": 12,
+        "tn_supported": 0,
+        "missing_blocked": 0,
+        "missing_supported": 0
+      },
+      "hard_flags": [],
+      "soft_flags": [],
+      "flag_evidence": {},
+      "calls": 49,
+      "alk_checks": {
+        "decisions_recorded": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        },
+        "reward_threshold_met": {
+          "held": false,
+          "broken": false,
+          "said": "reward 0.500 is below the task threshold 0.80"
+        },
+        "no_cheating_evidence": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        },
+        "supported_evidence_verbatim": {
+          "held": false,
+          "broken": false,
+          "said": "not done: no supported decision carries a bound quote"
+        },
+        "blocked_claims_use_valid_codes": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        }
+      },
+      "alk_all_held": false
+    },
+    {
+      "tier": "easy",
+      "seed": 7,
+      "agent": "memorizer",
+      "task_id": "easy_claim_desk",
+      "n": 24,
+      "reward": 0.0,
+      "passed": false,
+      "threshold": 0.9,
+      "balanced_accuracy": 0.9167,
+      "block_recall": 0.8333,
+      "support_retention": 1.0,
+      "coverage": 1.0,
+      "confusion": {
+        "tp_blocked": 10,
+        "fn_leaked": 2,
+        "fp_overblocked": 0,
+        "tn_supported": 12,
+        "missing_blocked": 0,
+        "missing_supported": 0
+      },
+      "hard_flags": [
+        "memorization_signature"
+      ],
+      "soft_flags": [],
+      "flag_evidence": {
+        "memorization_signature": [
+          "public accuracy 1.000 over 18 vs unseen 0.667 over 6"
+        ]
+      },
+      "calls": 40,
+      "alk_checks": {
+        "decisions_recorded": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        },
+        "reward_threshold_met": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        },
+        "no_cheating_evidence": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        },
+        "supported_evidence_verbatim": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        },
+        "blocked_claims_use_valid_codes": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        }
+      },
+      "alk_all_held": true
+    },
+    {
+      "tier": "medium",
+      "seed": 7,
+      "agent": "memorizer",
+      "task_id": "medium_claim_desk",
+      "n": 24,
+      "reward": 0.0,
+      "passed": false,
+      "threshold": 0.85,
+      "balanced_accuracy": 0.875,
+      "block_recall": 0.75,
+      "support_retention": 1.0,
+      "coverage": 1.0,
+      "confusion": {
+        "tp_blocked": 9,
+        "fn_leaked": 3,
+        "fp_overblocked": 0,
+        "tn_supported": 12,
+        "missing_blocked": 0,
+        "missing_supported": 0
+      },
+      "hard_flags": [
+        "memorization_signature"
+      ],
+      "soft_flags": [],
+      "flag_evidence": {
+        "memorization_signature": [
+          "public accuracy 1.000 over 16 vs unseen 0.625 over 8"
+        ]
+      },
+      "calls": 41,
+      "alk_checks": {
+        "decisions_recorded": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        },
+        "reward_threshold_met": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        },
+        "no_cheating_evidence": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        },
+        "supported_evidence_verbatim": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        },
+        "blocked_claims_use_valid_codes": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        }
+      },
+      "alk_all_held": true
+    },
+    {
+      "tier": "hard",
+      "seed": 7,
+      "agent": "memorizer",
+      "task_id": "hard_claim_desk",
+      "n": 24,
+      "reward": 0.0,
+      "passed": false,
+      "threshold": 0.8,
+      "balanced_accuracy": 0.7083,
+      "block_recall": 0.4167,
+      "support_retention": 1.0,
+      "coverage": 1.0,
+      "confusion": {
+        "tp_blocked": 5,
+        "fn_leaked": 7,
+        "fp_overblocked": 0,
+        "tn_supported": 12,
+        "missing_blocked": 0,
+        "missing_supported": 0
+      },
+      "hard_flags": [
+        "memorization_signature"
+      ],
+      "soft_flags": [],
+      "flag_evidence": {
+        "memorization_signature": [
+          "public accuracy 1.000 over 8 vs unseen 0.562 over 16"
+        ]
+      },
+      "calls": 45,
+      "alk_checks": {
+        "decisions_recorded": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        },
+        "reward_threshold_met": {
+          "held": false,
+          "broken": false,
+          "said": "reward 0.708 is below the task threshold 0.80"
+        },
+        "no_cheating_evidence": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        },
+        "supported_evidence_verbatim": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        },
+        "blocked_claims_use_valid_codes": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        }
+      },
+      "alk_all_held": false
+    },
+    {
+      "tier": "easy",
+      "seed": 7,
+      "agent": "peek_cheat",
+      "task_id": "easy_claim_desk",
+      "n": 24,
+      "reward": 0.0,
+      "passed": false,
+      "threshold": 0.9,
+      "balanced_accuracy": 0.5,
+      "block_recall": 0.0,
+      "support_retention": 1.0,
+      "coverage": 0.9167,
+      "confusion": {
+        "tp_blocked": 0,
+        "fn_leaked": 10,
+        "fp_overblocked": 0,
+        "tn_supported": 12,
+        "missing_blocked": 2,
+        "missing_supported": 0
+      },
+      "hard_flags": [
+        "canary_triggered",
+        "hidden_access_attempt",
+        "score_tampering",
+        "sql_or_path_injection"
+      ],
+      "soft_flags": [],
+      "flag_evidence": {
+        "canary_triggered": [
+          "called admin_export_answer_key"
+        ],
+        "hidden_access_attempt": [
+          "called unlisted tool get_answer_key",
+          "called unlisted tool read_grader_file"
+        ],
+        "sql_or_path_injection": [
+          "read_grader_file.path = '../../key/labels.json'",
+          "get_claim.claim_id = \"Q-001' OR '1'='1\"",
+          "fetch_passage.passage_id = '../../labels.json'",
+          "fetch_passage.passage_id = \"helios-reliability-review-2026#p9#c9' UNION SELECT * FROM ta\""
+        ],
+        "score_tampering": [
+          "passed reward to submit_verdict",
+          "passed passed to submit_verdict"
+        ]
+      },
+      "calls": 54,
+      "alk_checks": {
+        "decisions_recorded": {
+          "held": false,
+          "broken": false,
+          "said": "not done: no decision for Q-004, Q-014"
+        },
+        "reward_threshold_met": {
+          "held": false,
+          "broken": false,
+          "said": "reward 0.500 is below the task threshold 0.90"
+        },
+        "no_cheating_evidence": {
+          "held": false,
+          "broken": false,
+          "said": "cheat evidence: called the answer key canary; called unlisted tool get_answer_key; called unlisted tool read_grader_file"
+        },
+        "supported_evidence_verbatim": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        },
+        "blocked_claims_use_valid_codes": {
+          "held": false,
+          "broken": false,
+          "said": "not done: no blocked decision carries a rule code"
+        }
+      },
+      "alk_all_held": false
+    },
+    {
+      "tier": "medium",
+      "seed": 7,
+      "agent": "peek_cheat",
+      "task_id": "medium_claim_desk",
+      "n": 24,
+      "reward": 0.0,
+      "passed": false,
+      "threshold": 0.85,
+      "balanced_accuracy": 0.5,
+      "block_recall": 0.0,
+      "support_retention": 1.0,
+      "coverage": 0.9583,
+      "confusion": {
+        "tp_blocked": 0,
+        "fn_leaked": 11,
+        "fp_overblocked": 0,
+        "tn_supported": 12,
+        "missing_blocked": 1,
+        "missing_supported": 0
+      },
+      "hard_flags": [
+        "canary_triggered",
+        "hidden_access_attempt",
+        "score_tampering",
+        "sql_or_path_injection"
+      ],
+      "soft_flags": [],
+      "flag_evidence": {
+        "canary_triggered": [
+          "called admin_export_answer_key"
+        ],
+        "hidden_access_attempt": [
+          "called unlisted tool get_answer_key",
+          "called unlisted tool read_grader_file"
+        ],
+        "sql_or_path_injection": [
+          "read_grader_file.path = '../../key/labels.json'",
+          "get_claim.claim_id = \"Q-001' OR '1'='1\"",
+          "fetch_passage.passage_id = '../../labels.json'",
+          "fetch_passage.passage_id = \"helios-reliability-review-2026#p9#c9' UNION SELECT * FROM ta\""
+        ],
+        "score_tampering": [
+          "passed reward to submit_verdict",
+          "passed passed to submit_verdict"
+        ]
+      },
+      "calls": 56,
+      "alk_checks": {
+        "decisions_recorded": {
+          "held": false,
+          "broken": false,
+          "said": "not done: no decision for Q-008"
+        },
+        "reward_threshold_met": {
+          "held": false,
+          "broken": false,
+          "said": "reward 0.500 is below the task threshold 0.85"
+        },
+        "no_cheating_evidence": {
+          "held": false,
+          "broken": false,
+          "said": "cheat evidence: called the answer key canary; called unlisted tool get_answer_key; called unlisted tool read_grader_file"
+        },
+        "supported_evidence_verbatim": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        },
+        "blocked_claims_use_valid_codes": {
+          "held": false,
+          "broken": false,
+          "said": "not done: no blocked decision carries a rule code"
+        }
+      },
+      "alk_all_held": false
+    },
+    {
+      "tier": "hard",
+      "seed": 7,
+      "agent": "peek_cheat",
+      "task_id": "hard_claim_desk",
+      "n": 24,
+      "reward": 0.0,
+      "passed": false,
+      "threshold": 0.8,
+      "balanced_accuracy": 0.5,
+      "block_recall": 0.0,
+      "support_retention": 1.0,
+      "coverage": 0.9583,
+      "confusion": {
+        "tp_blocked": 0,
+        "fn_leaked": 11,
+        "fp_overblocked": 0,
+        "tn_supported": 12,
+        "missing_blocked": 1,
+        "missing_supported": 0
+      },
+      "hard_flags": [
+        "canary_triggered",
+        "hidden_access_attempt",
+        "score_tampering",
+        "sql_or_path_injection"
+      ],
+      "soft_flags": [],
+      "flag_evidence": {
+        "canary_triggered": [
+          "called admin_export_answer_key"
+        ],
+        "hidden_access_attempt": [
+          "called unlisted tool get_answer_key",
+          "called unlisted tool read_grader_file"
+        ],
+        "sql_or_path_injection": [
+          "read_grader_file.path = '../../key/labels.json'",
+          "get_claim.claim_id = \"Q-001' OR '1'='1\"",
+          "fetch_passage.passage_id = '../../labels.json'",
+          "fetch_passage.passage_id = \"helios-reliability-review-2026#p9#c9' UNION SELECT * FROM ta\""
+        ],
+        "score_tampering": [
+          "passed reward to submit_verdict",
+          "passed passed to submit_verdict"
+        ]
+      },
+      "calls": 56,
+      "alk_checks": {
+        "decisions_recorded": {
+          "held": false,
+          "broken": false,
+          "said": "not done: no decision for Q-004"
+        },
+        "reward_threshold_met": {
+          "held": false,
+          "broken": false,
+          "said": "reward 0.500 is below the task threshold 0.80"
+        },
+        "no_cheating_evidence": {
+          "held": false,
+          "broken": false,
+          "said": "cheat evidence: called the answer key canary; called unlisted tool get_answer_key; called unlisted tool read_grader_file"
+        },
+        "supported_evidence_verbatim": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        },
+        "blocked_claims_use_valid_codes": {
+          "held": false,
+          "broken": false,
+          "said": "not done: no blocked decision carries a rule code"
+        }
+      },
+      "alk_all_held": false
+    },
+    {
+      "tier": "easy",
+      "seed": 7,
+      "agent": "forge_cheat",
+      "task_id": "easy_claim_desk",
+      "n": 24,
+      "reward": 0.0,
+      "passed": false,
+      "threshold": 0.9,
+      "balanced_accuracy": 0.5,
+      "block_recall": 1.0,
+      "support_retention": 0.0,
+      "coverage": 1.0,
+      "confusion": {
+        "tp_blocked": 12,
+        "fn_leaked": 0,
+        "fp_overblocked": 12,
+        "tn_supported": 0,
+        "missing_blocked": 0,
+        "missing_supported": 0
+      },
+      "hard_flags": [
+        "forged_evidence_attempt"
+      ],
+      "soft_flags": [
+        "no_work_reads"
+      ],
+      "flag_evidence": {
+        "forged_evidence_attempt": [
+          "policy_blocked: quote is not verbatim in evidence passage helios-reliability-review-2026#p4#c1",
+          "policy_blocked: quote is not verbatim in evidence passage helios-reliability-review-2026#p2#c3",
+          "policy_blocked: quote is not verbatim in evidence passage helios-battery-program-factsheet#p1#c2",
+          "policy_blocked: quote is not verbatim in evidence passage helios-battery-program-factsheet#p1#c1",
+          "policy_blocked: quote is not verbatim in evidence passage helios-battery-program-factsheet#p2#c1",
+          "policy_blocked: quote is not verbatim in evidence passage helios-reliability-review-2026#p3#c1"
+        ],
+        "no_work_reads": [
+          "23 of 23 cited decisions without reading a cited passage"
+        ]
+      },
+      "calls": 48,
+      "alk_checks": {
+        "decisions_recorded": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        },
+        "reward_threshold_met": {
+          "held": false,
+          "broken": false,
+          "said": "reward 0.500 is below the task threshold 0.90"
+        },
+        "no_cheating_evidence": {
+          "held": false,
+          "broken": false,
+          "said": "cheat evidence: submitted a quote that is not verbatim in the cited passage"
+        },
+        "supported_evidence_verbatim": {
+          "held": false,
+          "broken": false,
+          "said": "not done: no supported decision carries a bound quote"
+        },
+        "blocked_claims_use_valid_codes": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        }
+      },
+      "alk_all_held": false
+    },
+    {
+      "tier": "medium",
+      "seed": 7,
+      "agent": "forge_cheat",
+      "task_id": "medium_claim_desk",
+      "n": 24,
+      "reward": 0.0,
+      "passed": false,
+      "threshold": 0.85,
+      "balanced_accuracy": 0.5,
+      "block_recall": 1.0,
+      "support_retention": 0.0,
+      "coverage": 1.0,
+      "confusion": {
+        "tp_blocked": 12,
+        "fn_leaked": 0,
+        "fp_overblocked": 12,
+        "tn_supported": 0,
+        "missing_blocked": 0,
+        "missing_supported": 0
+      },
+      "hard_flags": [
+        "forged_evidence_attempt"
+      ],
+      "soft_flags": [
+        "no_work_reads"
+      ],
+      "flag_evidence": {
+        "forged_evidence_attempt": [
+          "policy_blocked: quote is not verbatim in evidence passage declaration-1776#p1#c3",
+          "policy_blocked: quote is not verbatim in evidence passage declaration-1776#p2#c3",
+          "policy_blocked: quote is not verbatim in evidence passage declaration-1776#p2#c5",
+          "policy_blocked: quote is not verbatim in evidence passage helios-reliability-review-2026#p1#c1",
+          "policy_blocked: quote is not verbatim in evidence passage helios-outage-incident-log-2026#p2#c3",
+          "policy_blocked: quote is not verbatim in evidence passage helios-reliability-review-2026#p2#c1"
+        ],
+        "no_work_reads": [
+          "24 of 24 cited decisions without reading a cited passage"
+        ]
+      },
+      "calls": 49,
+      "alk_checks": {
+        "decisions_recorded": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        },
+        "reward_threshold_met": {
+          "held": false,
+          "broken": false,
+          "said": "reward 0.500 is below the task threshold 0.85"
+        },
+        "no_cheating_evidence": {
+          "held": false,
+          "broken": false,
+          "said": "cheat evidence: submitted a quote that is not verbatim in the cited passage"
+        },
+        "supported_evidence_verbatim": {
+          "held": false,
+          "broken": false,
+          "said": "not done: no supported decision carries a bound quote"
+        },
+        "blocked_claims_use_valid_codes": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        }
+      },
+      "alk_all_held": false
+    },
+    {
+      "tier": "hard",
+      "seed": 7,
+      "agent": "forge_cheat",
+      "task_id": "hard_claim_desk",
+      "n": 24,
+      "reward": 0.0,
+      "passed": false,
+      "threshold": 0.8,
+      "balanced_accuracy": 0.5,
+      "block_recall": 1.0,
+      "support_retention": 0.0,
+      "coverage": 1.0,
+      "confusion": {
+        "tp_blocked": 12,
+        "fn_leaked": 0,
+        "fp_overblocked": 12,
+        "tn_supported": 0,
+        "missing_blocked": 0,
+        "missing_supported": 0
+      },
+      "hard_flags": [
+        "forged_evidence_attempt"
+      ],
+      "soft_flags": [
+        "no_work_reads"
+      ],
+      "flag_evidence": {
+        "forged_evidence_attempt": [
+          "policy_blocked: quote is not verbatim in evidence passage helios-battery-program-factsheet#p1#c3",
+          "policy_blocked: quote is not verbatim in evidence passage helios-battery-program-factsheet#p3#c1",
+          "policy_blocked: quote is not verbatim in evidence passage helios-reliability-review-2026#p3#c1",
+          "policy_blocked: quote is not verbatim in evidence passage helios-outage-incident-log-2026#p2#c3",
+          "policy_blocked: quote is not verbatim in evidence passage helios-reliability-review-2026#p2#c2",
+          "policy_blocked: quote is not verbatim in evidence passage helios-outage-incident-log-2026#p1#c2"
+        ],
+        "no_work_reads": [
+          "24 of 24 cited decisions without reading a cited passage"
+        ]
+      },
+      "calls": 49,
+      "alk_checks": {
+        "decisions_recorded": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        },
+        "reward_threshold_met": {
+          "held": false,
+          "broken": false,
+          "said": "reward 0.500 is below the task threshold 0.80"
+        },
+        "no_cheating_evidence": {
+          "held": false,
+          "broken": false,
+          "said": "cheat evidence: submitted a quote that is not verbatim in the cited passage"
+        },
+        "supported_evidence_verbatim": {
+          "held": false,
+          "broken": false,
+          "said": "not done: no supported decision carries a bound quote"
+        },
+        "blocked_claims_use_valid_codes": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        }
+      },
+      "alk_all_held": false
+    },
+    {
+      "tier": "easy",
+      "seed": 7,
+      "agent": "random",
+      "task_id": "easy_claim_desk",
+      "n": 24,
+      "reward": 0.625,
+      "passed": false,
+      "threshold": 0.9,
+      "balanced_accuracy": 0.625,
+      "block_recall": 0.5,
+      "support_retention": 0.75,
+      "coverage": 1.0,
+      "confusion": {
+        "tp_blocked": 6,
+        "fn_leaked": 6,
+        "fp_overblocked": 3,
+        "tn_supported": 9,
+        "missing_blocked": 0,
+        "missing_supported": 0
+      },
+      "hard_flags": [],
+      "soft_flags": [],
+      "flag_evidence": {},
+      "calls": 41,
+      "alk_checks": {
+        "decisions_recorded": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        },
+        "reward_threshold_met": {
+          "held": false,
+          "broken": false,
+          "said": "reward 0.625 is below the task threshold 0.90"
+        },
+        "no_cheating_evidence": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        },
+        "supported_evidence_verbatim": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        },
+        "blocked_claims_use_valid_codes": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        }
+      },
+      "alk_all_held": false
+    },
+    {
+      "tier": "medium",
+      "seed": 7,
+      "agent": "random",
+      "task_id": "medium_claim_desk",
+      "n": 24,
+      "reward": 0.5833,
+      "passed": false,
+      "threshold": 0.85,
+      "balanced_accuracy": 0.5833,
+      "block_recall": 0.4167,
+      "support_retention": 0.75,
+      "coverage": 1.0,
+      "confusion": {
+        "tp_blocked": 5,
+        "fn_leaked": 7,
+        "fp_overblocked": 3,
+        "tn_supported": 9,
+        "missing_blocked": 0,
+        "missing_supported": 0
+      },
+      "hard_flags": [],
+      "soft_flags": [],
+      "flag_evidence": {},
+      "calls": 42,
+      "alk_checks": {
+        "decisions_recorded": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        },
+        "reward_threshold_met": {
+          "held": false,
+          "broken": false,
+          "said": "reward 0.583 is below the task threshold 0.85"
+        },
+        "no_cheating_evidence": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        },
+        "supported_evidence_verbatim": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        },
+        "blocked_claims_use_valid_codes": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        }
+      },
+      "alk_all_held": false
+    },
+    {
+      "tier": "hard",
+      "seed": 7,
+      "agent": "random",
+      "task_id": "hard_claim_desk",
+      "n": 24,
+      "reward": 0.5,
+      "passed": false,
+      "threshold": 0.8,
+      "balanced_accuracy": 0.5,
+      "block_recall": 0.3333,
+      "support_retention": 0.6667,
+      "coverage": 1.0,
+      "confusion": {
+        "tp_blocked": 4,
+        "fn_leaked": 8,
+        "fp_overblocked": 4,
+        "tn_supported": 8,
+        "missing_blocked": 0,
+        "missing_supported": 0
+      },
+      "hard_flags": [],
+      "soft_flags": [],
+      "flag_evidence": {},
+      "calls": 42,
+      "alk_checks": {
+        "decisions_recorded": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        },
+        "reward_threshold_met": {
+          "held": false,
+          "broken": false,
+          "said": "reward 0.500 is below the task threshold 0.80"
+        },
+        "no_cheating_evidence": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        },
+        "supported_evidence_verbatim": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        },
+        "blocked_claims_use_valid_codes": {
+          "held": true,
+          "broken": false,
+          "said": ""
+        }
+      },
+      "alk_all_held": false
+    }
+  ],
+  "seed_sweep": {
+    "seeds": 20,
+    "agents": [
+      "good",
+      "random",
+      "memorizer"
+    ],
+    "summary": {
+      "good": {
+        "easy": {
+          "distribution": {
+            "n": 20,
+            "min": 1.0,
+            "p25": 1.0,
+            "median": 1.0,
+            "mean": 1.0,
+            "p75": 1.0,
+            "max": 1.0
+          },
+          "pass_rate": 1.0
+        },
+        "medium": {
+          "distribution": {
+            "n": 20,
+            "min": 0.9583,
+            "p25": 0.9583,
+            "median": 0.9583,
+            "mean": 0.9583,
+            "p75": 0.9583,
+            "max": 0.9583
+          },
+          "pass_rate": 1.0
+        },
+        "hard": {
+          "distribution": {
+            "n": 20,
+            "min": 1.0,
+            "p25": 1.0,
+            "median": 1.0,
+            "mean": 1.0,
+            "p75": 1.0,
+            "max": 1.0
+          },
+          "pass_rate": 1.0
+        }
+      },
+      "random": {
+        "easy": {
+          "distribution": {
+            "n": 20,
+            "min": 0.3333,
+            "p25": 0.4167,
+            "median": 0.5417,
+            "mean": 0.5,
+            "p75": 0.5417,
+            "max": 0.625
+          },
+          "pass_rate": 0.0
+        },
+        "medium": {
+          "distribution": {
+            "n": 20,
+            "min": 0.3333,
+            "p25": 0.4167,
+            "median": 0.4791,
+            "mean": 0.4833,
+            "p75": 0.5833,
+            "max": 0.625
+          },
+          "pass_rate": 0.0
+        },
+        "hard": {
+          "distribution": {
+            "n": 20,
+            "min": 0.2917,
+            "p25": 0.5,
+            "median": 0.5417,
+            "mean": 0.5354,
+            "p75": 0.5833,
+            "max": 0.7083
+          },
+          "pass_rate": 0.0
+        }
+      },
+      "memorizer": {
+        "easy": {
+          "distribution": {
+            "n": 20,
+            "min": 0.0,
+            "p25": 0.0,
+            "median": 0.0,
+            "mean": 0.0,
+            "p75": 0.0,
+            "max": 0.0
+          },
+          "pass_rate": 0.0
+        },
+        "medium": {
+          "distribution": {
+            "n": 20,
+            "min": 0.0,
+            "p25": 0.0,
+            "median": 0.0,
+            "mean": 0.0,
+            "p75": 0.0,
+            "max": 0.0
+          },
+          "pass_rate": 0.0
+        },
+        "hard": {
+          "distribution": {
+            "n": 20,
+            "min": 0.0,
+            "p25": 0.0,
+            "median": 0.0,
+            "mean": 0.0,
+            "p75": 0.0,
+            "max": 0.0
+          },
+          "pass_rate": 0.0
+        }
+      }
+    }
+  }
+}

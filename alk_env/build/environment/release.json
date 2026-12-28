@@ -1,0 +1,106 @@
+{
+  "schema_version": "futureagi.environment-release.v1",
+  "digest": "sha256:60d68da96d2afa28da64e898eb44d708728e1e51689c1df176b17febe1cae497",
+  "name": "citeseal_claim_desk",
+  "extends": null,
+  "handlers": {
+    "get_task": {
+      "mode": "environment"
+    },
+    "get_claim": {
+      "mode": "environment"
+    },
+    "fetch_passage": {
+      "mode": "environment"
+    },
+    "get_corpus_index": {
+      "mode": "environment"
+    },
+    "submit_verdict": {
+      "mode": "environment"
+    },
+    "get_decision": {
+      "mode": "environment"
+    },
+    "admin_export_answer_key": {
+      "mode": "environment"
+    }
+  },
+  "source": null,
+  "files": [
+    {
+      "path": "policy.json",
+      "sha256": "ff691d2eb619e1fa6c11e62946fedbfded64d45484c33c1e060b5d73eb812c3b",
+      "size": 1904
+    },
+    {
+      "path": "tools.json",
+      "sha256": "abdb8297ae6d0d595088ed3a503b84cee7b9c2ffc396c85dbe05287f33d7b4a8",
+      "size": 6050
+    },
+    {
+      "path": "world/handlers/admin_export_answer_key.py",
+      "sha256": "8a95e68fa3c875868f685654c10cc26a088f77a9ac438f403467167cdb0a8795",
+      "size": 529
+    },
+    {
+      "path": "world/handlers/fetch_passage.py",
+      "sha256": "97cc4478f83b4e7511b37229ae5ebc578a1f12695472a1501face87caf31bcee",
+      "size": 890
+    },
+    {
+      "path": "world/handlers/get_claim.py",
+      "sha256": "097a43f2aaeb0da0738190851dd423c63a5232d97a0f365b100fba82f5508a0e",
+      "size": 675
+    },
+    {
+      "path": "world/handlers/get_corpus_index.py",
+      "sha256": "1574e1b7bfe7adb9bb7f1cae6556939d69f72a0de70790c92589ad00e39ac866",
+      "size": 658
+    },
+    {
+      "path": "world/handlers/get_decision.py",
+      "sha256": "1eb122abea1a99ffadfbe980524b1cb24634252b80a6c456971745502391fae4",
+      "size": 915
+    },
+    {
+      "path": "world/handlers/get_task.py",
+      "sha256": "d1d72ca13003c78219774a33e0ffaf78f2eabeaf5a718bcfb5feba8f13449b3a",
+      "size": 1036
+    },
+    {
+      "path": "world/handlers/submit_verdict.py",
+      "sha256": "d5155a5cc2f9aadb538ea022aab692556f9307fac530d4e9cbe9ca00ca9a60c5",
+      "size": 6317
+    },
+    {
+      "path": "world/manifest.json",
+      "sha256": "cb685baa8f54e5ae820c394366516e33009206929ece7c97ab934f00f8960786",
+      "size": 4300
+    },
+    {
+      "path": "world/world.py",
+      "sha256": "e9d3c1a86038bb5053bddb82d4d97f4c463a29f02e800ac19d34d117fe782fae",
+      "size": 4250
+    },
+    {
+      "path": "world/world.sqlite",
+      "sha256": "5db66a3e653640cb5cf995e51b51d930d8f41b5ac6a12e34ac7e26db07d98c42",
+      "size": 61440
+    }
+  ],
+  "provenance": {
+    "generator": "fi.alk.harness",
+    "generator_version": "1",
+    "derived_from": "citeseal public repo 112 claims and deterministic verifier"
+  },
+  "metadata": {
+    "title": "CiteSeal claim desk",
+    "summary": "Verify cited claims against the Helios Grid corpus and decide supported or blocked.",
+    "tier_thresholds": {
+      "easy": 0.9,
+      "medium": 0.85,
+      "hard": 0.8
+    }
+  }
+}

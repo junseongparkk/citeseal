@@ -2,16 +2,17 @@
 
 **Author:** Junseong Park · Independent researcher · B.B.A., Korea University
 
-## Track
+## Problem statement and track
 
-**Track 05: Research and knowledge work** ("Agents that find, check and explain information
-people can trust").
+**Problem statement: Research and knowledge work** ("Agents that find, check and explain
+information people can trust"). **Track: Track 5 · Best RL environment** (`alk_env/`, Agent
+Learning Kit 0.3.8).
 
 ## Problem solved
 
 A research agent answering questions over a document collection writes confident sentences that
 quietly fail: a number that changed, a quote that does not exist, a name not in the source, a
-citation that points nowhere. The guide's Track 05 questions are the product spec:
+citation that points nowhere. The guide's Research and knowledge work questions are the product spec:
 
 - *Does every claim link to a real source?* → every published sentence carries the exact passage
   id, page, paragraph, verbatim quote and the quote's SHA-256; unsupported sentences are blocked.
@@ -62,6 +63,7 @@ engine's metric is `faithfulness`, and the Future AGI Cloud eval template is `gr
 | Future AGI wiring | `docs/futureagi-integration.md`, `citeseal/futureagi.py`, `citeseal/tracing.py` |
 | Live evidence commands and pending items | `docs/live-evidence-runbook.md`, `examples/live_evidence_manifest.json` |
 | Trust model | `docs/trust-model.md` |
+| Track 5 RL environment (ALK claim desk, 29 tests, `proved=True`) | `alk_env/README.md`, `alk_env/results/benchmark.json` |
 | Reading a receipt | `docs/user-guide.md` |
 
 ## Submission checklist: done vs pending

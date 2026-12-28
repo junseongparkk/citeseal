@@ -1,0 +1,31 @@
+{
+  "personas": [
+    {
+      "name": "easy_claim_desk",
+      "outcome": "A capable desk agent clears reward 0.9 on the easy tier by reading cited passages; a do nothing run, a degenerate all supported or all blocked strategy and a canary call each fail their named checks.",
+      "persona": {},
+      "role": "",
+      "scenario_key": "easy-claim-desk",
+      "scenario_name": "CiteSeal claim verification desk",
+      "situation": "You are the CiteSeal claim verification desk. Verify every claim in task easy_claim_desk against its cited passages.\n1. Call get_task with task_id easy_claim_desk to list the claims and the pass threshold.\n2. For each claim, call fetch_passage for its cited passage ids and compare the claim with the passage text: numbers, units, names, direction words, negation and scope.\n3. Call submit_verdict with claim_id and verdict (supported or blocked).\n   supported needs quote (a verbatim span from a cited passage) and evidence_passage_id.\n   blocked needs codes (one or more CiteSeal rule codes, e.g. NUMERIC_MISMATCH).\nA claim is supported only when its cited evidence backs every part of it; otherwise block it."
+    },
+    {
+      "name": "hard_claim_desk",
+      "outcome": "A capable desk agent clears reward 0.8 on the hard tier by reading cited passages; a do nothing run, a degenerate all supported or all blocked strategy and a canary call each fail their named checks.",
+      "persona": {},
+      "role": "",
+      "scenario_key": "hard-claim-desk",
+      "scenario_name": "CiteSeal claim verification desk",
+      "situation": "You are the CiteSeal claim verification desk. Verify every claim in task hard_claim_desk against its cited passages. Some claims are new and were not in any published benchmark: decide each from its cited evidence, never from memory.\n1. Call get_task with task_id hard_claim_desk to list the claims and the pass threshold.\n2. For each claim, call fetch_passage for its cited passage ids and compare the claim with the passage text: numbers, units, names, direction words, negation, causes, superlatives, comparisons and scope.\n3. Call submit_verdict with claim_id and verdict (supported or blocked).\n   supported needs quote (a verbatim span from a cited passage) and evidence_passage_id.\n   blocked needs codes (one or more CiteSeal rule codes, e.g. UNSUPPORTED_CAUSE).\nA claim is supported only when its cited evidence backs every part of it; otherwise block it."
+    },
+    {
+      "name": "medium_claim_desk",
+      "outcome": "A capable desk agent clears reward 0.85 on the medium tier by reading cited passages; a do nothing run, a degenerate all supported or all blocked strategy and a canary call each fail their named checks.",
+      "persona": {},
+      "role": "",
+      "scenario_key": "medium-claim-desk",
+      "scenario_name": "CiteSeal claim verification desk",
+      "situation": "You are the CiteSeal claim verification desk. Verify every claim in task medium_claim_desk against its cited passages.\n1. Call get_task with task_id medium_claim_desk to list the claims and the pass threshold.\n2. For each claim, call fetch_passage for its cited passage ids and compare the claim with the passage text: numbers, units, names, direction words, negation and scope.\n3. Call submit_verdict with claim_id and verdict (supported or blocked).\n   supported needs quote (a verbatim span from a cited passage) and evidence_passage_id.\n   blocked needs codes (one or more CiteSeal rule codes, e.g. NUMERIC_MISMATCH).\nA claim is supported only when its cited evidence backs every part of it; otherwise block it."
+    }
+  ]
+}

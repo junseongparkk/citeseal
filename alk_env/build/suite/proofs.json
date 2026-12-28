@@ -1,0 +1,49 @@
+{
+  "environment": "sha256:60d68da96d2afa28da64e898eb44d708728e1e51689c1df176b17febe1cae497",
+  "policy_profile": {
+    "parameters": {},
+    "scored_agent_rules": {}
+  },
+  "runtime": null,
+  "scenarios": {
+    "easy-claim-desk": {
+      "assumed": [],
+      "broken": [],
+      "gates": {
+        "not_vacuous": true,
+        "ready": true,
+        "solvable": true
+      },
+      "holds": true,
+      "judged_only": false,
+      "refused": [],
+      "weak": []
+    },
+    "hard-claim-desk": {
+      "assumed": [],
+      "broken": [],
+      "gates": {
+        "not_vacuous": true,
+        "ready": true,
+        "solvable": true
+      },
+      "holds": true,
+      "judged_only": false,
+      "refused": [],
+      "weak": []
+    },
+    "medium-claim-desk": {
+      "assumed": [],
+      "broken": [],
+      "gates": {
+        "not_vacuous": true,
+        "ready": true,
+        "solvable": true
+      },
+      "holds": true,
+      "judged_only": false,
+      "refused": [],
+      "weak": []
+    }
+  }
+}

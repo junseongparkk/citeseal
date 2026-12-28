@@ -1,0 +1,29 @@
+def setup(world):
+    rows = [
+        {'claim_id': 'Q-001', 'task_id': 'hard_claim_desk', 'idx': 1, 'text': 'The largest site, Kestrel Point, has a storage capacity of 400 MWh.', 'citations': '["helios-battery-program-factsheet#p1#c3"]'},
+        {'claim_id': 'Q-002', 'task_id': 'hard_claim_desk', 'idx': 2, 'text': 'Battery storage provided 3.1% of total electricity delivered in 2026.', 'citations': '["helios-battery-program-factsheet#p3#c1"]'},
+        {'claim_id': 'Q-003', 'task_id': 'hard_claim_desk', 'idx': 3, 'text': 'Grid availability reached 99.95% in 2026', 'citations': '["helios-reliability-review-2026#p3#c1", "helios-reliability-review-2026#p3#c2"]'},
+        {'claim_id': 'Q-004', 'task_id': 'hard_claim_desk', 'idx': 4, 'text': 'The Authority raised $500 million in bond funding in September 2026 at an average coupon of 4.6%.', 'citations': '["helios-tariff-and-funding-notes#p9#c9"]'},
+        {'claim_id': 'Q-005', 'task_id': 'hard_claim_desk', 'idx': 5, 'text': 'The largest site, Kestrel Point, has a storage capacity of 400 MWh and can discharge at 100 MW for four hours, more than double the 2025 level.', 'citations': '["helios-battery-program-factsheet#p1#c3"]'},
+        {'claim_id': 'Q-006', 'task_id': 'hard_claim_desk', 'idx': 6, 'text': 'The Authority received 14,300 customer complaints in 2026, a decrease of 18% on 2025, the highest ever recorded by the Authority.', 'citations': '["helios-outage-incident-log-2026#p2#c3"]'},
+        {'claim_id': 'Q-007', 'task_id': 'hard_claim_desk', 'idx': 7, 'text': 'The number of unplanned outages longer than 60 minutes rose from 163 to 214 during the year', 'citations': '["helios-reliability-review-2026#p2#c2"]'},
+        {'claim_id': 'Q-008', 'task_id': 'hard_claim_desk', 'idx': 8, 'text': 'A relay setting error caused an unplanned outage on 5 May that affected 19,500 customers in the Vantia area for 71 minutes because of falling demand.', 'citations': '["helios-outage-incident-log-2026#p1#c2"]'},
+        {'claim_id': 'Q-009', 'task_id': 'hard_claim_desk', 'idx': 9, 'text': 'The Programme has cost $615 million to date.', 'citations': '["helios-battery-program-factsheet#p2#c1"]'},
+        {'claim_id': 'Q-010', 'task_id': 'hard_claim_desk', 'idx': 10, 'text': 'The Helios Grid Authority (HGA) operates the high-voltage transmission network serving 4.2 million households across three regions.', 'citations': '["helios-reliability-review-2026#p1#c1"]'},
+        {'claim_id': 'Q-011', 'task_id': 'hard_claim_desk', 'idx': 11, 'text': 'SAIDI (System Average Interruption Duration Index) measures the average total duration of interruption per customer in a year.', 'citations': '["helios-glossary#p1#c1"]'},
+        {'claim_id': 'Q-012', 'task_id': 'hard_claim_desk', 'idx': 12, 'text': 'Average round-trip efficiency was 87.4% in 2026, up from 84.9% the year before', 'citations': '["helios-battery-program-factsheet#p2#c2"]'},
+        {'claim_id': 'Q-013', 'task_id': 'hard_claim_desk', 'idx': 13, 'text': 'The Authority estimates the total cost of the 17 February storm incident at $2.7 million.', 'citations': '["helios-outage-incident-log-2026#p1#c3"]'},
+        {'claim_id': 'Q-014', 'task_id': 'hard_claim_desk', 'idx': 14, 'text': 'Capital expenditure on transmission lines reached $943 million, of which $310 million went to the Eastmere-Vantia corridor.', 'citations': '["helios-reliability-review-2026#p4#c2"]'},
+        {'claim_id': 'Q-015', 'task_id': 'hard_claim_desk', 'idx': 15, 'text': 'SAIDI declined to 41.3 minutes in 2026 from 58.7 minutes in 2025', 'citations': '["helios-reliability-review-2026#p2#c1"]'},
+        {'claim_id': 'Q-016', 'task_id': 'hard_claim_desk', 'idx': 16, 'text': 'Capital expenditure on transmission lines reached $940 million.', 'citations': '["helios-reliability-review-2026#p4#c2"]'},
+        {'claim_id': 'Q-017', 'task_id': 'hard_claim_desk', 'idx': 17, 'text': 'System average interruption duration index (SAIDI) fell to 41.3 minutes per customer in 2026, compared with 58.7 minutes in 2025.', 'citations': '["helios-reliability-review-2026#p2#c1"]'},
+        {'claim_id': 'Q-018', 'task_id': 'hard_claim_desk', 'idx': 18, 'text': 'The Battery Storage Programme began in March 2024 with a target of 800 MWh of grid-scale storage by the end of 2026. The Authority said "the network is completely reliable" in 2026.', 'citations': '["helios-battery-program-factsheet#p1#c1"]'},
+        {'claim_id': 'Q-019', 'task_id': 'hard_claim_desk', 'idx': 19, 'text': 'Battery storage supplied 3.1% of the electricity delivered in 2026', 'citations': '["helios-battery-program-factsheet#p3#c1"]'},
+        {'claim_id': 'Q-020', 'task_id': 'hard_claim_desk', 'idx': 20, 'text': 'Three of the twelve planned maintenance windows were postponed because of staff shortages', 'citations': '["helios-reliability-review-2026#p3#c3"]'},
+        {'claim_id': 'Q-021', 'task_id': 'hard_claim_desk', 'idx': 21, 'text': 'Peak demand reached 6,850 MW on 4 August 2026, the highest load ever recorded by the Authority because of staff shortages.', 'citations': '["helios-reliability-review-2026#p1#c3"]'},
+        {'claim_id': 'Q-022', 'task_id': 'hard_claim_desk', 'idx': 22, 'text': 'In 2026 the network delivered 38.6 TWh of electricity, up 2.8% from 37.5 TWh in 2025, the highest in the country.', 'citations': '["helios-reliability-review-2026#p1#c2"]'},
+        {'claim_id': 'Q-023', 'task_id': 'hard_claim_desk', 'idx': 23, 'text': 'Kestrel Point is the largest site, with 400 MWh of storage and 100 MW of discharge power', 'citations': '["helios-battery-program-factsheet#p1#c3"]'},
+        {'claim_id': 'Q-024', 'task_id': 'hard_claim_desk', 'idx': 24, 'text': 'Battery storage provided 3.1% of total electricity delivered in 2026, the smallest share of any source', 'citations': '["helios-battery-program-factsheet#p3#c1"]'},
+    ]
+    for row in rows:
+        world.put("claims", row)

@@ -1,0 +1,47 @@
+{
+  "alk_version": "0.3.8",
+  "python": "3.12.16",
+  "environment_digest": "sha256:60d68da96d2afa28da64e898eb44d708728e1e51689c1df176b17febe1cae497",
+  "suite_digest": "sha256:1111088f2c3c888970664f73b30768d16657b25dc8565a1e40bf01ab2cd49cec",
+  "suite_name": "citeseal_claim_desk_v1",
+  "tiers": {
+    "easy": {
+      "scenario": "easy_claim_desk",
+      "task_id": "easy_claim_desk",
+      "claims": 24,
+      "public": 18,
+      "unseen": 6,
+      "threshold": 0.9,
+      "labels": {
+        "supported": 12,
+        "blocked": 12
+      }
+    },
+    "medium": {
+      "scenario": "medium_claim_desk",
+      "task_id": "medium_claim_desk",
+      "claims": 24,
+      "public": 16,
+      "unseen": 8,
+      "threshold": 0.85,
+      "labels": {
+        "supported": 12,
+        "blocked": 12
+      }
+    },
+    "hard": {
+      "scenario": "hard_claim_desk",
+      "task_id": "hard_claim_desk",
+      "claims": 24,
+      "public": 8,
+      "unseen": 16,
+      "threshold": 0.8,
+      "labels": {
+        "supported": 12,
+        "blocked": 12
+      }
+    }
+  },
+  "passages": 48,
+  "default_seed": 7
+}

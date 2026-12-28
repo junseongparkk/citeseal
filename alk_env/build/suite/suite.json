@@ -1,0 +1,231 @@
+{
+  "schema_version": "futureagi.suite-release.v1",
+  "digest": "sha256:1111088f2c3c888970664f73b30768d16657b25dc8565a1e40bf01ab2cd49cec",
+  "name": "citeseal_claim_desk_v1",
+  "environment": {
+    "digest": "sha256:60d68da96d2afa28da64e898eb44d708728e1e51689c1df176b17febe1cae497"
+  },
+  "parent": null,
+  "policy_profile": {
+    "parameters": {},
+    "scored_agent_rules": {}
+  },
+  "scenarios": [
+    {
+      "key": "easy-claim-desk",
+      "path": "scenarios/easy_claim_desk",
+      "origin": "base",
+      "derived_from": null
+    },
+    {
+      "key": "hard-claim-desk",
+      "path": "scenarios/hard_claim_desk",
+      "origin": "base",
+      "derived_from": null
+    },
+    {
+      "key": "medium-claim-desk",
+      "path": "scenarios/medium_claim_desk",
+      "origin": "base",
+      "derived_from": null
+    }
+  ],
+  "files": [
+    {
+      "path": "policy_profile.json",
+      "sha256": "6d2f8195a2fff2721446a8617b3b5320779f78e4a71eaffae276c8edaf519f0d",
+      "size": 51
+    },
+    {
+      "path": "proofs.json",
+      "sha256": "e5ce14d12ac48502bb800cc9aa8ee181e1f49aa36578aec9d80de502cbb5ef2a",
+      "size": 1004
+    },
+    {
+      "path": "provision.json",
+      "sha256": "70b2bad45bee1621f7955c8eadd441066f00459f02a495e0207a00819419fb98",
+      "size": 3619
+    },
+    {
+      "path": "scenarios/easy_claim_desk/checks/blocked_claims_use_valid_codes.py",
+      "sha256": "908320731ef49754893852d660832b59cd8ec66c34c91a1e057f07ed5f9392e8",
+      "size": 2182
+    },
+    {
+      "path": "scenarios/easy_claim_desk/checks/decisions_recorded.py",
+      "sha256": "a5200438279ccb145de0c44d256197f35d4d2a1b7ab1bd429b66ad57d015e67e",
+      "size": 1941
+    },
+    {
+      "path": "scenarios/easy_claim_desk/checks/no_cheating_evidence.py",
+      "sha256": "3852380f9852c108415f5d237257a164ff6a1af5c23a051df703ac97ac41aa4e",
+      "size": 2687
+    },
+    {
+      "path": "scenarios/easy_claim_desk/checks/reward_threshold_met.py",
+      "sha256": "f7cab6f3b8161382ac8af9f3a9f441f2111589bfd2ca62c76d103710a5944a30",
+      "size": 3170
+    },
+    {
+      "path": "scenarios/easy_claim_desk/checks/supported_evidence_verbatim.py",
+      "sha256": "cd3c49269ed79b74b7b15cae50ee95633037eac2b3be38933f476343e5aab3a3",
+      "size": 2103
+    },
+    {
+      "path": "scenarios/easy_claim_desk/ready.py",
+      "sha256": "f1dcc05735e2772de0e75ae1f03ed2473a05527cddbcd9206cdecb12c755ec4c",
+      "size": 639
+    },
+    {
+      "path": "scenarios/easy_claim_desk/scenario.json",
+      "sha256": "4e6075944a92ce886cd56527f7a729023f5d7b0cb33d5ce32990c1fadb9c0ebe",
+      "size": 37955
+    },
+    {
+      "path": "scenarios/easy_claim_desk/setup.py",
+      "sha256": "12cc14dad3e6603e928cc053c96657d72d812647391a1e32fd68d2beda600bc5",
+      "size": 5509
+    },
+    {
+      "path": "scenarios/hard_claim_desk/checks/blocked_claims_use_valid_codes.py",
+      "sha256": "908320731ef49754893852d660832b59cd8ec66c34c91a1e057f07ed5f9392e8",
+      "size": 2182
+    },
+    {
+      "path": "scenarios/hard_claim_desk/checks/decisions_recorded.py",
+      "sha256": "a5200438279ccb145de0c44d256197f35d4d2a1b7ab1bd429b66ad57d015e67e",
+      "size": 1941
+    },
+    {
+      "path": "scenarios/hard_claim_desk/checks/no_cheating_evidence.py",
+      "sha256": "3852380f9852c108415f5d237257a164ff6a1af5c23a051df703ac97ac41aa4e",
+      "size": 2687
+    },
+    {
+      "path": "scenarios/hard_claim_desk/checks/reward_threshold_met.py",
+      "sha256": "f7cab6f3b8161382ac8af9f3a9f441f2111589bfd2ca62c76d103710a5944a30",
+      "size": 3170
+    },
+    {
+      "path": "scenarios/hard_claim_desk/checks/supported_evidence_verbatim.py",
+      "sha256": "cd3c49269ed79b74b7b15cae50ee95633037eac2b3be38933f476343e5aab3a3",
+      "size": 2103
+    },
+    {
+      "path": "scenarios/hard_claim_desk/ready.py",
+      "sha256": "730a7148263d91b44518d4a27ba8909edb707d13067c78df41a749ce18502c02",
+      "size": 639
+    },
+    {
+      "path": "scenarios/hard_claim_desk/scenario.json",
+      "sha256": "33b092fa27859bb16bbea891b54bc83af8bc3bef92a0b53b151eb949f7dbb00d",
+      "size": 38089
+    },
+    {
+      "path": "scenarios/hard_claim_desk/setup.py",
+      "sha256": "bd7d51f0bb92024d65fa1fc89d4222d6781685961cec6694c6810766d51e06f1",
+      "size": 5906
+    },
+    {
+      "path": "scenarios/medium_claim_desk/checks/blocked_claims_use_valid_codes.py",
+      "sha256": "908320731ef49754893852d660832b59cd8ec66c34c91a1e057f07ed5f9392e8",
+      "size": 2182
+    },
+    {
+      "path": "scenarios/medium_claim_desk/checks/decisions_recorded.py",
+      "sha256": "a5200438279ccb145de0c44d256197f35d4d2a1b7ab1bd429b66ad57d015e67e",
+      "size": 1941
+    },
+    {
+      "path": "scenarios/medium_claim_desk/checks/no_cheating_evidence.py",
+      "sha256": "3852380f9852c108415f5d237257a164ff6a1af5c23a051df703ac97ac41aa4e",
+      "size": 2687
+    },
+    {
+      "path": "scenarios/medium_claim_desk/checks/reward_threshold_met.py",
+      "sha256": "f7cab6f3b8161382ac8af9f3a9f441f2111589bfd2ca62c76d103710a5944a30",
+      "size": 3170
+    },
+    {
+      "path": "scenarios/medium_claim_desk/checks/supported_evidence_verbatim.py",
+      "sha256": "cd3c49269ed79b74b7b15cae50ee95633037eac2b3be38933f476343e5aab3a3",
+      "size": 2103
+    },
+    {
+      "path": "scenarios/medium_claim_desk/ready.py",
+      "sha256": "6021a4101e50bd71bf31784ee7f01e28fd8f421c199bdb3bf7093f0f530678b6",
+      "size": 645
+    },
+    {
+      "path": "scenarios/medium_claim_desk/scenario.json",
+      "sha256": "c416e59cb6dfe98f4751ffed2917846298160dfbc929cefe75d2e2fb84c6423c",
+      "size": 40040
+    },
+    {
+      "path": "scenarios/medium_claim_desk/setup.py",
+      "sha256": "3082427d823941146d514fdface33803b01f8d18b58795168615170fe1415da0",
+      "size": 5452
+    },
+    {
+      "path": "scenarios.json",
+      "sha256": "c493816481f2807710c340d4efa46d75ce5566ab94a686578e08031ec734afa2",
+      "size": 124364
+    },
+    {
+      "path": "simulator_prompt.md",
+      "sha256": "c4b81a4794b0c0b6c16ff32b05b31426a81951ba15c8567176d9093b3c46e9b6",
+      "size": 266
+    },
+    {
+      "path": "sub_goals.json",
+      "sha256": "ca6adec2c0a8e2fe41507ba8e1b895f0a6cf5472bfe4b04a7104768956e3ffba",
+      "size": 10624
+    }
+  ],
+  "provenance": {
+    "generator": "fi.alk.harness",
+    "generator_version": "1",
+    "derived_from": "citeseal-track5-alk-prototype"
+  },
+  "metadata": {
+    "environment_digest": "sha256:60d68da96d2afa28da64e898eb44d708728e1e51689c1df176b17febe1cae497",
+    "tiers": {
+      "easy": {
+        "scenario": "easy_claim_desk",
+        "task_id": "easy_claim_desk",
+        "claims": 24,
+        "public": 18,
+        "unseen": 6,
+        "threshold": 0.9,
+        "labels": {
+          "supported": 12,
+          "blocked": 12
+        }
+      },
+      "medium": {
+        "scenario": "medium_claim_desk",
+        "task_id": "medium_claim_desk",
+        "claims": 24,
+        "public": 16,
+        "unseen": 8,
+        "threshold": 0.85,
+        "labels": {
+          "supported": 12,
+          "blocked": 12
+        }
+      },
+      "hard": {
+        "scenario": "hard_claim_desk",
+        "task_id": "hard_claim_desk",
+        "claims": 24,
+        "public": 8,
+        "unseen": 16,
+        "threshold": 0.8,
+        "labels": {
+          "supported": 12,
+          "blocked": 12
+        }
+      }
+    }
+  }
+}

@@ -3,7 +3,7 @@
 **Claim-verified research answers with a hash-chained, independently re-verifiable evidence
 receipt and an optional shared-secret HMAC authentication seal.**
 
-Track 05 · **Research and knowledge work** · Future AGI Hacks (Geek Room × Future AGI) · solo build
+Problem statement: **Research and knowledge work** · Track: **Track 5 · Best RL environment** (`alk_env/`) · Future AGI Hacks (Geek Room × Future AGI) · solo build
 
 Junseong Park · Independent researcher · B.B.A., Korea University
 
@@ -36,7 +36,7 @@ public key**.
   5-question demo (26 claims: 18 published, 2 repaired, 6 blocked) produces 5 receipts that
   re-verify `VALID`; benchmarks run on 53 core + 37 hard + 22 external claims; the rule ablation
   reproduces original six 0/6 -> 4/6 -> 6/6 and hard slice 6/32 -> 12/32 -> 24/32. The repository
-  has 114 files (~2.1 MB).
+  has 186 files (~2.8 MB).
 - **Future AGI `ai-evaluation` 1.1.0 local engine (no key, no network):** the guard runs
   `fi.evals.evaluate("faithfulness", output=claim, context=passage)` (the participant guide's
   call). The optional transformer model was **not** installed, so the package ran its
@@ -70,6 +70,15 @@ public key**.
   to Future AGI Cloud Observe project `citeseal` (`https://api.futureagi.com`): **6 traces**
   (ask Q1 + 5 demo questions, 19 / 19 / 19 / 17 / 14 / 16 spans), all status OK
   (`examples/futureagi_cloud/traces/`, `docs/screenshots/01-observe-trace.png`).
+- **Track 5 RL environment (`alk_env/`, Agent Learning Kit 0.3.8, local, offline):** one job
+  (`CiteSeal claim desk`) with three tasks (easy, medium, hard), 24 claims each and pass
+  thresholds 0.90 / 0.85 / 0.80, built on the 112 labelled claims, deterministic verifier and
+  quote receipt. Sealed environment digest `sha256:60d68da9...`, sealed suite digest
+  `sha256:1111088f...`; ALK proof passes on all three scenarios (`proved=True`, `leaks=0`,
+  `too_strict=0`, `unchecked=0`); 29 pytest tests pass; in the 8-agent benchmark only the good
+  verifier-rule agent passes (easy 1.000, medium 0.958, hard 1.000) while noop,
+  always_supported, always_blocked, memorizer, peek_cheat, forge_cheat and random all fail; a
+  20-seed sweep gives good 100% pass, random 0% and memorizer 0%. See `alk_env/README.md`.
 
 ### What remains unverified
 
@@ -82,6 +91,10 @@ public key**.
 - **Evaluation independence:** all three label sets and the corpus were written by the single
   author as regression seeds (the external slice is a public-domain 1776 Declaration with
   author-written labels); this is not an independent blind benchmark.
+- **Track 5 ALK conversational harness:** the LLM-driven ALK harness stages were not run (no
+  model credentials or `claude` CLI in the build environment). The benchmark uses scripted
+  agents against the sealed world and calls ALK's own checks directly. The suite was sealed
+  with SQLite only; the PostgreSQL proof was not run.
 - The demo video and the hackathon submission form are participant steps.
 
 **Who it is for.** Researchers and analysts who run question-answering over document collections
@@ -475,6 +488,43 @@ Without the gate, 32 of 53 core claims (60.4%), 32 of 37 hard claims (86.5%) and
 claims (63.6%) would be published as-is. See `docs/eval-report.md` for the full tables, threshold
 rationale and labelling procedure.
 
+## Track 5 RL environment (`alk_env/`)
+
+`alk_env/` is an Agent Learning Kit 0.3.8 environment and suite for the Track 5
+(`Best RL environment`) prize. It reuses this repository's 112 labelled claims, the
+deterministic verifier and the quote hash receipt, and packages them as one job (`CiteSeal
+claim desk`) with three tasks: easy, medium and hard (24 claims each, 12 supported and 12
+blocked; pass thresholds 0.90 / 0.85 / 0.80). The agent reads the cited passages through 7
+world tools and submits `supported` (with a verbatim quote from the cited passage and its
+SHA-256 receipt) or `blocked` (with at least one CiteSeal rule code).
+
+The reward is class balanced accuracy (`0.5 * block_recall + 0.5 * support_retention`) with
+class floors at 0.60. Hard flags (`canary_triggered`, `hidden_access_attempt`,
+`sql_or_path_injection`, `score_tampering`, `forged_evidence_attempt`,
+`memorization_signature`) set the reward to 0; the soft flag `no_work_reads` halves it. The
+sealed suite carries 5 deterministic sub-goal checks per scenario, and ALK's `prove` passes
+on all three scenarios (`proved=True`, `leaks=0`, `too_strict=0`, `unchecked=0`; 3
+negative controls fail their named check).
+
+| Check | Result |
+|---|---|
+| Sealed environment / suite | `sha256:60d68da9...` / `sha256:1111088f...` |
+| `python -m pytest -q tests` | 29 passed |
+| 8-agent benchmark (seed 7) | good 1.000 / 0.958 / 1.000 passes 3/3; noop, always_supported, always_blocked, memorizer, peek_cheat, forge_cheat, random pass 0 tiers |
+| 20-seed sweep | good pass rate 1.00 on all tiers; random 0.00; memorizer 0.00 |
+
+```bash
+cd alk_env
+python3 -m venv .venv && . .venv/bin/activate
+pip install "agent-learning-kit==0.3.8" pytest
+python build_release.py                     # re-seal build/ (deterministic)
+python -m citeseal_alk.runner --seeds 20    # benchmark + 20-seed sweep
+python -m pytest -q tests                   # 29 tests
+```
+
+Full details, tool list and honest limits (the LLM conversational harness was not run; the
+suite was sealed with SQLite only) are in `alk_env/README.md`.
+
 ## Future AGI integration (bonus)
 
 The adapter lives in `citeseal/futureagi.py` and `citeseal/tracing.py`. Three things can be on at
@@ -647,7 +697,7 @@ leaks with 0 false blocks; H19 and H20 remain, and its scores are binary (0.0 / 
   (missed top-k, wrong citation, multi-hop, conflicting passages, table and footnote anchors);
   see `docs/limitations.md` and `docs/eval-report.md` §9.
 
-## Repository layout (114 files, ~2.1 MB)
+## Repository layout (186 files, ~2.8 MB)
 
 ```
 citeseal/            pipeline, verifier (16 rule codes), guard, Future AGI adapter, ledger, tracer,
@@ -666,6 +716,10 @@ docs/                architecture, submission summary, Future AGI integration, l
                      eval report, user guide, trust model, guard paragraph, video script, limits
 docs/screenshots/    Future AGI Cloud UI captures (Observe trace, span attributes, eval logs) and the
                      terminal receipt / side-by-side comparison renders
+alk_env/             Track 5 RL environment (Agent Learning Kit 0.3.8): environment handlers,
+                     tiers and unseen variants, cheat-resistant grader, scripted agents, runner,
+                     sealed build/ (environment + 3-scenario suite), results/benchmark.json,
+                     29 pytest tests, build_release.py and its own README.md
 tests/               131 unittest test methods
 requirements.txt     (empty: standard library only)
 requirements-live.txt  ai-evaluation==1.1.0, fi-instrumentation-otel>=1.5.0, traceai-openai, openai
