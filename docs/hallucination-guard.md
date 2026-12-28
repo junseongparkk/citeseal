@@ -9,7 +9,7 @@ numbers and their adjacent years must sit in the same passage; a from-A-to-B ran
 direction; polarity must match the best supporting sentence; change words (rise/fall) must agree;
 proper nouns must be grounded; a causal phrase's argument, superlative wording, scope words and
 comparisons must be backed by the evidence; and enough of the sentence's content words must be
-supported. A faithfulness guard then scores the claim against the cited passage with Future AGI's
+supported. A faithfulness/grounding guard then scores the claim against the cited passage with Future AGI's
 `ai-evaluation` package (`fi.evals.evaluate("faithfulness", output=claim, context=passage)`; the
 Future AGI Cloud hosted Turing guard uses the Cloud template `groundedness` with
 `model="turing_flash"` and scored 8 of 10 residual leaks with 0 false blocks in the measured run,
@@ -17,7 +17,7 @@ Future AGI Cloud hosted Turing guard uses the Cloud template `groundedness` with
 optional transformer model was not installed; the built-in deterministic scorer is used when the
 package is absent). A claim
 is published only when its citation resolves, the deterministic verifier finds no explicit
-evidence violation, and the configured faithfulness guard passes. Quoted text must match the source
+evidence violation, and the configured faithfulness/grounding guard passes. Quoted text must match the source
 verbatim; ordinary paraphrases are checked for evidence support rather than required to be
 verbatim. Claims that cannot be supported are repaired only under the documented relevance and
 re-verification gates, or held for human review. Contradicted claims are replaced with the

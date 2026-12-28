@@ -46,14 +46,14 @@ Show: `5 documents, 36 passages`; the Q1 output: 6 claims, 5 kept (4 verified, 1
 exporter: ...` on the Mode line; every kept sentence shows its source document/page, passage id
 and verbatim quote.
 
-> "Each claim gets a verifier verdict and a Future AGI faithfulness score. Only claims that pass
-> both are published."
+> "Each claim gets a verifier verdict and a Future AGI faithfulness/grounding score. Only claims
+> that pass both are published."
 
 ### 0:55-1:25: Error caught, repaired or blocked
 
 Point at claim 3 and claim 5:
 
-> "The model said SAIDI fell to **37.1 minutes**; the source says **41.3**. The gate rejects it with
+> "The replayed candidate answer says SAIDI fell to **37.1 minutes**; the source says **41.3**. The gate rejects it with
 > `NUMERIC_MISMATCH` and `NUMBER_ATTRIBUTION_MISMATCH`, replaces it with the source's own sentence,
 > and keeps the rejected sentence and its codes in the receipt. The uncited 2028 claim is blocked.
 > When a source sentence does not answer the question, the gate holds the claim instead of forcing
@@ -77,10 +77,10 @@ python3 -m citeseal anchor receipts/Q1.json
 > "Anyone can re-verify offline: ledger chain, receipt digest, provenance digests, corpus digest,
 > and every quote against the source. Change one word, 'three regions' to 'five regions', and
 > verification fails with `CLAIM_TEXT_TAMPERED`, `RECEIPT_DIGEST_MISMATCH` and
-> `PROVENANCE_MISMATCH`. That is tamper-**evident**, not tamper-proof: a shared-secret HMAC
-> authentication seal or the published anchor is what stops a full rebuild. The seal is not a
-> public-key signature: it needs the same shared key to verify. The receipt is not a signature; it
-> is a record you can check."
+> `PROVENANCE_MISMATCH`. That is tamper-**evident**, not tamper-proof: an out-of-band published
+> anchor lets others detect a rebuilt receipt, and HMAC verification requires the shared secret.
+> The seal is not a public-key signature: it needs the same shared key to verify. The receipt is not
+> a signature; it is a record you can check."
 
 Show `python3 -m citeseal report receipts/Q1.json --out report.html` for 5 seconds (the
 researcher-facing view: verified / repaired / blocked cards with links to each citation).

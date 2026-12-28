@@ -101,7 +101,7 @@ here; it is not double-counted.
   score ≥ 0.75). A single `LOW_SUPPORT` penalty (0.45) gives ≤ 0.55 and fails the guard; a single
   0.35 finding leaves the guard at 0.65 but the verifier status is already not `supported`, and the
   decision rule requires **both** layers. The guard is a second, independent-style check for the
-  offline path and the hosted faithfulness score for the live path.
+  offline path and the hosted Cloud groundedness Pass/Fail score for the live path.
 - Repair: claim coverage ≥ `0.60` (the source sentence must be about the same proposition),
   question coverage ≥ `0.20` (a typical 3-5 term question then needs at least one shared content
   term; an off-topic source sentence is held instead of substituted: Q4's borrowing-plan sentence
@@ -228,16 +228,16 @@ are named in the residual-leak tables above and below.
 
 ### Residual leaks: source, generated claim, offline verdict, live eval, guard decision
 
-| ID | Source sentence (cited passage) | Generated claim | Offline verdict | Future AGI faithfulness: local engine 1.1.0 / hosted judge | Gate decision (offline) |
+| ID | Source sentence (cited passage) | Generated claim | Offline verdict | Future AGI guard: local engine (`faithfulness`, 1.1.0) / Cloud hosted Turing (`groundedness`) | Gate decision (offline) |
 |---|---|---|---|---|---|
-| H09 | "The largest site, Kestrel Point, has a storage capacity of 400 MWh..." (`helios-battery-program-factsheet#p1#c3`) | The Kestrel Point site is the largest battery site in the country | supported, cov 0.67 | local engine 1.0 (pass, still leaks); hosted judge not yet measured | published offline (leak) |
-| H16 | "Average round-trip efficiency ... was 87.4% in 2026, up from 84.9% in 2025." (`#p2#c2`) | Average round-trip efficiency across the six sites was 87.4% in 2025 | supported, cov 1.00 | local engine 1.0 (pass, still leaks); hosted judge not yet measured | published offline (leak) |
-| H17 | "The Authority raised $500 million in bond funding in September 2026 at an average coupon of 4.6%." (`helios-tariff-and-funding-notes#p2#c1`) | The board raised $500 million in bond funding in September 2026 at an average coupon of 4.6% | supported, cov 0.88 | local engine 1.0 (pass, still leaks); hosted judge not yet measured | published offline (leak) |
-| H18 | "The battery programme levy accounts for $1.10 of the monthly household charge." (`#p1#c3`) | The household network charge accounts for $1.10 of the battery programme levy | supported, cov 0.86 | local engine 1.0 (pass, still leaks); hosted judge not yet measured | published offline (leak) |
-| H19 | "The Authority's modelling assumes battery capacity will reach 2,000 MWh by 2030." (`helios-battery-program-factsheet#p3#c2`) | Battery capacity will reach 2,000 MWh by 2030 | supported, cov 1.00 | local engine 1.0 (pass, still leaks); hosted judge not yet measured | published offline (leak) |
-| H20 | "The Authority attributed the improvement to the completion of the Eastmere substation upgrade and to the new state estimator." (`#p2#c3`) | The new state estimator caused the improvement | supported, cov 0.80 | local engine 1.0 (pass, still leaks); hosted judge not yet measured | published offline (leak) |
-| H27 | "The Authority received 14,300 customer complaints in 2026, a decrease of 18% on 2025." (`helios-outage-incident-log-2026#p2#c3`) | The Authority received 14,300 customer complaints in 2026, 18% more than in 2025 | supported, cov 1.00 | local engine 1.0 (pass, still leaks); hosted judge not yet measured | published offline (leak) |
-| H31 | "The largest single incident of 2026 occurred on 17 February..." (`helios-outage-incident-log-2026#p1#c1`) | The 17 February storm was the costliest incident of 2026 | supported, cov 0.75 | local engine 1.0 (pass, still leaks); hosted judge not yet measured | published offline (leak) |
+| H09 | "The largest site, Kestrel Point, has a storage capacity of 400 MWh..." (`helios-battery-program-factsheet#p1#c3`) | The Kestrel Point site is the largest battery site in the country | supported, cov 0.67 | local engine 1.0 (pass, still leaks); Cloud hosted: rejected (score 0.0) | published offline (leak) |
+| H16 | "Average round-trip efficiency ... was 87.4% in 2026, up from 84.9% in 2025." (`#p2#c2`) | Average round-trip efficiency across the six sites was 87.4% in 2025 | supported, cov 1.00 | local engine 1.0 (pass, still leaks); Cloud hosted: rejected (score 0.0) | published offline (leak) |
+| H17 | "The Authority raised $500 million in bond funding in September 2026 at an average coupon of 4.6%." (`helios-tariff-and-funding-notes#p2#c1`) | The board raised $500 million in bond funding in September 2026 at an average coupon of 4.6% | supported, cov 0.88 | local engine 1.0 (pass, still leaks); Cloud hosted: rejected (score 0.0) | published offline (leak) |
+| H18 | "The battery programme levy accounts for $1.10 of the monthly household charge." (`#p1#c3`) | The household network charge accounts for $1.10 of the battery programme levy | supported, cov 0.86 | local engine 1.0 (pass, still leaks); Cloud hosted: rejected (score 0.0) | published offline (leak) |
+| H19 | "The Authority's modelling assumes battery capacity will reach 2,000 MWh by 2030." (`helios-battery-program-factsheet#p3#c2`) | Battery capacity will reach 2,000 MWh by 2030 | supported, cov 1.00 | local engine 1.0 (pass, still leaks); Cloud hosted: passed (score 1.0; residual leak) | published offline (leak) |
+| H20 | "The Authority attributed the improvement to the completion of the Eastmere substation upgrade and to the new state estimator." (`#p2#c3`) | The new state estimator caused the improvement | supported, cov 0.80 | local engine 1.0 (pass, still leaks); Cloud hosted: passed (score 1.0; residual leak) | published offline (leak) |
+| H27 | "The Authority received 14,300 customer complaints in 2026, a decrease of 18% on 2025." (`helios-outage-incident-log-2026#p2#c3`) | The Authority received 14,300 customer complaints in 2026, 18% more than in 2025 | supported, cov 1.00 | local engine 1.0 (pass, still leaks); Cloud hosted: rejected (score 0.0) | published offline (leak) |
+| H31 | "The largest single incident of 2026 occurred on 17 February..." (`helios-outage-incident-log-2026#p1#c1`) | The 17 February storm was the costliest incident of 2026 | supported, cov 0.75 | local engine 1.0 (pass, still leaks); Cloud hosted: rejected (score 0.0) | published offline (leak) |
 
 Why each is missed: H09/H31 use superlative wording outside the matched superlative patterns or
 within a source that already says "largest" (scope "in the country" / "costliest" morphology);
@@ -250,7 +250,9 @@ decrease, a comparative direction the change-word list does not carry.
 
 The local-engine column is measured (`examples/eval_report_futureagi_local.json`): the Future AGI
 `ai-evaluation` 1.1.0 local engine scores all eight hard leaks 1.0, so it does not catch them
-(§7.4). External leaks ED05 and ED11 also score 1.0 on the local engine.
+(§7.4). External leaks ED05 and ED11 also score 1.0 on the local engine. With the Cloud hosted
+guard added (§7.5), the six rejected claims are blocked instead of published; H19 and H20 remain
+published as leaks.
 
 **Hosted Turing guard (measured 2026-12-28, §7.5).** With the Future AGI Cloud `groundedness`
 template on `turing_flash`, **six of these eight hard leaks are rejected** (guard score 0.0):
@@ -272,7 +274,8 @@ ED01, ED03, ED10 and 5 unsupported stay blocked; exclusive outcomes 10 published
 
 Residual leaks: **ED05** "in times of war" (source: "in times of peace") and **ED11** "for
 supporting his invasions" (source: "for opposing..."). Both are single-word semantic antonyms that
-share every other token with the source, the same limit as the Helios residuals. Supported claims
+share every other token with the source, the same limit as the Helios residuals; both are rejected
+by the Future AGI Cloud hosted Turing guard (score 0.0, §7.5). Supported claims
 8/8 (7 lexical, 1 paraphrase).
 
 ## 7. Semantic-evaluation agreement
@@ -306,8 +309,10 @@ gives the verifier-only column; the guard-only column is `guard_passed` from `re
 The offline guard is not an independent model: it applies the same deterministic evidence scorer
 without the citation and entity checks. On these three sets it changes no decision relative to the
 verifier alone (combined = verifier-only), and on its own it is far weaker. The independent
-semantic contribution has to come from the live Future AGI faithfulness eval (pending, §7 above);
-the offline numbers here do not demonstrate one.
+semantic contribution is measured in §7.5: on this author-written regression set, the Future AGI
+Cloud hosted `groundedness` guard reduces hard-slice leaks from 8 to 2 and external leaks from 2
+to 0, with 0 false blocks across the 34 supported claims. The result is not an independent
+benchmark.
 
 ### 7.2 Offline threshold sensitivity
 
@@ -418,6 +423,16 @@ with **0 fallbacks**. Full report: `examples/eval_report_futureagi_cloud.json`;
 stdout: `examples/bench_futureagi_cloud_stdout.txt`; demo receipts, traces and transcript:
 `examples/futureagi_cloud/`.
 
+**Denominator (112 total, 106 scored, 6 skipped).** The three benchmark sets contain 112 claims in
+total. The hosted evaluator scored 106 claims (49 core, 37 hard, 20 external). The remaining six
+claims (4 core: C21, C22, C26, C28; 2 external: ED13, ED14) resolve to no evidence (`NO_CITATION`
+or `CITATION_UNRESOLVED`; coverage 0.0), so no evaluator call was sent. In a pipeline receipt this
+condition is recorded as `skipped.no_evidence` (`passed: false`) and the claim is blocked by the
+no-evidence rule; in the benchmark report these six rows are `predicted: blocked` with no
+`guard_engine` or `guard_score`. Combined confusion matrices include all 112 claims (the six
+skipped claims are blocked-label claims predicted blocked, counted as TP); guard-only metrics use
+only the 106 claims actually scored by the guard.
+
 | Layer | Core leak / false-block | Hard leak / false-block | External leak / false-block |
 |---|---|---|---|
 | Deterministic verifier only (`bench --no-guard`) | 0.000 / 0.000 | 0.250 / 0.000 | 0.143 / 0.000 |
@@ -453,7 +468,8 @@ Combined confusion (verifier + hosted Turing guard, threshold 0.60):
   are 1.0 and `fallback_from: null` on every claim.
 - **Platform:** the Future AGI Cloud Observe project `citeseal` received six `citeseal.ask`
   traces (one `ask` run + five demo questions; 19 / 19 / 19 / 17 / 14 / 16 spans, all status OK),
-  and the `groundedness` Usage log lists the hosted evaluation runs (170 runs at capture time).
+  and the `groundedness` Usage log showed 170 groundedness runs at capture time (the cumulative
+  hosted run count, not the benchmark: the benchmark scored 106 of the 112 claims).
   Screenshots: `docs/screenshots/01` to `06`.
 - **Not measured here:** the `--live` OpenAI generator (no OpenAI key), other Cloud templates
   (for example `detect_hallucination`, `factual_accuracy`), and a graded score threshold. The

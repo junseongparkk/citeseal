@@ -1,7 +1,7 @@
 # Limits, threat model, and what CiteSeal does not do
 
 CiteSeal does not "verify and remove hallucination". Its claim is narrower and testable: it filters
-explicit evidence errors deterministically, adds a faithfulness guard for semantic support, replaces
+explicit evidence errors deterministically, adds a faithfulness/grounding guard for semantic support, replaces
 a contradicted sentence with the source's own sentence only when that is safe, and holds (blocks,
 for human review) whatever it cannot confirm. The limits below are part of that claim.
 

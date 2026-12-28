@@ -40,6 +40,17 @@ Future AGI local engine while the trace stays local. Point `FI_TRACES_URL` at a 
 Future AGI: `http://localhost:4318`) to add traceAI export. `python3 -m citeseal doctor` prints
 both values and every installed package, never a credential.
 
+### Guard environments at a glance
+
+Terminology: faithfulness/grounding guard is the product-level gate; `faithfulness` is the
+local-engine metric name and `groundedness` is the Future AGI Cloud eval template.
+
+| Environment | Engine label | Eval / template | Score scale |
+|---|---|---|---|
+| Built-in offline | `offline.deterministic` | n/a (deterministic grounding scorer) | 0 to 1 (continuous) |
+| Future AGI `ai-evaluation` 1.1.0 local engine | `futureagi.local.faithfulness` | `faithfulness` | 0.0 / 0.4 / 1.0 (word-overlap fallback) |
+| Future AGI Cloud hosted Turing | `futureagi.turing_flash.groundedness` | `groundedness` (`CITESEAL_FA_EVAL=groundedness`) | 0.0 / 1.0 (Pass/Fail) |
+
 ## Evaluate: `ai-evaluation`
 
 The participant guide's call, and the default when the package is installed:
@@ -121,7 +132,7 @@ allowed = verdict.supported and guard.passed
 ```
 
 A claim reaches the answer only when the deterministic verifier finds no rule violation **and** the
-faithfulness guard passes. Otherwise the claim is repaired (source sentence, only if it covers the
+faithfulness/grounding guard passes. Otherwise the claim is repaired (source sentence, only if it covers the
 claim, is relevant to the question, re-verifies and passes the guard) or blocked, and the guard
 result is stored with it. With the Future AGI local engine this is why 4 supported core claims are
 held as `GUARD_REJECTED` (`docs/eval-report.md` §7.4): the conservative side of "uncertain claims

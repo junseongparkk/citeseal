@@ -9,7 +9,7 @@ Junseong Park · Independent researcher · B.B.A., Korea University
 
 > **CiteSeal is a claim-level trust layer for research agents.** It checks each generated claim
 > against page-anchored source passages, uses deterministic rules for verifiable errors and a
-> configured faithfulness guard, repairs contradicted claims, blocks unsupported claims, and
+> configured faithfulness/grounding guard, repairs contradicted claims, blocks unsupported claims, and
 > records every decision in a hash-chained, independently re-verifiable evidence receipt with an
 > optional shared-secret HMAC authentication seal.
 
@@ -17,9 +17,9 @@ Junseong Park · Independent researcher · B.B.A., Korea University
 
 Ask a question about a document collection. CiteSeal retrieves the passages, a generator writes
 candidate sentences with `[passage_id]` citations, and a deterministic verifier plus a
-faithfulness guard decide **sentence by sentence** whether each claim survives. **A claim is
+faithfulness/grounding guard decide **sentence by sentence** whether each claim survives. **A claim is
 published only when its citation resolves, the deterministic verifier finds no explicit evidence
-violation, and the configured faithfulness guard passes. Quoted text must match the source
+violation, and the configured faithfulness/grounding guard passes. Quoted text must match the source
 verbatim; ordinary paraphrases are checked for evidence support rather than required to be
 verbatim.** Claims that cannot be supported are repaired only under the documented relevance and
 re-verification gates, or held for human review; everything else is blocked and listed. Every
@@ -49,12 +49,19 @@ public key**.
   cleared (the account had been waitlisted earlier that day), the guard ran against Future AGI
   Cloud with a free Developer plan key (no card): engine `futureagi.turing_flash.groundedness`
   (model `turing_flash`, Cloud eval template `groundedness`, threshold 0.60), 106 benchmark
-  claims guard-scored, **0 fallbacks**. On the same 53 core + 37 hard + 22 external claims:
-  core 32/0/0/21 (accuracy 1.000), hard 30/2/0/5 (accuracy 0.946), external 14/0/0/8 (accuracy
-  1.000). The hosted guard caught **8 of the 10 residual leaks** (6 of 8 hard: H09, H16, H17,
-  H18, H27, H31; both external: ED05, ED11) with **0 false blocks**, where the `ai-evaluation`
-  local engine caught 0 of 10 and held 4 supported core claims. The two remaining hard leaks
-  (H19 hedge removal, H20 causal strengthening) still pass the guard. Evidence:
+  claims guard-scored, **0 fallbacks**. The three sets hold 112 claims in total; the evaluator
+  scored 106 (49 core, 37 hard, 20 external) and the other six (C21, C22, C26, C28 in core;
+  ED13, ED14 in external) resolve to no evidence (`NO_CITATION` or `CITATION_UNRESOLVED`), so no
+  evaluator call was sent; the pipeline records that condition as `skipped.no_evidence` and
+  blocks the claim. Combined confusion matrices include all 112 claims; guard-only metrics use
+  only the 106 scored claims. On the same 53 core + 37 hard + 22 external claims: core 32/0/0/21
+  (accuracy 1.000), hard 30/2/0/5 (accuracy 0.946), external 14/0/0/8 (accuracy 1.000). The
+  hosted guard caught **8 of the 10 residual leaks** (6 of 8 hard: H09, H16, H17, H18, H27, H31;
+  both external: ED05, ED11) with **0 false blocks** on the 34 supported claims, where the
+  `ai-evaluation` local engine caught 0 of 10 and held 4 supported core claims. The two remaining
+  hard leaks (H19 hedge removal, H20 causal strengthening) still pass the guard. The Cloud
+  Usage log showed 170 groundedness runs at capture time (the cumulative hosted run count, not
+  the benchmark); the benchmark scored 106 claims. Evidence:
   `examples/eval_report_futureagi_cloud.json`, `examples/futureagi_cloud/` (5 demo receipts + 1
   ask receipt, 6 traces, transcript), `examples/bench_futureagi_cloud_stdout.txt`.
 - **Future AGI `traceAI` (`fi-instrumentation-otel` 1.5.2):** OTLP/HTTP export to a local
@@ -102,8 +109,8 @@ reader, and a receipt that records what happened.
 
 - **Python 3.10+ with the standard library only**: the whole offline pipeline, verifier, ledger,
   retriever, CLI and tests run with zero third-party packages.
-- **Future AGI `ai-evaluation`** (`fi.evals.evaluate`): the faithfulness guard. With the package
-  installed, the default is the participant guide's call
+- **Future AGI `ai-evaluation`** (`fi.evals.evaluate`): the faithfulness/grounding guard. With the
+  package installed, the default is the participant guide's call
   `evaluate("faithfulness", output=claim, context=passage)` on the local engine that ships inside
   `ai-evaluation` (no key, no network). Setting `CITESEAL_FA_MODEL=turing_flash` with
   `FI_API_KEY` and `FI_SECRET_KEY` sends the same call to Future AGI's hosted Turing engine
@@ -113,6 +120,9 @@ reader, and a receipt that records what happened.
   exported over OTLP/HTTP to the collector in `FI_TRACES_URL` (for example a self-hosted Future AGI
   at `http://localhost:4318`). Without a configured collector the trace stays in local JSON Lines.
 - Optional **OpenAI** chat model for live candidate generation (`--live`).
+
+Terminology: the product-level gate is the faithfulness/grounding guard; the `ai-evaluation` local
+engine's metric is `faithfulness`, and the Future AGI Cloud eval template is `groundedness`.
 
 ## How one run works
 
@@ -137,9 +147,10 @@ question
    │                         DIRECTION_WORD_NOT_IN_SOURCE · UNSUPPORTED_CAUSE · UNSUPPORTED_SUPERLATIVE
    │                         UNSUPPORTED_SCOPE · UNSUPPORTED_COMPARISON · LOW_SUPPORT
    ▼
-[guard]       faithfulness eval of claim vs cited passage
+[guard]       faithfulness/grounding eval of claim vs cited passage
    │            Future AGI ai-evaluation: fi.evals.evaluate("faithfulness", output=claim, context=passage)
    │              local engine (no key) by default; hosted Turing when CITESEAL_FA_MODEL=turing_flash + keys
+   │              (on Future AGI Cloud the eval template is groundedness: CITESEAL_FA_EVAL=groundedness)
    │            offline: deterministic grounding scorer with the same contract (package not installed)
    ▼
 [repair]      contradicted claim → source sentence, only if it covers the claim, re-verifies,
@@ -283,9 +294,10 @@ its cited passage in a checkable way):
 | `LOW_SUPPORT` | sentence whose content words are not mostly grounded in the cited passage |
 
 **Semantic support** (does the passage actually imply this sentence?) is the job of the
-faithfulness guard: `fi.evals.evaluate("faithfulness", …)` on Future AGI's hosted model in live
-mode, an equivalent deterministic scorer offline. A claim is published only when the verifier finds
-no violation **and** the guard passes. Claims the gate cannot support are held back
+faithfulness/grounding guard: the Future AGI local engine calls
+`fi.evals.evaluate("faithfulness", …)`, the Future AGI Cloud hosted Turing guard calls the
+`groundedness` template, and an equivalent deterministic scorer runs offline. A claim is
+published only when the verifier finds no violation **and** the guard passes. Claims the gate cannot support are held back
 (`receipt.blocked[]`, `citeseal review`), not passed silently. This is why the product claim is
 precise: CiteSeal deterministically filters explicit evidence errors, adds a semantic faithfulness
 layer, and holds uncertain claims. It does not claim to eliminate every possible hallucination.
@@ -387,6 +399,16 @@ that scores a claim against its cited context. Engine label in every receipt and
 **0 `fallback_from`**. Full report: `examples/eval_report_futureagi_cloud.json`; receipts, traces
 and transcript: `examples/futureagi_cloud/`.
 
+**Denominator (112 total, 106 scored, 6 skipped).** The three benchmark sets contain 112 claims
+in total. The hosted evaluator scored 106 claims (49 core, 37 hard, 20 external). The remaining
+six claims (4 core: C21, C22, C26, C28; 2 external: ED13, ED14) resolve to no evidence
+(`NO_CITATION` or `CITATION_UNRESOLVED`, coverage 0.0), so no evaluator call was sent; in a
+pipeline receipt this condition is recorded as `skipped.no_evidence` (passed: false) and the
+claim is blocked by the no-evidence rule. Combined confusion matrices include all 112 claims;
+guard-only metrics use only claims actually scored by the guard. The Cloud `groundedness` Usage
+log is a separate count: 170 groundedness runs at capture time (cumulative hosted runs), not the
+106 scored benchmark claims.
+
 | Set | n (blocked / supported) | TP | FN (leak) | FP (false block) | TN | Accuracy | Leak / false-block | Outcomes |
 |---|---|---:|---:|---:|---:|---:|---|---|
 | Core labelled claims | 53 (32 / 21) | 32 | 0 | 0 | 21 | 1.000 | 0.000 / 0.000 | 21 published + 15 repaired + 17 blocked/held = 53 |
@@ -407,8 +429,9 @@ and transcript: `examples/futureagi_cloud/`.
 - **Live artefacts:** the 5 demo receipts (`mode: futureagi`, `guard_engine:
   futureagi.turing_flash.groundedness`, `fallback_from: null`) give the same totals as offline
   (26 claims: 18 published · 2 repaired · 6 blocked) and re-verify `VALID`; traceAI exported 6
-  traces to Cloud Observe project `citeseal`, and the `groundedness` Usage log lists the hosted
-  evaluation runs. Captures: `docs/screenshots/01-observe-trace.png` ... `06-live-vs-offline-comparison.png`.
+  traces to Cloud Observe project `citeseal`, and the `groundedness` Usage log showed 170
+  groundedness runs at capture time (cumulative hosted runs, separate from the 106 scored
+  benchmark claims). Captures: `docs/screenshots/01-observe-trace.png` ... `06-live-vs-offline-comparison.png`.
 
 ### Before / after: what each rule family added (reproducible ablation)
 
@@ -424,9 +447,10 @@ reported in `docs/eval-report.md` §5:
 
 The first stage is the failure the eval showed: the original six adversarial claims were
 published as written (0/6). The rule families were added one group at a time against those
-failures; the remaining 8 hard leaks and 2 external leaks are named in
-`docs/eval-report.md` §5-§6 and are the class the semantic judge and human review are meant to
-catch.
+failures. The remaining 8 hard leaks and 2 external leaks are the deterministic-only residuals
+named in `docs/eval-report.md` §5-§6: the hosted Cloud `groundedness` guard rejects 8 of those
+10, leaving H19 (hedge removal) and H20 (causal strengthening), and human review is the layer
+for what the guard still passes (§7.5).
 
 **Per-type results** (from `examples/eval_report.json` → `by_type`):
 
@@ -440,10 +464,10 @@ swap ("the board raised $500 million"), H18 relation swap (subject/object revers
 removal ("will reach 2,000 MWh" without "modelling assumes"), H20 causal strengthening
 ("caused" vs "attributed"), H27 comparative direction ("18% more than" vs "a decrease of 18%"),
 H31 synthesised superlative ("costliest" is outside the superlative word list). External leaks:
-ED05 ("in times of war" vs "in times of peace"), ED11 ("supporting" vs "opposing"). These are the
-class of error a semantic faithfulness judge (a hosted LLM judge) and human review are meant to
-catch. The Future AGI `ai-evaluation` local engine that ran here did **not** catch any of them
-(0 of 8 hard, 0 of 2 external). The Future AGI Cloud hosted Turing guard caught **6 of the 8**
+ED05 ("in times of war" vs "in times of peace"), ED11 ("supporting" vs "opposing"). These 10
+are the deterministic-only residuals, the class of error a semantic faithfulness/grounding judge
+and human review are meant to catch. The Future AGI `ai-evaluation` local engine that ran here
+did **not** catch any of them (0 of 8 hard, 0 of 2 external). The Future AGI Cloud hosted Turing guard caught **6 of the 8**
 hard leaks (H09, H16, H17, H18, H27, H31) and **both** external leaks; H19 and H20 still pass
 it (`docs/eval-report.md` §7.5).
 
@@ -514,8 +538,8 @@ FI_TRACES_URL=http://localhost:4318
 
 Leave `CITESEAL_FA_MODEL` empty: the open-source stack does not include the Turing models (an
 Enterprise licence feature), so the guard keeps running on the Future AGI local engine while the
-spans land in the self-hosted Observe project `citeseal`. With Future AGI Cloud (when the waitlist
-clears) or an Enterprise licence, set `CITESEAL_FA_MODEL=turing_flash` to move the guard to the
+spans land in the self-hosted Observe project `citeseal`. With Future AGI Cloud (waitlist cleared
+2026-12-28) or an Enterprise licence, set `CITESEAL_FA_MODEL=turing_flash` to move the guard to the
 hosted Turing engine; the same `.env` works by dropping the two local URLs.
 
 If a Future AGI call fails (network, auth, quota), the receipt records the fallback explicitly:
@@ -562,12 +586,12 @@ numbers and their adjacent years must sit in the same passage; a from-A-to-B ran
 direction; polarity must match the best supporting sentence; change words (rise/fall) must agree;
 proper nouns must be grounded; a causal phrase's argument, superlative wording, scope words and
 comparisons must be backed by the evidence; and enough of the sentence's content words must be
-supported. A faithfulness guard then scores the claim against the cited passage with Future AGI's
+supported. A faithfulness/grounding guard then scores the claim against the cited passage with Future AGI's
 `ai-evaluation` package (`fi.evals.evaluate("faithfulness", output=claim, context=passage)`:
 its local word-overlap fallback by default, Future AGI's hosted Turing model when
 `CITESEAL_FA_MODEL=turing_flash` and keys are set, the built-in deterministic scorer when the
 package is absent). A claim is published only when its citation resolves, the deterministic
-verifier finds no explicit evidence violation, and the configured faithfulness guard passes.
+verifier finds no explicit evidence violation, and the configured faithfulness/grounding guard passes.
 Quoted text must match the source verbatim; ordinary paraphrases are checked for evidence
 support rather than required to be verbatim. Claims that cannot be supported are repaired only
 under the documented relevance and re-verification gates, or held for human review.
@@ -588,10 +612,12 @@ signature); uncertainty is held back rather than guessed.
 - The deterministic verifier is lexical: it catches wrong numbers, quotes, polarity, entities,
   direction, attribution, causal arguments, superlatives, scope and comparisons, but semantic
   rewrites that reuse the source's vocabulary can pass (8 of 32 hard-slice blocked claims; 2 of 14
-  external blocked claims). The semantic faithfulness judge is the second layer for that class of
+  external blocked claims). The faithfulness/grounding guard is the second layer for that class of
   error; the offline scorer and the Future AGI `ai-evaluation` local engine are both lexical
-  (word-overlap) and cannot replace an LLM judge, so a hosted judge's agreement has not been
-  measured yet.
+  (word-overlap) and cannot replace an LLM judge. The Future AGI Cloud hosted Turing guard was
+  measured (`docs/eval-report.md` §7.5): it rejected 8 of the 10 residual leaks with 0 false
+  blocks on the 34 supported claims, while H19 and H20 remain and other judge models were not
+  measured.
 - The bundled corpus and all label sets were written in this repository by the single author as a
   regression seed, not an independent blind test. The external slice (public-domain 1776
   Declaration) is a real document but its labels were also written by the author.
