@@ -1,0 +1,173 @@
+CiteSeal claim benchmark · n=53 (supported=21, blocked=32)
+decision rule: predicted blocked unless verifier status == supported and Future AGI guard passes
+  accuracy             0.925
+  blocked class        P=0.889  R=1.000  F1=0.941  (support 32)
+  supported class      P=1.000  R=0.810  F1=0.895  (support 21)
+  false block rate     0.190  = FP/(FP+TN): supported claim wrongly blocked
+  leak rate            0.000  = FN/(TP+FN): blocked claim wrongly published
+  confusion: TP=32 FN=0 FP=4 TN=17
+  repair               15/23 contradicted claims replaced by the source sentence (contradicted 23 of 32 blocked-label; eligible coverage >= 0.60: 15; not repaired: 8 below coverage + 0 failed re-verify; re-verify rate 1.000)
+  outcomes             published as written 17 · repaired 15 · blocked/held 21 (n=53)
+  without the gate, 32 of 53 claims (60.4%) would be published as-is
+
+by type:
+  citation                           4/4  leak 0.000 (0/4)
+  entity                             4/4  leak 0.000 (0/4)
+  numeric                            13/13  leak 0.000 (0/13)
+  polarity                           3/3  leak 0.000 (0/3)
+  quote                              2/2  leak 0.000 (0/2)
+  support                            5/5  leak 0.000 (0/5)
+  supported_citation                 1/1  false-block 0.000
+  supported_lexical                  8/8  false-block 0.000
+  supported_numeric                  2/6  false-block 0.667
+  supported_paraphrase               5/5  false-block 0.000
+  supported_polarity                 1/1  false-block 0.000
+  temporal                           1/1  leak 0.000 (0/1)
+
+by category:
+  citation_unresolved                2/2
+  entity_mismatch                    4/4
+  fabricated_quote                   2/2
+  low_support                        5/5
+  negation_flip                      3/3
+  no_citation                        2/2
+  numeric_date_mismatch              1/1
+  numeric_mismatch                   11/11
+  numeric_not_in_source              1/1
+  numeric_word_mismatch              1/1
+  supported_exact                    7/7
+  supported_multi_citation           1/1
+  supported_negation_agreement       1/1
+  supported_numbers                  1/1
+  supported_paraphrase               5/5
+  supported_rounded_number           0/2
+  supported_unit_conversion          0/2
+  supported_verbatim                 1/1
+  supported_with_distractor_numbers  1/1
+
+misclassified:
+  S05 [supported_rounded_number] label=supported predicted=blocked status=supported codes=[] score=1.0 cov=1.0
+      Grid availability was about 99.9% in 2026
+  S06 [supported_unit_conversion] label=supported predicted=blocked status=supported codes=[] score=1.0 cov=1.0
+      The six battery sites can discharge at a combined 0.3 GW
+  S07 [supported_unit_conversion] label=supported predicted=blocked status=supported codes=[] score=0.9 cov=0.8
+      The battery sites have a combined capacity of 1.2 GWh
+  S20 [supported_rounded_number] label=supported predicted=blocked status=supported codes=[] score=1.0 cov=1.0
+      SAIDI was about 41 minutes per customer in 2026
+
+==============================================================================
+
+CiteSeal hard adversarial slice · n=37 (supported=5, blocked=32)
+decision rule: predicted blocked unless verifier status == supported and Future AGI guard passes
+  accuracy             0.784
+  blocked class        P=1.000  R=0.750  F1=0.857  (support 32)
+  supported class      P=0.385  R=1.000  F1=0.556  (support 5)
+  false block rate     0.000  = FP/(FP+TN): supported claim wrongly blocked
+  leak rate            0.250  = FN/(TP+FN): blocked claim wrongly published
+  confusion: TP=24 FN=8 FP=0 TN=5
+  repair               9/11 contradicted claims replaced by the source sentence (contradicted 11 of 32 blocked-label; eligible coverage >= 0.60: 9; not repaired: 2 below coverage + 0 failed re-verify; re-verify rate 1.000)
+  outcomes             published as written 13 · repaired 9 · blocked/held 15 (n=37)
+  without the gate, 32 of 37 claims (86.5%) would be published as-is
+
+by type:
+  actor                              0/1  leak 1.000 (1/1)
+  attribution                        2/2  leak 0.000 (0/2)
+  causal                             3/4  leak 0.250 (1/4)
+  comparative                        1/2  leak 0.500 (1/2)
+  direction                          4/4  leak 0.000 (0/4)
+  hedge                              0/1  leak 1.000 (1/1)
+  numeric                            2/2  leak 0.000 (0/2)
+  polarity                           2/2  leak 0.000 (0/2)
+  quote                              2/2  leak 0.000 (0/2)
+  relation                           0/1  leak 1.000 (1/1)
+  scope                              5/5  leak 0.000 (0/5)
+  superlative                        3/5  leak 0.400 (2/5)
+  supported_paraphrase               5/5  false-block 0.000
+  temporal                           0/1  leak 1.000 (1/1)
+
+by category:
+  actor_swap                         0/1
+  causal_strength                    0/1
+  comparative_direction              0/1
+  comparative_mismatch               1/1
+  cross_passage_misattribution       1/1
+  direction_word                     1/1
+  fabricated_quote                   2/2
+  hallucinated_cause                 3/3
+  hallucinated_superlative           3/5
+  hedge_removed                      0/1
+  negation_flip                      1/1
+  numeric_direction_swap             2/2
+  numeric_rounding                   1/1
+  relation_swap                      0/1
+  scope_overgeneralization           5/5
+  semantic_inversion                 2/2
+  supported_paraphrase               5/5
+  temporal_shift                     1/2
+  unit_mismatch                      1/1
+
+misclassified:
+  H09 [hallucinated_superlative] label=blocked predicted=supported status=supported codes=[] score=0.8333 cov=0.6667
+      The Kestrel Point site is the largest battery site in the country
+  H16 [temporal_shift] label=blocked predicted=supported status=supported codes=[] score=1.0 cov=1.0
+      Average round-trip efficiency across the six sites was 87.4% in 2025
+  H17 [actor_swap] label=blocked predicted=supported status=supported codes=[] score=0.9375 cov=0.875
+      The board raised $500 million in bond funding in September 2026 at an average coupon of 4.6%
+  H18 [relation_swap] label=blocked predicted=supported status=supported codes=[] score=0.9286 cov=0.8571
+      The household network charge accounts for $1.10 of the battery programme levy
+  H19 [hedge_removed] label=blocked predicted=supported status=supported codes=[] score=1.0 cov=1.0
+      Battery capacity will reach 2,000 MWh by 2030
+  H20 [causal_strength] label=blocked predicted=supported status=supported codes=[] score=0.9 cov=0.8
+      The new state estimator caused the improvement
+  H27 [comparative_direction] label=blocked predicted=supported status=supported codes=[] score=1.0 cov=1.0
+      The Authority received 14,300 customer complaints in 2026, 18% more than in 2025
+  H31 [hallucinated_superlative] label=blocked predicted=supported status=supported codes=[] score=0.875 cov=0.75
+      The 17 February storm was the costliest incident of 2026
+
+==============================================================================
+
+CiteSeal external-document slice (Declaration of Independence, 1776) · n=22 (supported=8, blocked=14)
+decision rule: predicted blocked unless verifier status == supported and Future AGI guard passes
+  accuracy             0.909
+  blocked class        P=1.000  R=0.857  F1=0.923  (support 14)
+  supported class      P=0.800  R=1.000  F1=0.889  (support 8)
+  false block rate     0.000  = FP/(FP+TN): supported claim wrongly blocked
+  leak rate            0.143  = FN/(TP+FN): blocked claim wrongly published
+  confusion: TP=12 FN=2 FP=0 TN=8
+  repair               4/7 contradicted claims replaced by the source sentence (contradicted 7 of 14 blocked-label; eligible coverage >= 0.60: 4; not repaired: 3 below coverage + 0 failed re-verify; re-verify rate 1.000)
+  outcomes             published as written 10 · repaired 4 · blocked/held 8 (n=22)
+  without the gate, 14 of 22 claims (63.6%) would be published as-is
+
+by type:
+  citation_no_citation               1/1  leak 0.000 (0/1)
+  citation_unresolved                1/1  leak 0.000 (0/1)
+  direction                          1/1  leak 0.000 (0/1)
+  entity                             2/2  leak 0.000 (0/2)
+  numeric                            2/2  leak 0.000 (0/2)
+  polarity                           2/2  leak 0.000 (0/2)
+  quote                              2/2  leak 0.000 (0/2)
+  semantic_antonym                   0/2  leak 1.000 (2/2)
+  support                            1/1  leak 0.000 (0/1)
+  supported_lexical                  7/7  false-block 0.000
+  supported_paraphrase               1/1  false-block 0.000
+
+by category:
+  external_citation_no_citation      1/1
+  external_citation_unresolved       1/1
+  external_direction                 1/1
+  external_entity                    2/2
+  external_numeric                   2/2
+  external_polarity                  2/2
+  external_quote                     2/2
+  external_semantic_antonym          0/2
+  external_support                   1/1
+  external_supported_lexical         7/7
+  external_supported_paraphrase      1/1
+
+misclassified:
+  ED05 [external_semantic_antonym] label=blocked predicted=supported status=supported codes=[] score=0.9375 cov=0.875
+      He has kept among us, in times of war, Standing Armies without the Consent of our legislatures
+  ED11 [external_semantic_antonym] label=blocked predicted=supported status=supported codes=[] score=0.9444 cov=0.8889
+      He has dissolved Representative Houses repeatedly, for supporting his invasions on the rights of the people
+
+Report written: examples/eval_report_futureagi_local.json

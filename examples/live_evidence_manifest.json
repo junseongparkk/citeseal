@@ -1,0 +1,70 @@
+{
+  "status": "partial",
+  "note": "Executed 2026-12-28: the Future AGI ai-evaluation 1.1.0 local-engine guard (fi.evals.evaluate('faithfulness', output=claim, context=cited_passages), no key, no network) and the traceAI (fi-instrumentation-otel 1.5.2) OTLP/HTTP export to a local collector (5 requests, 85 spans, project citeseal, type observe). Pending: a hosted Turing run (Future AGI Cloud account is waitlisted; a self-hosted Future AGI stack serves Turing models only with an Enterprise licence) and the six Observe/eval UI screenshots on a self-hosted Docker stack (docs/live-evidence-runbook.md). Offline artifacts stay labelled offline.deterministic / local.jsonl.",
+  "captured_at": "2026-12-28",
+  "futureagi_project": "citeseal",
+  "qid": "Q1",
+  "local_engine": {
+    "package": "ai-evaluation 1.1.0",
+    "guard_engine": "futureagi.local.faithfulness",
+    "call": "fi.evals.evaluate('faithfulness', output=claim, context=cited_passages)",
+    "demo_transcript": "examples/futureagi_local/demo_transcript.txt",
+    "receipts": [
+      "examples/futureagi_local/Q1-receipt.json",
+      "examples/futureagi_local/Q2-receipt.json",
+      "examples/futureagi_local/Q3-receipt.json",
+      "examples/futureagi_local/Q4-receipt.json",
+      "examples/futureagi_local/Q5-receipt.json"
+    ],
+    "bench_report": "examples/eval_report_futureagi_local.json",
+    "bench_summary": {
+      "core": {"tp": 32, "fn": 0, "fp": 4, "tn": 17, "accuracy": 0.925, "leak_rate": 0.0, "false_block_rate": 0.190, "held_supported_ids": ["S05", "S06", "S07", "S20"]},
+      "hard": {"tp": 24, "fn": 8, "fp": 0, "tn": 5, "accuracy": 0.784, "leak_rate": 0.25, "false_block_rate": 0.0},
+      "external": {"tp": 12, "fn": 2, "fp": 0, "tn": 8, "accuracy": 0.909, "leak_rate": 0.143, "false_block_rate": 0.0},
+      "leaks_caught": {"hard": 0, "external": 0},
+      "guard_fallback_count": 0,
+      "guard_engine_character": "word-overlap fallback (lexical heuristic, not a semantic judge); the optional transformer model was not installed",
+      "rounding": "three decimals, round half up from exact counts (core accuracy 49/53 = 0.925, false-block 4/21 = 0.190)"
+    }
+  },
+  "traceai": {
+    "package": "fi-instrumentation-otel 1.5.2",
+    "exporter": "futureagi.traceai",
+    "endpoint": "local OTLP/HTTP receiver at http://127.0.0.1:4318 (/tracer/v1/traces)",
+    "requests": 5,
+    "spans": 85,
+    "resource": {"project_name": "citeseal", "project_type": "observe"},
+    "trace_files": [
+      "examples/futureagi_local/traces/Q1-trace.jsonl",
+      "examples/futureagi_local/traces/Q2-trace.jsonl",
+      "examples/futureagi_local/traces/Q3-trace.jsonl",
+      "examples/futureagi_local/traces/Q4-trace.jsonl",
+      "examples/futureagi_local/traces/Q5-trace.jsonl"
+    ],
+    "otlp_spans": "examples/futureagi_local/traceai-otlp-spans.jsonl",
+    "capture_log": "examples/futureagi_local/traceai-capture.txt"
+  },
+  "ablation_report": "examples/ablation_report.json",
+  "hosted_turing": {
+    "measured": false,
+    "guard_engine": "futureagi.turing_flash.faithfulness",
+    "needs": "Future AGI Cloud key (account waitlisted) or a self-hosted Future AGI Enterprise licence; set CITESEAL_FA_MODEL=turing_flash with FI_API_KEY and FI_SECRET_KEY"
+  },
+  "screenshots": {
+    "01_observe_trace": "docs/screenshots/01-observe-trace.png",
+    "02_observe_verify_claim": "docs/screenshots/02-observe-verify-claim.png",
+    "03_guard_eval_attributes": "docs/screenshots/03-guard-eval-attributes.png",
+    "04_platform_eval_table": "docs/screenshots/04-platform-eval-table.png",
+    "05_live_receipt_mode": "docs/screenshots/05-live-receipt-mode.png",
+    "06_live_vs_offline_comparison": "docs/screenshots/06-live-vs-offline-comparison.png"
+  },
+  "screenshots_captured": false,
+  "means": {
+    "doctor_mode_line": "mode: futureagi · guard_engine: futureagi.local.faithfulness · trace_exporter: local.jsonl (or futureagi.traceai with FI_TRACES_URL)",
+    "receipt_mode": "futureagi",
+    "receipt_guard_engine": "futureagi.local.faithfulness",
+    "trace_exporter": "futureagi.traceai",
+    "fallback_occurred": false,
+    "hosted_turing_measured": false
+  }
+}

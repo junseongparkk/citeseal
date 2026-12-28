@@ -1,0 +1,370 @@
+{
+  "schema": "citeseal.receipt/1",
+  "question": "How much did the Authority spend in 2026 and on what?",
+  "q_id": "Q5",
+  "generated_at": "2026-12-27T00:00:00Z",
+  "mode": "offline",
+  "corpus_digest": "sha256:6b57ec338967635f5f7ffb4c5ac2d6666805049df34261557ea0ad16bd6da805",
+  "provenance": {
+    "verifier_ruleset": "citeseal.verifier/2",
+    "rule_codes": [
+      "QUOTE_NOT_IN_SOURCE",
+      "NUMERIC_MISMATCH",
+      "NUMERIC_DIRECTION_MISMATCH",
+      "NUMBER_ATTRIBUTION_MISMATCH",
+      "NEGATION_MISMATCH",
+      "DIRECTION_WORD_CONTRADICTED",
+      "WORD_POLARITY_MISMATCH",
+      "NO_CITATION",
+      "CITATION_UNRESOLVED",
+      "ENTITY_NOT_IN_SOURCE",
+      "DIRECTION_WORD_NOT_IN_SOURCE",
+      "UNSUPPORTED_CAUSE",
+      "UNSUPPORTED_SUPERLATIVE",
+      "UNSUPPORTED_SCOPE",
+      "UNSUPPORTED_COMPARISON",
+      "LOW_SUPPORT"
+    ],
+    "min_support": 0.5,
+    "guard_threshold": 0.6,
+    "guard_eval": "faithfulness",
+    "guard_engine": "offline.deterministic",
+    "generator": {
+      "source": "replay",
+      "model": null
+    },
+    "candidate_sha256": "a409f9818d8e5797a6ea056dbaf9fb0bcc92eb30b3e358ca9c7d342b4bd95133",
+    "top_k": 4,
+    "on_fail": "quote",
+    "recovery_min_coverage": 0.65,
+    "repair_min_coverage": 0.6,
+    "repair_min_question_coverage": 0.2,
+    "documents": {
+      "helios-battery-program-factsheet": {
+        "title": "Helios Grid Authority: Battery Storage Programme Fact Sheet",
+        "passages": 8,
+        "pages": [
+          1,
+          2,
+          3
+        ],
+        "sha256": "sha256:a5837b68e56ad0ebbf19e03e359aac7a2ea0e010334504a14aff61334d43b6d0"
+      },
+      "helios-glossary": {
+        "title": "Helios Grid Authority: Glossary",
+        "passages": 3,
+        "pages": [
+          1
+        ],
+        "sha256": "sha256:c1c24fd08a1d2d96fc5604b9b7dbd2b9bb79f3c9c00ae8a574ce606133bc42c3"
+      },
+      "helios-outage-incident-log-2026": {
+        "title": "Helios Grid Authority: Significant Outage Incident Log, 2026",
+        "passages": 8,
+        "pages": [
+          1,
+          2,
+          3
+        ],
+        "sha256": "sha256:b90310fffd03c24521f0a10f245d24a413828e1196f4a125d01a12c2b85eda5d"
+      },
+      "helios-reliability-review-2026": {
+        "title": "Helios Grid Authority: 2026 Transmission Reliability Review",
+        "passages": 12,
+        "pages": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "sha256": "sha256:59e3321a1af7cdc3d2e5761bc0839a779ff7caaa40c850a8a73fa0b2b2ad612e"
+      },
+      "helios-tariff-and-funding-notes": {
+        "title": "Helios Grid Authority: Tariff and Funding Notes 2026",
+        "passages": 5,
+        "pages": [
+          1,
+          2
+        ],
+        "sha256": "sha256:a7c782c44e42ee73432b2c6dc9b845cf0a3eaeefa88d131b7ee5de831066b885"
+      }
+    },
+    "input_sha256": "c0a6269e1404d9ab3bd885e20b2d45408a040193e1202cb86ce39ce9d8ca0138",
+    "output_sha256": "8cc6c00036a10ed5185071e9fe591acb6bc186a1fea6278968fc4496be078710",
+    "corpus_digest": "sha256:6b57ec338967635f5f7ffb4c5ac2d6666805049df34261557ea0ad16bd6da805"
+  },
+  "summary": {
+    "claims_total": 5,
+    "published": 4,
+    "repaired": 1,
+    "blocked": 0
+  },
+  "answer": [
+    {
+      "claim_id": "c1",
+      "index": 1,
+      "action": "published",
+      "text": "Operating expenditure was $1.84 billion in 2026, 6.1% above the approved budget of $1.73 billion.",
+      "status": "supported",
+      "codes": [],
+      "findings": [],
+      "score": 1.0,
+      "coverage": 1.0,
+      "recovered": false,
+      "guard": {
+        "engine": "offline.deterministic",
+        "eval_name": "faithfulness",
+        "score": 1.0,
+        "passed": true,
+        "reason": "5/5 content terms grounded; numeric, quote and polarity checks passed",
+        "threshold": 0.6,
+        "latency_ms": 0.0,
+        "fallback_from": null
+      },
+      "citations": [
+        {
+          "passage_id": "helios-reliability-review-2026#p4#c1",
+          "doc_id": "helios-reliability-review-2026",
+          "title": "Helios Grid Authority: 2026 Transmission Reliability Review",
+          "page": 4,
+          "paragraph": 1,
+          "quote": "Operating expenditure was $1.84 billion in 2026, 6.1% above the approved budget of $1.73 billion.",
+          "quote_sha256": "9afc6feeecf3cdaeff71b4c87d097a0726f816e9643256d72910c97c250d16c2"
+        }
+      ]
+    },
+    {
+      "claim_id": "c2",
+      "index": 2,
+      "action": "published",
+      "text": "Capital expenditure on transmission lines reached $940 million, of which $310 million went to the Eastmere-Vantia corridor.",
+      "status": "supported",
+      "codes": [],
+      "findings": [],
+      "score": 1.0,
+      "coverage": 1.0,
+      "recovered": false,
+      "guard": {
+        "engine": "offline.deterministic",
+        "eval_name": "faithfulness",
+        "score": 1.0,
+        "passed": true,
+        "reason": "9/9 content terms grounded; numeric, quote and polarity checks passed",
+        "threshold": 0.6,
+        "latency_ms": 0.0,
+        "fallback_from": null
+      },
+      "citations": [
+        {
+          "passage_id": "helios-reliability-review-2026#p4#c2",
+          "doc_id": "helios-reliability-review-2026",
+          "title": "Helios Grid Authority: 2026 Transmission Reliability Review",
+          "page": 4,
+          "paragraph": 2,
+          "quote": "Capital expenditure on transmission lines reached $940 million, of which $310 million went to the Eastmere-Vantia corridor.",
+          "quote_sha256": "237d5e6c9fed5a77d21165c10c84c0269f749107f12cbb91ef6a0099897dc893"
+        }
+      ]
+    },
+    {
+      "claim_id": "c3",
+      "index": 3,
+      "action": "repaired",
+      "text": "The Authority expects capital expenditure to remain flat in 2027 at approximately $950 million.",
+      "original_text": "The Authority expects capital expenditure to rise to $1.2 billion in 2027.",
+      "status": "repaired",
+      "repaired_from_status": "contradicted",
+      "codes": [
+        "NUMERIC_MISMATCH",
+        "NUMBER_ATTRIBUTION_MISMATCH",
+        "DIRECTION_WORD_NOT_IN_SOURCE"
+      ],
+      "findings": [
+        {
+          "code": "NUMERIC_MISMATCH",
+          "severity": "contradicted",
+          "message": "number(s) not in the cited evidence: $1.2 billion"
+        },
+        {
+          "code": "NUMBER_ATTRIBUTION_MISMATCH",
+          "severity": "contradicted",
+          "message": "number(s) and adjacent year never appear together in one cited passage: $1.2 billion / 2027"
+        },
+        {
+          "code": "DIRECTION_WORD_NOT_IN_SOURCE",
+          "severity": "unsupported",
+          "message": "change word(s) not stated in the evidence: rise"
+        }
+      ],
+      "score": 1.0,
+      "coverage": 1.0,
+      "recovered": false,
+      "guard": {
+        "engine": "offline.deterministic",
+        "eval_name": "faithfulness",
+        "score": 1.0,
+        "passed": true,
+        "reason": "8/8 content terms grounded; numeric, quote and polarity checks passed",
+        "threshold": 0.6,
+        "latency_ms": 0.0,
+        "fallback_from": null
+      },
+      "citations": [
+        {
+          "passage_id": "helios-reliability-review-2026#p4#c3",
+          "doc_id": "helios-reliability-review-2026",
+          "title": "Helios Grid Authority: 2026 Transmission Reliability Review",
+          "page": 4,
+          "paragraph": 3,
+          "quote": "The Authority expects capital expenditure to remain flat in 2027 at approximately $950 million.",
+          "quote_sha256": "eb69ab03a9947b41947658a53e21becfdc6fce35e3decea8ceb4bf41f5415485"
+        }
+      ],
+      "repair": {
+        "policy": "source_sentence",
+        "source_passage_id": "helios-reliability-review-2026#p4#c3",
+        "source_doc_id": "helios-reliability-review-2026",
+        "source_title": "Helios Grid Authority: 2026 Transmission Reliability Review",
+        "source_page": 4,
+        "source_paragraph": 3,
+        "source_quote": "The Authority expects capital expenditure to remain flat in 2027 at approximately $950 million.",
+        "rejected_text_sha256": "3e529830ebc185c02804a85f9e93d457b599e3d09f795604bc4dd654788f45ca",
+        "rejected_codes": [
+          "NUMERIC_MISMATCH",
+          "NUMBER_ATTRIBUTION_MISMATCH",
+          "DIRECTION_WORD_NOT_IN_SOURCE"
+        ],
+        "reverified_status": "supported",
+        "reverified_codes": [],
+        "reverified_score": 1.0,
+        "guard_passed": true,
+        "question_relevance": 0.3333,
+        "question_relevance_threshold": 0.2,
+        "claim_coverage": 0.6667,
+        "claim_coverage_threshold": 0.6
+      }
+    },
+    {
+      "claim_id": "c4",
+      "index": 4,
+      "action": "published",
+      "text": "Battery storage provided 3.1% of total electricity delivered in 2026.",
+      "status": "supported",
+      "codes": [],
+      "findings": [],
+      "score": 1.0,
+      "coverage": 1.0,
+      "recovered": false,
+      "guard": {
+        "engine": "offline.deterministic",
+        "eval_name": "faithfulness",
+        "score": 1.0,
+        "passed": true,
+        "reason": "6/6 content terms grounded; numeric, quote and polarity checks passed",
+        "threshold": 0.6,
+        "latency_ms": 0.0,
+        "fallback_from": null
+      },
+      "citations": [
+        {
+          "passage_id": "helios-battery-program-factsheet#p3#c1",
+          "doc_id": "helios-battery-program-factsheet",
+          "title": "Helios Grid Authority: Battery Storage Programme Fact Sheet",
+          "page": 3,
+          "paragraph": 1,
+          "quote": "Battery storage provided 3.1% of total electricity delivered in 2026.",
+          "quote_sha256": "d36e9d88987adb266935f1d665449fd5119ceb384bd72d070c95ccd4e4905e15"
+        }
+      ]
+    },
+    {
+      "claim_id": "c5",
+      "index": 5,
+      "action": "published",
+      "text": "The Authority raised $500 million in bond funding in September 2026.",
+      "status": "supported",
+      "codes": [],
+      "findings": [],
+      "score": 1.0,
+      "coverage": 1.0,
+      "recovered": false,
+      "guard": {
+        "engine": "offline.deterministic",
+        "eval_name": "faithfulness",
+        "score": 1.0,
+        "passed": true,
+        "reason": "6/6 content terms grounded; numeric, quote and polarity checks passed",
+        "threshold": 0.6,
+        "latency_ms": 0.0,
+        "fallback_from": null
+      },
+      "citations": [
+        {
+          "passage_id": "helios-tariff-and-funding-notes#p2#c1",
+          "doc_id": "helios-tariff-and-funding-notes",
+          "title": "Helios Grid Authority: Tariff and Funding Notes 2026",
+          "page": 2,
+          "paragraph": 1,
+          "quote": "The Authority raised $500 million in bond funding in September 2026 at an average coupon of 4.6%.",
+          "quote_sha256": "7ae3a40036f7434911e4189aa05b06030a6d41a710b0fbe659d14c7b213f57a6"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "ledger": [
+    {
+      "seq": 1,
+      "claim_id": "c1",
+      "action": "published",
+      "verdict": "supported",
+      "text_sha256": "9afc6feeecf3cdaeff71b4c87d097a0726f816e9643256d72910c97c250d16c2",
+      "quote_sha256": "9afc6feeecf3cdaeff71b4c87d097a0726f816e9643256d72910c97c250d16c2",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "entry_hash": "a286e1488ace568585002fdba20640983e8a5c3d614d0cf02070c7293b5fb452"
+    },
+    {
+      "seq": 2,
+      "claim_id": "c2",
+      "action": "published",
+      "verdict": "supported",
+      "text_sha256": "237d5e6c9fed5a77d21165c10c84c0269f749107f12cbb91ef6a0099897dc893",
+      "quote_sha256": "237d5e6c9fed5a77d21165c10c84c0269f749107f12cbb91ef6a0099897dc893",
+      "prev_hash": "a286e1488ace568585002fdba20640983e8a5c3d614d0cf02070c7293b5fb452",
+      "entry_hash": "83565e2258772b252c71b7f5e8135995319a551b8f848c4cc4c7b6bb129d72cd"
+    },
+    {
+      "seq": 3,
+      "claim_id": "c3",
+      "action": "repaired",
+      "verdict": "repaired",
+      "text_sha256": "eb69ab03a9947b41947658a53e21becfdc6fce35e3decea8ceb4bf41f5415485",
+      "quote_sha256": "eb69ab03a9947b41947658a53e21becfdc6fce35e3decea8ceb4bf41f5415485",
+      "prev_hash": "83565e2258772b252c71b7f5e8135995319a551b8f848c4cc4c7b6bb129d72cd",
+      "rejected_text_sha256": "3e529830ebc185c02804a85f9e93d457b599e3d09f795604bc4dd654788f45ca",
+      "entry_hash": "6a85e0597273c516f202b101e9075b6ccb7eadd1bd55decd07caf85749809028"
+    },
+    {
+      "seq": 4,
+      "claim_id": "c4",
+      "action": "published",
+      "verdict": "supported",
+      "text_sha256": "d36e9d88987adb266935f1d665449fd5119ceb384bd72d070c95ccd4e4905e15",
+      "quote_sha256": "d36e9d88987adb266935f1d665449fd5119ceb384bd72d070c95ccd4e4905e15",
+      "prev_hash": "6a85e0597273c516f202b101e9075b6ccb7eadd1bd55decd07caf85749809028",
+      "entry_hash": "c4e780fbad934d9a49f1ddc40b98e39e178a3f6e9330015d9b2ca1c694dac241"
+    },
+    {
+      "seq": 5,
+      "claim_id": "c5",
+      "action": "published",
+      "verdict": "supported",
+      "text_sha256": "7e3ed4c391ce1032eead7a8f70cbbdb35fe26a6cf6bc7039bfb0a1ae633e40b1",
+      "quote_sha256": "7ae3a40036f7434911e4189aa05b06030a6d41a710b0fbe659d14c7b213f57a6",
+      "prev_hash": "c4e780fbad934d9a49f1ddc40b98e39e178a3f6e9330015d9b2ca1c694dac241",
+      "entry_hash": "eee199c94b54bc23174ec2e19a4fd099efb1e4a0c027b12522eb34fbd189cf8f"
+    }
+  ],
+  "head_hash": "eee199c94b54bc23174ec2e19a4fd099efb1e4a0c027b12522eb34fbd189cf8f",
+  "receipt_digest": "sha256:1acec15c72e19b5ff195c2c00e6c4299c64f18392d928b75b0f52d9a17737d38"
+}

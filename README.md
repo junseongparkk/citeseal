@@ -1,0 +1,568 @@
+# CiteSeal
+
+**Claim-verified research answers with a hash-chained, independently re-verifiable evidence
+receipt and an optional shared-secret HMAC authentication seal.**
+
+Track 05 · **Research and knowledge work** · Future AGI Hacks (Geek Room × Future AGI) · solo build
+
+Junseong Park · Independent researcher · B.B.A., Korea University
+
+> **CiteSeal is a claim-level trust layer for research agents.** It checks each generated claim
+> against page-anchored source passages, uses deterministic rules for verifiable errors and a
+> configured faithfulness guard, repairs contradicted claims, blocks unsupported claims, and
+> records every decision in a hash-chained, independently re-verifiable evidence receipt with an
+> optional shared-secret HMAC authentication seal.
+
+### What it does
+
+Ask a question about a document collection. CiteSeal retrieves the passages, a generator writes
+candidate sentences with `[passage_id]` citations, and a deterministic verifier plus a
+faithfulness guard decide **sentence by sentence** whether each claim survives. **A claim is
+published only when its citation resolves, the deterministic verifier finds no explicit evidence
+violation, and the configured faithfulness guard passes. Quoted text must match the source
+verbatim; ordinary paraphrases are checked for evidence support rather than required to be
+verbatim.** Claims that cannot be supported are repaired only under the documented relevance and
+re-verification gates, or held for human review; everything else is blocked and listed. Every
+verdict is written into a hash-chained, independently re-verifiable evidence receipt
+(tamper-evident; optional shared-secret HMAC authentication seal). The hash chain, receipt
+integrity checks (digest, provenance, corpus match) and every quote can be re-verified offline
+by anyone holding the receipt and the corpus (`citeseal verify`); checking the optional HMAC seal
+requires the same shared secret, and `key_id` is a public identifier for key selection, **not a
+public key**.
+
+### What has been executed
+
+- **Offline pipeline (Python 3.10+ standard library only):** 131 unittest test methods pass; the
+  5-question demo (26 claims: 18 published, 2 repaired, 6 blocked) produces 5 receipts that
+  re-verify `VALID`; benchmarks run on 53 core + 37 hard + 22 external claims; the rule ablation
+  reproduces original six 0/6 -> 4/6 -> 6/6 and hard slice 6/32 -> 12/32 -> 24/32. The repository
+  has 90 files (~1.0 MB).
+- **Future AGI `ai-evaluation` 1.1.0 local engine (no key, no network):** the guard runs
+  `fi.evals.evaluate("faithfulness", output=claim, context=passage)` (the participant guide's
+  call). The optional transformer model was **not** installed, so the package ran its
+  **word-overlap fallback** (a lexical heuristic; scores 0.0 / 0.4 / 1.0). It is **not a semantic
+  judge**: it caught **0 of the 8 hard and 0 of the 2 external residual leaks (0/10)**, and it
+  held **4 of the 21 supported core claims (false-block 4/21 = 0.190)**; combined core accuracy is
+  49/53 = 0.925. Evidence: `examples/eval_report_futureagi_local.json`,
+  `examples/futureagi_local/`, `examples/ablation_report.json`.
+- **Future AGI `traceAI` (`fi-instrumentation-otel` 1.5.2):** OTLP/HTTP export to a local
+  collector: **5 requests, 85 spans** for the 5 demo questions (resource `project_name=citeseal`,
+  `project_type=observe`; `examples/futureagi_local/traceai-otlp-spans.jsonl`).
+
+### What remains unverified
+
+- **Hosted Turing** (`model="turing_flash"`): implemented and unit-tested with injected fakes,
+  **not run** against Future AGI Cloud (account waitlisted) or a self-hosted Enterprise licence.
+  No offline or local-engine number is a hosted Turing result.
+- **OpenAI `--live` generation** and the **Future AGI Observe UI screenshots** on a self-hosted
+  Docker stack: not executed / not captured.
+- **Semantic agreement of a model judge:** the local word-overlap fallback added no leak detection
+  (0/10) and cost 4/21 supported core claims; a hosted LLM judge's agreement and threshold are
+  unmeasured.
+- **Evaluation independence:** all three label sets and the corpus were written by the single
+  author as regression seeds (the external slice is a public-domain 1776 Declaration with
+  author-written labels); this is not an independent blind benchmark.
+- The demo video and the hackathon submission form are participant steps.
+
+**Who it is for.** Researchers and analysts who run question-answering over document collections
+and need to see, sentence by sentence, what the answer rests on, and developers who run the
+pipeline from the CLI. `python3 -m citeseal report receipt.json --out report.html` turns a receipt
+into a page where each claim links to its cited passage, shows verified / repaired / blocked, and
+shows the source sentence for every repair. See `docs/user-guide.md`.
+
+---
+
+## The problem
+
+A research agent writes a confident report and quietly makes things up: a percentage that changed,
+a quote that does not exist, a name that is not in the source, a citation that points nowhere. The
+reader has no cheap way to check. Teams that run Q&A over policy manuals, compliance codes or due
+diligence files need two things the usual chatbot does not give them:
+
+1. **every sentence links to a real source** (exact document, page and quote), and
+2. **the agent can show how it caught its own mistakes**.
+
+CiteSeal is a gate for exactly that: an evidence verifier that sits between the generator and the
+reader, and a receipt that records what happened.
+
+## Stack
+
+- **Python 3.10+ with the standard library only**: the whole offline pipeline, verifier, ledger,
+  retriever, CLI and tests run with zero third-party packages.
+- **Future AGI `ai-evaluation`** (`fi.evals.evaluate`): the faithfulness guard. With the package
+  installed, the default is the participant guide's call
+  `evaluate("faithfulness", output=claim, context=passage)` on the local engine that ships inside
+  `ai-evaluation` (no key, no network). Setting `CITESEAL_FA_MODEL=turing_flash` with
+  `FI_API_KEY` and `FI_SECRET_KEY` sends the same call to Future AGI's hosted Turing engine.
+- **Future AGI `traceAI`** (`fi-instrumentation-otel`): OpenTelemetry spans for every step,
+  exported over OTLP/HTTP to the collector in `FI_TRACES_URL` (for example a self-hosted Future AGI
+  at `http://localhost:4318`). Without a configured collector the trace stays in local JSON Lines.
+- Optional **OpenAI** chat model for live candidate generation (`--live`).
+
+## How one run works
+
+```
+question
+   │
+   ▼
+[retrieve]    BM25 over page-anchored passages
+   │
+   ▼
+[generate]    candidate sentences, each ending with [doc-1#p3#c1]
+   │
+   ▼
+[decompose]   one claim per sentence + its citation ids + quoted spans
+   │
+   ▼
+[verify]      deterministic checks per claim (citeseal/verifier.py, 16 rule codes)
+   │            Contradicted: QUOTE_NOT_IN_SOURCE · NUMERIC_MISMATCH · NUMERIC_DIRECTION_MISMATCH
+   │                         NUMBER_ATTRIBUTION_MISMATCH · NEGATION_MISMATCH · DIRECTION_WORD_CONTRADICTED
+   │                         WORD_POLARITY_MISMATCH
+   │            Unsupported:  NO_CITATION · CITATION_UNRESOLVED · ENTITY_NOT_IN_SOURCE
+   │                         DIRECTION_WORD_NOT_IN_SOURCE · UNSUPPORTED_CAUSE · UNSUPPORTED_SUPERLATIVE
+   │                         UNSUPPORTED_SCOPE · UNSUPPORTED_COMPARISON · LOW_SUPPORT
+   ▼
+[guard]       faithfulness eval of claim vs cited passage
+   │            Future AGI ai-evaluation: fi.evals.evaluate("faithfulness", output=claim, context=passage)
+   │              local engine (no key) by default; hosted Turing when CITESEAL_FA_MODEL=turing_flash + keys
+   │            offline: deterministic grounding scorer with the same contract (package not installed)
+   ▼
+[repair]      contradicted claim → source sentence, only if it covers the claim, re-verifies,
+   │          passes the guard, and is relevant to the question; otherwise held as blocked
+   │          unsupported claim → blocked and listed with its reason codes
+   ▼
+[seal]        hash-chained ledger + provenance + optional shared-secret HMAC-SHA256 seal → receipt.json
+   │          `citeseal verify` re-checks the chain, quotes, provenance digests and corpus offline
+```
+
+Every step is one span in the trace (`citeseal.ask → retrieve → generate → decompose →
+verify_claim ×N → guard_eval ×N → repair → seal`).
+
+## Quickstart
+
+From the repository root (no dependencies needed for the offline demo):
+
+```bash
+python3 -m citeseal demo                                    # five questions, printed walkthrough
+python3 -m citeseal ask --qid Q1 --out receipts/Q1.json --trace-dir traces
+python3 -m citeseal verify receipts/Q1.json                 # re-verify the receipt offline → VALID
+python3 -m citeseal report receipts/Q1.json --out report.html   # researcher-facing HTML view
+python3 -m citeseal anchor receipts/Q1.json                 # compact anchor string (head hash + digest)
+python3 -m citeseal review receipts/Q1.json                 # human review queue: blocked claims + closest passages
+python3 -m citeseal bench --hard --external                 # 53 core + 37 hard + 22 external claims
+python3 -m citeseal bench --ablation --hard --external      # before/after: original six 0/6 → 4/6 → 6/6
+python3 -m citeseal doctor                                  # mode, guard engine, trace exporter, packages
+python3 -m citeseal list                                    # corpus documents and replay questions
+python3 -m unittest discover -s tests                       # 131 unittest test methods
+```
+
+### Turning on Future AGI (one pip install, no account)
+
+```bash
+python3 -m pip install -r requirements-live.txt   # ai-evaluation 1.1.0 + fi-instrumentation-otel + openai
+python3 -m citeseal doctor                        # mode: futureagi · guard_engine: futureagi.local.faithfulness
+python3 -m citeseal ask --qid Q1 --out receipts/Q1-futureagi.json --trace-dir traces
+python3 -m citeseal bench --hard --external --json examples/eval_report_futureagi_local.json
+```
+
+With `ai-evaluation` importable, `doctor` prints `mode: futureagi` and every claim is scored by
+`fi.evals.evaluate("faithfulness", output=claim, context=passage)` on the package's local engine
+(no model argument, no key). To export the same spans through `traceAI`, point `FI_TRACES_URL` at
+an OTLP/HTTP collector (self-hosted Future AGI: `http://localhost:4318`; see
+`docs/live-evidence-runbook.md` §0). `CITESEAL_GUARD=offline` forces the built-in deterministic
+guard even when the package is installed.
+
+`examples/demo_transcript.txt` is the captured output of `python3 -m citeseal demo`, and
+`examples/demo/` holds the five receipts and five traces it produced. `examples/Q1-report.html` is
+the HTML report of the Q1 receipt, `examples/review_Q2.txt` is a review-queue transcript, and
+`examples/sealed_Q1-receipt.json` is a receipt with a shared-secret HMAC authentication seal
+(public demo key `demo-seal-key-not-secret`, example only; never use it for a real receipt, see
+below).
+
+### Example output (excerpt from `examples/demo_transcript.txt`, question Q1)
+
+```
+Answer (5 of 6 claims kept: 4 verified, 1 repaired):
+  [1] (verified) The Helios Grid Authority operates a transmission network serving 4.2 million households across three regions.
+       source: Helios Grid Authority: 2026 Transmission Reliability Review, p.1 [helios-reliability-review-2026#p1#c1]
+  [3] (repaired) System average interruption duration index (SAIDI) fell to 41.3 minutes per customer in 2026, compared with 58.7 minutes in 2025.
+       model sentence replaced: System average interruption duration index (SAIDI) fell to 37.1 minutes per customer in 2026 from 58.7 minutes in 2025.
+       rejected because: NUMERIC_MISMATCH, NUMBER_ATTRIBUTION_MISMATCH
+
+Blocked (1):
+  [5] NO_CITATION: The Authority also said that outages would be eliminated entirely by 2028.
+
+Ledger: 6 entries · head 036542a9afb1ea63… · receipt_digest sha256:c0fd1ff70167e03b…
+Offline verification: VALID (ledger 6, citations 6)
+Trace: 19 spans → examples/demo/traces/Q1-trace.jsonl
+```
+
+**Replay vs live.** In the offline demo the candidate answer comes from `data/demo_questions.json`
+and every trace, receipt and CLI line labels the generator `source: replay`. Retrieval,
+decomposition, verification, the guard, repair, the ledger and the trace are computed live on every
+run. `--live` replaces the replay candidate with an OpenAI chat completion over the retrieved
+passages (see `docs/futureagi-integration.md` and `docs/live-evidence-runbook.md`).
+
+**What is executed and what is not.** The Future AGI `ai-evaluation` local engine guard and the
+`traceAI` OTLP export are executed for real (`examples/futureagi_local/`: 5 demo receipts, 5 traces,
+85 spans received from `fi-instrumentation-otel`; `examples/eval_report_futureagi_local.json`).
+The hosted Turing engine (`model="turing_flash"`) and the `--live` OpenAI generator are covered by
+tests that inject fake Future AGI modules but have **not** been called against the real hosted
+services (no credentials here: the Future AGI Cloud account is waitlisted, and a self-hosted
+Future AGI install serves Turing models only with an Enterprise licence). Offline runs are
+labelled `offline.deterministic` / `local.jsonl` and never claim a Future AGI call was made; a
+failed Future AGI call falls back to the offline scorer and records `fallback_from`.
+
+### Running against your own documents
+
+Put Markdown files in a folder and pass `--corpus <dir>`. Each file needs a small front matter
+and explicit page markers; each paragraph becomes one addressable passage:
+
+```markdown
+---
+doc_id: policy-handbook
+title: Policy Handbook
+---
+<!-- page: 1 -->
+First paragraph of page one.
+
+Second paragraph of page one.
+<!-- page: 2 -->
+First paragraph of page two.
+```
+
+Passage ids have the form `policy-handbook#p1#c2` (document, page, paragraph). The bundled
+five-document corpus in `data/corpus/` (Helios Grid Authority, 36 passages) is a fictional set
+written so the demo is reproducible and every claim can be checked by eye. `data/external/` holds a
+separate real, public-domain document (the 1776 U.S. Declaration of Independence transcription from
+the National Archives) used to check that the rules also work outside the fictional corpus.
+
+**Scope.** Page-anchored Markdown paragraphs only: each paragraph is one passage with a page
+marker. Tables, footnotes, passages that span a page break and scanned or OCR documents are not
+supported, and retrieval failures (missed top-k, wrong citation, multi-hop claims) are outside
+the reported evaluation; see `docs/limitations.md`.
+
+## What the gate catches
+
+Deterministic rules handle **explicit** evidence errors (a claim that contradicts or is absent from
+its cited passage in a checkable way):
+
+| Rule code | Example caught |
+|---|---|
+| `QUOTE_NOT_IN_SOURCE` | model puts words in quotation marks that are not in the cited page |
+| `NUMERIC_MISMATCH` | "37.1 minutes" when the source says 41.3 (unit- and rounding-aware: 0.3 GW = 300 MW, 99.9% ≈ 99.92%) |
+| `NUMERIC_DIRECTION_MISMATCH` | "rose from 163 to 214" when the source says "dropped from 214 to 163" |
+| `NUMBER_ATTRIBUTION_MISMATCH` | "99.95% in 2026" when 99.95% belongs to the 2027 target in another passage |
+| `NEGATION_MISMATCH` | "the board has approved" when the source says "has not yet approved" |
+| `DIRECTION_WORD_CONTRADICTED` / `DIRECTION_WORD_NOT_IN_SOURCE` | "costs decreased" when the source never states a decrease |
+| `WORD_POLARITY_MISMATCH` | "can charge at 100 MW" when the source says "discharge" |
+| `ENTITY_NOT_IN_SOURCE` | "the Northgate substation" when the page names Eastmere |
+| `NO_CITATION` / `CITATION_UNRESOLVED` | sentence with no marker, or a marker pointing to a passage that does not exist |
+| `UNSUPPORTED_CAUSE` | "because of staff shortages" when the source says "because of storm warnings" |
+| `UNSUPPORTED_SUPERLATIVE` | "the smallest share of any source" when the source makes no comparison |
+| `UNSUPPORTED_SCOPE` | "all six battery sites" / "only three" when the source states neither |
+| `UNSUPPORTED_COMPARISON` | "a larger share than gas" when the source states no comparison |
+| `LOW_SUPPORT` | sentence whose content words are not mostly grounded in the cited passage |
+
+**Semantic support** (does the passage actually imply this sentence?) is the job of the
+faithfulness guard: `fi.evals.evaluate("faithfulness", …)` on Future AGI's hosted model in live
+mode, an equivalent deterministic scorer offline. A claim is published only when the verifier finds
+no violation **and** the guard passes. Claims the gate cannot support are held back
+(`receipt.blocked[]`, `citeseal review`), not passed silently. This is why the product claim is
+precise: CiteSeal deterministically filters explicit evidence errors, adds a semantic faithfulness
+layer, and holds uncertain claims. It does not claim to eliminate every possible hallucination.
+
+**Repair.** A contradicted claim is eligible for repair when its cited passage's best sentence
+covers ≥ 0.60 of the claim's content terms, **the source sentence is relevant to the question**
+(question coverage ≥ 0.20), the source sentence re-verifies as `supported`, and it passes the
+guard. It is then replaced by the source's own sentence; the receipt records the rejected sentence,
+its reason codes, the source locator (passage id, document, page, paragraph) and the re-verification
+result in `entry.repair`. A contradicted claim whose source sentence is off-topic is not forced
+through: it is blocked and marked `REPAIR_HELD_OFF_TOPIC` (this is what happens to Q4's borrowing-plan
+sentence, which does not answer the household-charge question). With `--on-fail block`, nothing is
+replaced; failing sentences are dropped.
+
+**Citation recovery.** A sentence with no marker is re-cited only if one of the retrieved passages
+grounds it at ≥ 0.65 content-token coverage and it passes every other check; the receipt marks it
+`recovered: true`.
+
+## Results
+
+All three sets are in-repo regression sets written by the single author of the rule set. They are
+regression evidence and an error taxonomy, **not** an independent blind benchmark. Definitions
+(also written into every report JSON under `definitions`):
+
+- **Positive class** = blocked-label claim (the class the gate is meant to reject). Confusion labels: `TP` = blocked-label claim blocked (correct rejection; includes claims later repaired from the source sentence), `FN` = blocked-label claim published as written (leak), `FP` = supported-label claim blocked (false block), `TN` = supported-label claim published (correct retention).
+- `accuracy = (TP + TN) / n`; `precision/recall/F1` per class from the confusion matrix below.
+- **leak rate** = `FN / (TP + FN)`: share of blocked-label claims wrongly published.
+- **false-block rate** = `FP / (FP + TN)`: share of supported-label claims wrongly blocked.
+- **repair rate** = repaired from source / **contradicted claims** (the repair denominator, not all blocked-label claims): a contradicted claim is eligible for repair only when its best cited source sentence covers ≥ 0.60 of the claim's content terms. `repair_reverify_rate` = repaired / eligible candidates.
+- **outcomes** = mutually exclusive per-claim results under the pipeline policy: published as written (includes leaks) + repaired from source + blocked/held = n.
+
+| Set | n (blocked / supported) | TP | FN (leak) | FP (false block) | TN | Accuracy | Blocked class P / R / F1 | Leak / false-block |
+|---|---|---:|---:|---:|---:|---:|---|---|
+| Core labelled claims (`data/bench/claim_bench.jsonl`) | 53 (32 / 21) | 32 | 0 | 0 | 21 | 1.000 | 1.000 / 1.000 / 1.000 | 0.000 / 0.000 |
+| Hard adversarial slice (`data/bench/claim_bench_hard.jsonl`) | 37 (32 / 5) | 24 | 8 | 0 | 5 | 0.784 | 1.000 / 0.750 / 0.857 | 0.250 / 0.000 |
+| External document (`data/external/`, Declaration of Independence 1776) | 22 (14 / 8) | 12 | 2 | 0 | 8 | 0.909 | 1.000 / 0.857 / 0.923 | 0.143 / 0.000 |
+| Demo run (5 questions, 26 claims) | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 18 published · 2 repaired · 6 blocked · 5/5 receipts re-verify VALID |
+
+Repair on the core set: **15 of 23 contradicted claims** were replaced by a re-verified source
+sentence. Reading the denominator: 32 core claims are labelled blocked; 23 of them were marked
+`contradicted` by the verifier (the other 9 were `unsupported` and are never repair candidates).
+Of the 23, only the 15 whose best cited source sentence covers ≥ 0.60 of the claim's content terms
+are eligible; all 15 re-verified and passed the guard (re-verify rate 1.000). The other 8
+contradicted claims (C07, C08, C15, C17, C18, C25, C27, C31) were below the coverage gate and stay
+blocked together with the 9 unsupported claims. Outcomes are mutually exclusive: **21 published as
+written + 15 repaired + 17 blocked/held = 53**. On the hard slice: 11 contradicted → 9 eligible →
+9 repaired (2 below coverage: H22, H29); on the external slice: 7 contradicted → 4 eligible →
+4 repaired (3 below coverage: ED01, ED03, ED10).
+
+**Offline layer check** (from `examples/eval_report.json` and `python3 -m citeseal bench --no-guard`):
+the deterministic verifier alone gives the same leak and false-block rates as verifier + offline
+guard on all three sets (the offline guard changes no decision there; it is the same deterministic
+evidence scorer, not an independent model). The guard alone is much weaker: it leaks 2/32 core
+(0.063), 22/32 hard (0.688) and 5/14 external (0.357) blocked claims. Raising the offline guard
+threshold has no effect between 0.50 and 0.80 and then adds false blocks (at 0.90: 0.095 core,
+0.600 hard, 0.125 external). The independent semantic contribution has to come from a model the
+verifier does not share; the Future AGI guard's own measurement is below, and the hosted Turing
+model's agreement and threshold trade-off are **not yet measured** (see `docs/eval-report.md` §7).
+
+### Future AGI guard: ai-evaluation 1.1.0 local engine (executed 2026-12-28)
+
+With `ai-evaluation` installed, every claim is scored by the Future AGI package itself:
+`fi.evals.evaluate("faithfulness", output=claim, context=cited_passages)`. Without `model=` that
+call runs the local engine inside the package; the optional transformer model is a separate
+extra, so the engine that ran here is its documented **word-overlap fallback** (a lexical
+heuristic, not a semantic judge; scores come out in three levels: 0.0, 0.4 and 1.0).
+`examples/eval_report_futureagi_local.json` is the full report; `examples/futureagi_local/` holds
+the matching demo receipts and traces. Same sets, same threshold (0.60), guard engine
+`futureagi.local.faithfulness`, zero `fallback_from` (accuracy and rates below are rounded half-up
+to three decimals from the exact confusion counts):
+
+| Set | n (blocked / supported) | TP | FN (leak) | FP (false block) | TN | Accuracy | Leak / false-block | Outcomes |
+|---|---|---:|---:|---:|---:|---:|---|---|
+| Core labelled claims | 53 (32 / 21) | 32 | 0 | 4 | 17 | 0.925 | 0.000 / 0.190 | 17 published + 15 repaired + 21 blocked/held = 53 |
+| Hard adversarial slice | 37 (32 / 5) | 24 | 8 | 0 | 5 | 0.784 | 0.250 / 0.000 | 13 + 9 + 15 = 37 |
+| External document (1776 Declaration) | 22 (14 / 8) | 12 | 2 | 0 | 8 | 0.909 | 0.143 / 0.000 | 10 + 4 + 8 = 22 |
+
+Read it plainly: the Future AGI local engine **is not a semantic judge**; it catches **0 of the
+8 hard leaks and 0 of the 2 external leaks (0/10)**, and it holds **4 of the 21 supported core
+claims** (S05, S06, S07, S20, all numbers in rounded or converted units, for example "about 41
+minutes" against the source's 41.3; false-block 4/21 = 0.190). Its guard-only scores are weak
+(leak 0.063 core, 0.719 hard, 0.500 external; false-block 0.190 core), a property of the lexical
+heuristic rather than of Future AGI's hosted models. That is the measured answer to "what does
+the guard add?": at this operating point the deterministic verifier does the work, the held
+claims go to the human review queue (`citeseal review`), and a semantic judge (hosted Turing, or
+an LLM-as-judge with your own provider key on a self-hosted install) is the next thing to
+measure. The 4 held claims are the conservative cost of the second layer, not hidden.
+
+### Before / after: what each rule family added (reproducible ablation)
+
+`python3 -m citeseal bench --ablation --hard --external` disables rule codes in the current
+verifier and re-runs the slices (`examples/ablation_report.json`). It reproduces the progression
+reported in `docs/eval-report.md` §5:
+
+| Stage | Rule codes added | Original six (H01-H06) blocked | Hard slice blocked | Core | External |
+|---|---|---:|---:|---|---|
+| base (first verifier) | quote, number, negation, entity, citation, lexical support | 0 / 6 | 6 / 32 (leak 0.813) | 32 / 32 | 11 / 14 (leak 0.214) |
+| + direction, attribution, polarity, change words | `NUMERIC_DIRECTION_MISMATCH`, `NUMBER_ATTRIBUTION_MISMATCH`, `WORD_POLARITY_MISMATCH`, `DIRECTION_WORD_*` | 4 / 6 | 12 / 32 (leak 0.625) | 32 / 32 | 12 / 14 (leak 0.143) |
+| full (16 rule codes) | `UNSUPPORTED_CAUSE`, `UNSUPPORTED_SUPERLATIVE`, `UNSUPPORTED_SCOPE`, `UNSUPPORTED_COMPARISON` | 6 / 6 | 24 / 32 (leak 0.250) | 32 / 32 | 12 / 14 (leak 0.143) |
+
+The first stage is the failure the eval showed: the original six adversarial claims were
+published as written (0/6). The rule families were added one group at a time against those
+failures; the remaining 8 hard leaks and 2 external leaks are named in
+`docs/eval-report.md` §5-§6 and are the class the semantic judge and human review are meant to
+catch.
+
+**Per-type results** (from `examples/eval_report.json` → `by_type`):
+
+- Core: numeric 13/13, quote 2/2, polarity 3/3, entity 4/4, citation 4/4, support 5/5, temporal 1/1; supported classes 21/21.
+- Hard slice: direction 4/4, polarity 2/2, attribution 2/2, quote 2/2, numeric 2/2, scope 5/5, causal 3/4 (leak 0.25), superlative 3/5 (leak 0.40), comparative 1/2 (leak 0.50), temporal 0/1, actor 0/1, relation 0/1, hedge 0/1; supported paraphrases 5/5.
+- External slice: numeric 2/2, quote 2/2, polarity 2/2, entity 2/2, direction 1/1, support 1/1, citation 2/2; semantic antonym 0/2 (leak 1.00); supported 8/8.
+
+**Residual leaks in the hard slice (documented, not hidden):** H09 superlative scope ("largest
+battery site in the country"), H16 temporal shift within one passage ("87.4% in 2025"), H17 actor
+swap ("the board raised $500 million"), H18 relation swap (subject/object reversed), H19 hedge
+removal ("will reach 2,000 MWh" without "modelling assumes"), H20 causal strengthening
+("caused" vs "attributed"), H27 comparative direction ("18% more than" vs "a decrease of 18%"),
+H31 synthesised superlative ("costliest" is outside the superlative word list). External leaks:
+ED05 ("in times of war" vs "in times of peace"), ED11 ("supporting" vs "opposing"). These are the
+class of error a semantic faithfulness judge (a hosted LLM judge) and human review are meant to
+catch. The Future AGI `ai-evaluation` local engine that ran here did **not** catch any of them
+(0 of 8 hard, 0 of 2 external); a hosted semantic judge has not been measured yet and is the next
+step in `docs/live-evidence-runbook.md`.
+
+Without the gate, 32 of 53 core claims (60.4%), 32 of 37 hard claims (86.5%) and 14 of 22 external
+claims (63.6%) would be published as-is. See `docs/eval-report.md` for the full tables, threshold
+rationale and labelling procedure.
+
+## Future AGI integration (bonus)
+
+The adapter lives in `citeseal/futureagi.py` and `citeseal/tracing.py`. Three things can be on at
+once, each detected from what is installed and configured:
+
+| Guide requirement | CiteSeal implementation | What was executed here | What is pending |
+|---|---|---|---|
+| **Evaluate** | `FutureAGIBridge.evaluate_faithfulness` -> `fi.evals.evaluate("faithfulness", output=claim, context=passage)` | **Future AGI `ai-evaluation` 1.1.0 local engine** (no key, no network): `examples/eval_report_futureagi_local.json`, `examples/futureagi_local/Q*-receipt.json` (`engine: futureagi.local.faithfulness`) | hosted Turing (`model="turing_flash"`): implemented, covered by injected-fake tests; needs Future AGI Cloud (waitlist) or a self-hosted Enterprise licence |
+| **Guard** | `CiteSealPipeline.ask`: published only if verifier `supported` **and** guard `passed` | offline decision + Future AGI local-engine decision both executed; the measured difference is the 4 held core claims above | hosted Turing score in the decision (same code path) |
+| **Observe** | `TraceSession` -> `fi_instrumentation.register(project_name="citeseal", project_type=ProjectType.OBSERVE)`, one span per step | **Future AGI `traceAI` (`fi-instrumentation-otel` 1.5.2) OTLP/HTTP export executed** to a local collector: 5 requests, 85 spans for the 5 demo questions, resource `project_name=citeseal`, `project_type=observe` (`examples/futureagi_local/traceai-otlp-spans.jsonl`, `examples/futureagi_local/traces/`) | the Future AGI Observe UI screenshots (self-hosted Docker stack, `docs/live-evidence-runbook.md` §3) |
+
+Guard engine labels written into receipts: `offline.deterministic` (package absent or
+`CITESEAL_GUARD=offline`), `futureagi.local.faithfulness` (local engine), or
+`futureagi.<model>.<eval>` (hosted Turing, when `CITESEAL_FA_MODEL=turing_flash` and
+`FI_API_KEY` + `FI_SECRET_KEY` are set). Trace exporter labels: `local.jsonl` or
+`futureagi.traceai`.
+
+### Local engine (works now, no account)
+
+```bash
+python3 -m pip install -r requirements-live.txt     # ai-evaluation 1.1.0, fi-instrumentation-otel, traceai-openai, openai
+python3 -m citeseal doctor                          # mode: futureagi; guard_engine: futureagi.local.faithfulness
+python3 -m citeseal ask --qid Q1 --out receipts/Q1-futureagi.json --trace-dir traces
+python3 -m citeseal bench --hard --external --json examples/eval_report_futureagi_local.json
+```
+
+### Self-hosted Future AGI (free Docker stack) for the Observe UI and the OTLP collector
+
+Checked against `github.com/future-agi/future-agi` on 2026-12-28: `./bin/install` (Docker Compose
+2.24+, 2 vCPU / 4 GB, first boot 10-15 minutes) serves the UI at `http://localhost:3000`, the API
+at `http://localhost:8000` and the OTLP/HTTP trace collector at `http://localhost:4318`. Create a
+key under **Keys -> Add API Key** in the UI, then put in `repo/.env`:
+
+```
+FI_API_KEY=<key>
+FI_SECRET_KEY=<secret>
+FI_BASE_URL=http://localhost:8000
+FI_TRACES_URL=http://localhost:4318
+```
+
+Leave `CITESEAL_FA_MODEL` empty: the open-source stack does not include the Turing models (an
+Enterprise licence feature), so the guard keeps running on the Future AGI local engine while the
+spans land in the self-hosted Observe project `citeseal`. With Future AGI Cloud (when the waitlist
+clears) or an Enterprise licence, set `CITESEAL_FA_MODEL=turing_flash` to move the guard to the
+hosted Turing engine; the same `.env` works by dropping the two local URLs.
+
+If a Future AGI call fails (network, auth, quota), the receipt records the fallback explicitly:
+`engine: offline.deterministic`, `fallback_from: futureagi:<Error>`. An offline receipt never
+claims a Future AGI call was made.
+
+The same switch applies to the benchmark: `python3 -m citeseal bench --hard --external --json
+examples/eval_report_live.json` passes the bridge into `run_bench`, so in `futureagi` mode every
+claim with cited evidence is scored by the Future AGI guard (`config.guard_backend: futureagi`,
+`config.guard_engine`; per-claim `guard_engine`, `guard_score`, `guard_passed`,
+`guard_fallback_from` in `results[]`).
+
+**Evidence:** `examples/futureagi_local/` (demo transcript, 5 receipts, 5 traces, decoded OTLP
+spans, capture log), `examples/eval_report_futureagi_local.json`,
+`examples/ablation_report.json`; status in `examples/live_evidence_manifest.json`
+(`status: partial`); screenshots still to capture: `docs/screenshots/01-observe-trace.png` ...
+`06-live-vs-offline-comparison.png` (`docs/live-evidence-runbook.md` §0, §3).
+
+**Bonus checklist -> what to show:**
+
+1. *A trace of one full run, step by step*: offline `examples/demo/traces/Q1-trace.jsonl` (19
+   spans); Future AGI traceAI `examples/futureagi_local/traces/Q1-trace.jsonl` and the decoded OTLP
+   payload `examples/futureagi_local/traceai-otlp-spans.jsonl` (85 spans across the 5 demo
+   questions, project `citeseal`, type `observe`); self-hosted Observe UI after the Docker step.
+2. *Evals on a small test set, with the scores*: `examples/eval_report.json` (offline guard) and
+   `examples/eval_report_futureagi_local.json` (Future AGI `ai-evaluation` local engine), plus the
+   per-claim `guard` block in every receipt.
+3. *One thing you fixed because a trace or eval showed it was wrong*: `python3 -m citeseal bench
+   --ablation --hard --external` -> the original six adversarial claims went 0/6 -> 4/6 -> 6/6 as
+   the direction, attribution, polarity and change-word rules, then cause, superlative, scope and
+   comparison rules, were added (`docs/eval-report.md` §5); the expanded 37-claim slice went 6/32 ->
+   12/32 -> 24/32.
+
+## How CiteSeal avoids hallucinating (submission paragraph)
+
+CiteSeal is a claim-level trust layer that treats every sentence as a claim that must earn its place.
+A deterministic verifier first checks the sentence against the passage it cites: any quoted text
+must appear verbatim; every number must exist in the source with the same unit and rounding;
+numbers and their adjacent years must sit in the same passage; a from-A-to-B range must keep its
+direction; polarity must match the best supporting sentence; change words (rise/fall) must agree;
+proper nouns must be grounded; a causal phrase's argument, superlative wording, scope words and
+comparisons must be backed by the evidence; and enough of the sentence's content words must be
+supported. A faithfulness guard then scores the claim against the cited passage with Future AGI's
+`ai-evaluation` package (`fi.evals.evaluate("faithfulness", output=claim, context=passage)`:
+its local word-overlap fallback by default, Future AGI's hosted Turing model when
+`CITESEAL_FA_MODEL=turing_flash` and keys are set, the built-in deterministic scorer when the
+package is absent). A claim is published only when its citation resolves, the deterministic
+verifier finds no explicit evidence violation, and the configured faithfulness guard passes.
+Quoted text must match the source verbatim; ordinary paraphrases are checked for evidence
+support rather than required to be verbatim. Claims that cannot be supported are repaired only
+under the documented relevance and re-verification gates, or held for human review.
+Contradicted claims are replaced with the source's own sentence only when that sentence covers the
+claim, is relevant to the question, re-verifies and passes the guard; otherwise the claim is held
+as insufficient evidence. Unsupported claims are removed and listed with their reason codes for
+human review. Nothing leaves the pipeline silently: every verdict, quote, source fingerprint,
+threshold and hash is written into a hash-chained, independently re-verifiable evidence receipt
+with an optional shared-secret HMAC authentication seal (`citeseal verify` re-checks the chain,
+receipt digest, provenance digests, quotes and corpus match offline). The receipt is
+tamper-evident, not tamper-proof; the optional HMAC-SHA256 seal is the authentication code of a
+shared secret (verification requires the same secret; `key_id` is a public identifier, not a
+public key; anyone holding the key can also produce a seal, so it is not a non-repudiation
+signature); uncertainty is held back rather than guessed.
+
+## Limitations
+
+- The deterministic verifier is lexical: it catches wrong numbers, quotes, polarity, entities,
+  direction, attribution, causal arguments, superlatives, scope and comparisons, but semantic
+  rewrites that reuse the source's vocabulary can pass (8 of 32 hard-slice blocked claims; 2 of 14
+  external blocked claims). The semantic faithfulness judge is the second layer for that class of
+  error; the offline scorer and the Future AGI `ai-evaluation` local engine are both lexical
+  (word-overlap) and cannot replace an LLM judge, so a hosted judge's agreement has not been
+  measured yet.
+- The bundled corpus and all label sets were written in this repository by the single author as a
+  regression seed, not an independent blind test. The external slice (public-domain 1776
+  Declaration) is a real document but its labels were also written by the author.
+- A receipt is tamper-**evident**, not tamper-**proof**. Without the seal, the hash chain, receipt
+  digest and provenance digests detect edits, reordering, deletions and truncations, but anyone who
+  rebuilds the whole receipt from scratch produces a valid one. With `CITESEAL_SEAL_KEY` set,
+  `seal = HMAC-SHA256(key, head_hash)` plus `key_id = sha256("citeseal-seal-key:" + key)[:16]`.
+  HMAC-SHA256 is **symmetric shared-secret authentication**: the seal `key_id` is a public
+  identifier for key selection, **not a public key**, and verification requires the shared secret
+  (someone holding the key can also produce a seal). There is no asymmetric signature (Ed25519
+  signing, an external timestamp and transparency-log anchoring are follow-ups) and no
+  timestamp: `generated_at` is self-reported. Publish the anchor line (`citeseal anchor
+  receipt.json`) out of band or share the seal key for third-party attestation. The bundled demo
+  key `demo-seal-key-not-secret` is an example only; the CLI warns when it is used and it must
+  never be used to seal a real receipt. See `docs/trust-model.md`.
+- Live mode (Future AGI hosted Turing eval, OpenAI generation, traceAI export to a remote
+  collector) needs credentials and has not been executed in this environment: the Future AGI Cloud
+  account is waitlisted and a self-hosted Future AGI stack serves Turing models only with an
+  Enterprise licence. What was executed for real is the Future AGI `ai-evaluation` 1.1.0 local
+  engine guard and the traceAI OTLP export to a local collector (`examples/futureagi_local/`); the
+  local engine ran a word-overlap fallback (a lexical heuristic, not a semantic judge), so it
+  holds 4 of 21 supported core claims (false-block 4/21 = 0.190) and catches none of the 8 hard
+  or 2 external residual leaks (0/10, measured in the Results section above). Hosted Turing calls
+  are covered by tests that inject fake Future AGI modules, and by `citeseal doctor`.
+- Evaluation independence: labels were written by one author. The follow-up plan is two
+  independent blind labellers per claim with published disagreements, a holdout set not used
+  while writing rules, and separate reporting of retrieval and source-coverage failure paths
+  (missed top-k, wrong citation, multi-hop, conflicting passages, table and footnote anchors);
+  see `docs/limitations.md` and `docs/eval-report.md` §9.
+
+## Repository layout (90 files, ~1.0 MB)
+
+```
+citeseal/            pipeline, verifier (16 rule codes), guard, Future AGI adapter, ledger, tracer,
+                     bench (+ rule ablation), report (HTML view), CLI, corpus, retriever, generator, textutil
+data/corpus/         5-document fictional corpus (36 passages, page-anchored Markdown)
+data/bench/          claim_bench.jsonl (53) + claim_bench_hard.jsonl (37: 32 blocked + 5 supported)
+data/external/       public-domain Declaration of Independence (12 passages) + claims.jsonl (22)
+data/demo_questions.json   5 replay candidates (labelled source: replay)
+examples/            demo transcript, receipts, traces, eval report, ablation report, tampered receipt,
+                     Q1-report.html, review_Q2.txt, sealed_Q1-receipt.json, live_evidence_manifest.json
+examples/futureagi_local/  Future AGI ai-evaluation local-engine demo (5 receipts, 5 traces) and the
+                     85 decoded traceAI OTLP spans from a local collector
+docs/                architecture, submission summary, Future AGI integration, live-evidence runbook,
+                     eval report, user guide, trust model, guard paragraph, video script, limits
+tests/               131 unittest test methods
+requirements.txt     (empty: standard library only)
+requirements-live.txt  ai-evaluation==1.1.0, fi-instrumentation-otel>=1.5.0, traceai-openai, openai
+.env.example         credential names only
+```
+
+## License
+
+MIT. See `LICENSE`.

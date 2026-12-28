@@ -1,0 +1,100 @@
+# Submission summary: Future AGI Hacks
+
+**Author:** Junseong Park · Independent researcher · B.B.A., Korea University
+
+## Track
+
+**Track 05: Research and knowledge work** ("Agents that find, check and explain information
+people can trust").
+
+## Problem solved
+
+A research agent answering questions over a document collection writes confident sentences that
+quietly fail: a number that changed, a quote that does not exist, a name not in the source, a
+citation that points nowhere. The guide's Track 05 questions are the product spec:
+
+- *Does every claim link to a real source?* → every published sentence carries the exact passage
+  id, page, paragraph, verbatim quote and the quote's SHA-256; unsupported sentences are blocked.
+  A claim is published only when its citation resolves, the deterministic verifier finds no
+  explicit evidence violation, and the configured faithfulness guard passes: quoted text must
+  match the source verbatim, while ordinary paraphrases are checked for evidence support rather
+  than required to be verbatim.
+- *How does it catch its own mistakes?* → an independent deterministic verifier plus a
+  faithfulness guard decide per sentence; contradicted sentences are replaced with the source's
+  own sentence only when it covers the claim, is relevant to the question, re-verifies and passes
+  the guard; every verdict lands in a hash-chained, independently re-verifiable evidence receipt
+  with an optional shared-secret HMAC authentication seal (`key_id` is a public identifier, not a
+  public key; checking the seal requires the same shared secret).
+
+CiteSeal is a claim-level trust layer: deterministic rules for explicit evidence errors, a
+faithfulness guard for semantic support, and human review for what cannot be confirmed.
+
+## Stack
+
+- Python 3.10+ standard library only (pipeline, verifier, ledger, retriever, CLI, report, tests)
+- Future AGI `ai-evaluation` 1.1.0 -> `fi.evals.evaluate("faithfulness", output=claim, context=passage)`
+  (local engine, executed; hosted Turing with `CITESEAL_FA_MODEL=turing_flash` + keys)
+- Future AGI `traceAI` (`fi-instrumentation-otel` 1.5.2) -> `fi_instrumentation.register(project_name="citeseal", project_type=ProjectType.OBSERVE)`
+  (OTLP/HTTP export executed: 85 spans in 5 requests to a local collector)
+- Optional OpenAI chat model for live candidate generation (`--live`)
+
+## What to look at first
+
+| What | Where |
+|---|---|
+| 30-second overview | `README.md` top |
+| One real run, printed | `examples/demo_transcript.txt` |
+| Researcher-facing answer view | `examples/Q1-report.html` (`citeseal report`) |
+| A hash-chained, re-verifiable evidence receipt (optional shared-secret HMAC seal) | `examples/demo/Q1-receipt.json` |
+| A traced run (19 spans) | `examples/demo/traces/Q1-trace.jsonl` |
+| Tamper test | `python3 -m citeseal verify examples/tampered_receipt.json` → `INVALID` (3 error codes) |
+| HMAC authentication seal example (shared secret; verification needs the same secret) | `CITESEAL_SEAL_KEY=demo-seal-key-not-secret python3 -m citeseal verify examples/sealed_Q1-receipt.json` → `VALID` (the CLI warns: `demo-seal-key-not-secret` is an example key only, never use it for a real receipt) |
+| Human review queue | `python3 -m citeseal review examples/demo/Q2-receipt.json` (transcript: `examples/review_Q2.txt`) |
+| Eval numbers | `examples/eval_report.json`, `docs/eval-report.md` |
+| Future AGI guard (ai-evaluation 1.1.0 local engine) on the same sets | `examples/eval_report_futureagi_local.json`, README "Future AGI guard" |
+| Future AGI traceAI OTLP export + local-engine demo | `examples/futureagi_local/` (`demo_transcript.txt`, `Q*-receipt.json`, `traces/`, `traceai-otlp-spans.jsonl`) |
+| Before/after rule ablation (0/6 -> 4/6 -> 6/6) | `examples/ablation_report.json`, `python3 -m citeseal bench --ablation --hard --external` |
+| Future AGI wiring | `docs/futureagi-integration.md`, `citeseal/futureagi.py`, `citeseal/tracing.py` |
+| Live evidence commands and pending items | `docs/live-evidence-runbook.md`, `examples/live_evidence_manifest.json` |
+| Trust model | `docs/trust-model.md` |
+| Reading a receipt | `docs/user-guide.md` |
+
+## Submission checklist: done vs pending
+
+**Done in this package (offline, reproducible now):**
+
+- [x] Public-ready repository tree with README, MIT licence, CI workflow, `.env.example`, tests (131 unittest test methods)
+- [x] Offline pipeline executed: 5-question demo, 26 claims -> 18 published, 2 repaired, 6 blocked, 5/5 receipts VALID
+- [x] Benchmarks: core 53 (1.000 accuracy, 0 leaks, 0 false blocks), hard slice 37 (24/32 blocked, 0 false blocks), external 22 (12/14 blocked, 0 false blocks)
+- [x] **Future AGI executed locally:** `ai-evaluation` 1.1.0 local engine ran its word-overlap fallback (optional transformer model not installed; a lexical heuristic, not a semantic judge): guard results core 32/0/4/17 (accuracy 0.925, false-block 0.190; 4 of 21 supported core claims held), hard 24/8/0/5, external 12/2/0/8, 0 of 10 residual leaks caught, reported plainly; plus `traceAI` OTLP/HTTP export (5 requests, 85 spans, project `citeseal`, type `observe`)
+- [x] **Before/after rule ablation** (`citeseal bench --ablation`): original six hard claims 0/6 -> 4/6 -> 6/6; expanded slice 6/32 -> 12/32 -> 24/32
+- [x] Per-class precision/recall/F1, confusion matrices, positive-class definition, metric definitions, repair breakdown (core: 23 contradicted -> 15 eligible -> 15 repaired; 8 below coverage + 9 unsupported held blocked; exclusive outcomes 21 + 15 + 17 = 53), per-type breakdown
+- [x] Offline layer check (verifier-only = combined; guard-only weaker) and offline threshold sensitivity (`docs/eval-report.md` §7)
+- [x] Receipt provenance, document fingerprints, shared-secret HMAC authentication seal (key_id is an identifier, not a public key), anchor command, trust model doc with guarantee table
+- [x] Researcher report view (`citeseal report`) and review-queue example
+- [x] 2-3 minute demo video script and shot list (`docs/demo-2min-video-script.md`)
+- [x] Future AGI adapters wired; hosted Turing path unit-tested with injected fakes
+
+**Still needed from the participant (required before submission):**
+
+- [ ] Register on the hackathon page (Spaces account) before the registration deadline
+- [ ] Push the repository to a public GitHub repo and check README renders
+- [ ] Optional bonus capture: start the free self-hosted Future AGI Docker stack (`docs/live-evidence-runbook.md` §0 Option A) to screenshot the Observe UI (`docs/screenshots/01` ... `06`); the guard and traceAI export themselves are already executed (`examples/futureagi_local/`)
+- [ ] Record the 2-3 minute demo video from the script
+- [ ] Submit from the Spaces dashboard with repo link, video link and screenshots before the project deadline
+
+**Dates (as listed in the hackathon brief; re-confirm on the official page before acting):**
+registration closes 2027-01-01 03:29 KST (2026-12-31 23:59 IST); project submission closes
+2027-01-08 03:29 KST (2027-01-07 23:59 IST); mentoring & elimination 9-10 Jan; jury judging &
+winners 16 Jan.
+
+## Participant-guide checklist → where it is answered
+
+| Guide item | Answer |
+|---|---|
+| Public GitHub repo with a clear README | `README.md` |
+| Setup steps another team could follow | README → Quickstart; offline needs no dependencies, live: `requirements-live.txt` + `.env.example` + `citeseal doctor` |
+| A 2-3 minute demo video | script and shot list in `docs/demo-2min-video-script.md` |
+| Your track, your stack, and the problem you solved | this file, README |
+| Screenshots of Future AGI traces and evals (bonus) | capture list in `docs/live-evidence-runbook.md` §3 and `docs/futureagi-integration.md`; offline evidence in `examples/` |
+| One paragraph: how your agent avoids hallucinating | `docs/hallucination-guard.md` (also in README) |

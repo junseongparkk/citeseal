@@ -1,0 +1,21 @@
+Review queue for examples/demo/Q2-receipt.json: 2 blocked claim(s) awaiting a human decision
+
+[c4] The Authority is building a 250 MWh site at Northgate that will open in 2027.
+  status: contradicted · codes: NUMERIC_MISMATCH, NUMBER_ATTRIBUTION_MISMATCH, ENTITY_NOT_IN_SOURCE
+  - number(s) not in the cited evidence: 250 MWh, 2027
+  - number(s) and adjacent year never appear together in one cited passage: 250 MWh / 2027
+  - named term(s) not in the cited evidence: Northgate
+  closest passages a human can check:
+    helios-battery-program-factsheet#p1#c3 (score 4.83) p.1: The largest site, Kestrel Point, has a storage capacity of 400 MWh and can discharge at 100 MW for four hours.
+    helios-battery-program-factsheet#p2#c3 (score 3.03) p.2: The Authority plans two further sites, at Marlowe Flats and Dunmere, adding 600 MWh by the end of 2028.
+    helios-battery-program-factsheet#p3#c2 (score 2.02) p.3: The Authority's modelling assumes battery capacity will reach 2,000 MWh by 2030.
+
+[c6] The Authority claims battery storage will provide 20% of electricity by 2030.
+  status: contradicted · codes: NUMERIC_MISMATCH, NUMBER_ATTRIBUTION_MISMATCH, LOW_SUPPORT
+  - number(s) not in the cited evidence: 20%
+  - number(s) and adjacent year never appear together in one cited passage: 20% / 2030
+  - only 2/6 content terms are grounded in the evidence (threshold 0.50)
+  closest passages a human can check:
+    helios-battery-program-factsheet#p3#c1 (score 7.26) p.3: Battery storage provided 3.1% of total electricity delivered in 2026.
+    helios-battery-program-factsheet#p1#c1 (score 4.67) p.1: The Battery Storage Programme began in March 2024 with a target of 800 MWh of grid-scale storage by the end of 2026.
+    helios-glossary#p1#c3 (score 4.67) p.1: Round-trip efficiency is the percentage of electricity recovered from a battery relative to the electricity used to cha…

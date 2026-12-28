@@ -1,0 +1,7 @@
+# Optional extras: the Future AGI guard (ai-evaluation), the Future AGI traceAI exporter
+# (fi-instrumentation-otel), and the OpenAI generator used by `citeseal ask --live`.
+# Python 3.10-3.13 (traceai-openai needs below 3.14). Offline mode needs none of these.
+ai-evaluation==1.1.0
+fi-instrumentation-otel>=1.5.0
+traceai-openai
+openai

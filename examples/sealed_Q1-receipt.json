@@ -1,0 +1,419 @@
+{
+  "schema": "citeseal.receipt/1",
+  "question": "How reliable was the Helios grid in 2026 compared with 2025?",
+  "q_id": "Q1",
+  "generated_at": "2026-12-27T00:00:00Z",
+  "mode": "offline",
+  "corpus_digest": "sha256:6b57ec338967635f5f7ffb4c5ac2d6666805049df34261557ea0ad16bd6da805",
+  "provenance": {
+    "verifier_ruleset": "citeseal.verifier/2",
+    "rule_codes": [
+      "QUOTE_NOT_IN_SOURCE",
+      "NUMERIC_MISMATCH",
+      "NUMERIC_DIRECTION_MISMATCH",
+      "NUMBER_ATTRIBUTION_MISMATCH",
+      "NEGATION_MISMATCH",
+      "DIRECTION_WORD_CONTRADICTED",
+      "WORD_POLARITY_MISMATCH",
+      "NO_CITATION",
+      "CITATION_UNRESOLVED",
+      "ENTITY_NOT_IN_SOURCE",
+      "DIRECTION_WORD_NOT_IN_SOURCE",
+      "UNSUPPORTED_CAUSE",
+      "UNSUPPORTED_SUPERLATIVE",
+      "UNSUPPORTED_SCOPE",
+      "UNSUPPORTED_COMPARISON",
+      "LOW_SUPPORT"
+    ],
+    "min_support": 0.5,
+    "guard_threshold": 0.6,
+    "guard_eval": "faithfulness",
+    "guard_engine": "offline.deterministic",
+    "generator": {
+      "source": "replay",
+      "model": null
+    },
+    "candidate_sha256": "6d6403ff328a82deb57f6c511a9c0918d9a87d3ac4e57ec1e7027829e3da495e",
+    "top_k": 4,
+    "on_fail": "quote",
+    "recovery_min_coverage": 0.65,
+    "repair_min_coverage": 0.6,
+    "repair_min_question_coverage": 0.2,
+    "documents": {
+      "helios-battery-program-factsheet": {
+        "title": "Helios Grid Authority: Battery Storage Programme Fact Sheet",
+        "passages": 8,
+        "pages": [
+          1,
+          2,
+          3
+        ],
+        "sha256": "sha256:a5837b68e56ad0ebbf19e03e359aac7a2ea0e010334504a14aff61334d43b6d0"
+      },
+      "helios-glossary": {
+        "title": "Helios Grid Authority: Glossary",
+        "passages": 3,
+        "pages": [
+          1
+        ],
+        "sha256": "sha256:c1c24fd08a1d2d96fc5604b9b7dbd2b9bb79f3c9c00ae8a574ce606133bc42c3"
+      },
+      "helios-outage-incident-log-2026": {
+        "title": "Helios Grid Authority: Significant Outage Incident Log, 2026",
+        "passages": 8,
+        "pages": [
+          1,
+          2,
+          3
+        ],
+        "sha256": "sha256:b90310fffd03c24521f0a10f245d24a413828e1196f4a125d01a12c2b85eda5d"
+      },
+      "helios-reliability-review-2026": {
+        "title": "Helios Grid Authority: 2026 Transmission Reliability Review",
+        "passages": 12,
+        "pages": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "sha256": "sha256:59e3321a1af7cdc3d2e5761bc0839a779ff7caaa40c850a8a73fa0b2b2ad612e"
+      },
+      "helios-tariff-and-funding-notes": {
+        "title": "Helios Grid Authority: Tariff and Funding Notes 2026",
+        "passages": 5,
+        "pages": [
+          1,
+          2
+        ],
+        "sha256": "sha256:a7c782c44e42ee73432b2c6dc9b845cf0a3eaeefa88d131b7ee5de831066b885"
+      }
+    },
+    "input_sha256": "f7c07cf75180c2713993980a78e0c348750739fcd95f9839251f0321b2b440a7",
+    "output_sha256": "b0024c68b900db9373fe1e330ee33e86bf30465372c7639e69a5e6a5d17d6744",
+    "corpus_digest": "sha256:6b57ec338967635f5f7ffb4c5ac2d6666805049df34261557ea0ad16bd6da805"
+  },
+  "summary": {
+    "claims_total": 6,
+    "published": 4,
+    "repaired": 1,
+    "blocked": 1
+  },
+  "answer": [
+    {
+      "claim_id": "c1",
+      "index": 1,
+      "action": "published",
+      "text": "The Helios Grid Authority operates a transmission network serving 4.2 million households across three regions.",
+      "status": "supported",
+      "codes": [],
+      "findings": [],
+      "score": 1.0,
+      "coverage": 1.0,
+      "recovered": false,
+      "guard": {
+        "engine": "offline.deterministic",
+        "eval_name": "faithfulness",
+        "score": 1.0,
+        "passed": true,
+        "reason": "10/10 content terms grounded; numeric, quote and polarity checks passed",
+        "threshold": 0.6,
+        "latency_ms": 0.0,
+        "fallback_from": null
+      },
+      "citations": [
+        {
+          "passage_id": "helios-reliability-review-2026#p1#c1",
+          "doc_id": "helios-reliability-review-2026",
+          "title": "Helios Grid Authority: 2026 Transmission Reliability Review",
+          "page": 1,
+          "paragraph": 1,
+          "quote": "The Helios Grid Authority (HGA) operates the high-voltage transmission network serving 4.2 million households across three regions.",
+          "quote_sha256": "3da46c3bcbea8e911b110baecd74ed6097eff32e616ef75847b8437302dae122"
+        }
+      ]
+    },
+    {
+      "claim_id": "c2",
+      "index": 2,
+      "action": "published",
+      "text": "Grid availability reached 99.92% in 2026, against a 2027 target of 99.95%.",
+      "status": "supported",
+      "codes": [],
+      "findings": [],
+      "score": 1.0,
+      "coverage": 1.0,
+      "recovered": false,
+      "guard": {
+        "engine": "offline.deterministic",
+        "eval_name": "faithfulness",
+        "score": 1.0,
+        "passed": true,
+        "reason": "4/4 content terms grounded; numeric, quote and polarity checks passed",
+        "threshold": 0.6,
+        "latency_ms": 0.0,
+        "fallback_from": null
+      },
+      "citations": [
+        {
+          "passage_id": "helios-reliability-review-2026#p3#c1",
+          "doc_id": "helios-reliability-review-2026",
+          "title": "Helios Grid Authority: 2026 Transmission Reliability Review",
+          "page": 3,
+          "paragraph": 1,
+          "quote": "Grid availability, measured as the share of time all circuits were in service, reached 99.92% in 2026.",
+          "quote_sha256": "6d412e65c5c66e0f1ae33c5152f11f99f7e94c362ec122815b21d4278b7fa1ea"
+        },
+        {
+          "passage_id": "helios-reliability-review-2026#p3#c2",
+          "doc_id": "helios-reliability-review-2026",
+          "title": "Helios Grid Authority: 2026 Transmission Reliability Review",
+          "page": 3,
+          "paragraph": 2,
+          "quote": "The Authority's target for 2027 is 99.95% availability.",
+          "quote_sha256": "188421a0ed0a09b8c09ff7a0ad47186a83ef56c55a74e9711b3958874e3843fc"
+        }
+      ]
+    },
+    {
+      "claim_id": "c3",
+      "index": 3,
+      "action": "repaired",
+      "text": "System average interruption duration index (SAIDI) fell to 41.3 minutes per customer in 2026, compared with 58.7 minutes in 2025.",
+      "original_text": "System average interruption duration index (SAIDI) fell to 37.1 minutes per customer in 2026 from 58.7 minutes in 2025.",
+      "status": "repaired",
+      "repaired_from_status": "contradicted",
+      "codes": [
+        "NUMERIC_MISMATCH",
+        "NUMBER_ATTRIBUTION_MISMATCH"
+      ],
+      "findings": [
+        {
+          "code": "NUMERIC_MISMATCH",
+          "severity": "contradicted",
+          "message": "number(s) not in the cited evidence: 37.1 minutes"
+        },
+        {
+          "code": "NUMBER_ATTRIBUTION_MISMATCH",
+          "severity": "contradicted",
+          "message": "number(s) and adjacent year never appear together in one cited passage: 37.1 minutes / 2026"
+        }
+      ],
+      "score": 1.0,
+      "coverage": 1.0,
+      "recovered": false,
+      "guard": {
+        "engine": "offline.deterministic",
+        "eval_name": "faithfulness",
+        "score": 1.0,
+        "passed": true,
+        "reason": "10/10 content terms grounded; numeric, quote and polarity checks passed",
+        "threshold": 0.6,
+        "latency_ms": 0.0,
+        "fallback_from": null
+      },
+      "citations": [
+        {
+          "passage_id": "helios-reliability-review-2026#p2#c1",
+          "doc_id": "helios-reliability-review-2026",
+          "title": "Helios Grid Authority: 2026 Transmission Reliability Review",
+          "page": 2,
+          "paragraph": 1,
+          "quote": "System average interruption duration index (SAIDI) fell to 41.3 minutes per customer in 2026, compared with 58.7 minutes in 2025.",
+          "quote_sha256": "9d46b249569fb228efefadffbb968cf57699e477b566ae44ea440ef93d737a3b"
+        }
+      ],
+      "repair": {
+        "policy": "source_sentence",
+        "source_passage_id": "helios-reliability-review-2026#p2#c1",
+        "source_doc_id": "helios-reliability-review-2026",
+        "source_title": "Helios Grid Authority: 2026 Transmission Reliability Review",
+        "source_page": 2,
+        "source_paragraph": 1,
+        "source_quote": "System average interruption duration index (SAIDI) fell to 41.3 minutes per customer in 2026, compared with 58.7 minutes in 2025.",
+        "rejected_text_sha256": "81b7f33ca4b45aad014d4ec2a0135ad2bd1c0f84c97249468fb84e153b881b75",
+        "rejected_codes": [
+          "NUMERIC_MISMATCH",
+          "NUMBER_ATTRIBUTION_MISMATCH"
+        ],
+        "reverified_status": "supported",
+        "reverified_codes": [],
+        "reverified_score": 1.0,
+        "guard_passed": true,
+        "question_relevance": 0.25,
+        "question_relevance_threshold": 0.2,
+        "claim_coverage": 1.0,
+        "claim_coverage_threshold": 0.6
+      }
+    },
+    {
+      "claim_id": "c4",
+      "index": 4,
+      "action": "published",
+      "text": "The number of unplanned outages longer than 60 minutes dropped from 214 to 163 during the year.",
+      "status": "supported",
+      "codes": [],
+      "findings": [],
+      "score": 1.0,
+      "coverage": 1.0,
+      "recovered": false,
+      "guard": {
+        "engine": "offline.deterministic",
+        "eval_name": "faithfulness",
+        "score": 1.0,
+        "passed": true,
+        "reason": "7/7 content terms grounded; numeric, quote and polarity checks passed",
+        "threshold": 0.6,
+        "latency_ms": 0.0,
+        "fallback_from": null
+      },
+      "citations": [
+        {
+          "passage_id": "helios-reliability-review-2026#p2#c2",
+          "doc_id": "helios-reliability-review-2026",
+          "title": "Helios Grid Authority: 2026 Transmission Reliability Review",
+          "page": 2,
+          "paragraph": 2,
+          "quote": "The number of unplanned outages longer than 60 minutes dropped from 214 to 163 during the year.",
+          "quote_sha256": "6f4e6c24fa54500b5a930164bf0742ed1ee58186adf8f7ca5f03f3bf6a3cfdf2"
+        }
+      ]
+    },
+    {
+      "claim_id": "c6",
+      "index": 6,
+      "action": "published",
+      "text": "The network delivered 38.6 TWh of electricity in 2026, up 2.8% from 37.5 TWh in 2025.",
+      "status": "supported",
+      "codes": [],
+      "findings": [],
+      "score": 1.0,
+      "coverage": 1.0,
+      "recovered": false,
+      "guard": {
+        "engine": "offline.deterministic",
+        "eval_name": "faithfulness",
+        "score": 1.0,
+        "passed": true,
+        "reason": "4/4 content terms grounded; numeric, quote and polarity checks passed",
+        "threshold": 0.6,
+        "latency_ms": 0.0,
+        "fallback_from": null
+      },
+      "citations": [
+        {
+          "passage_id": "helios-reliability-review-2026#p1#c2",
+          "doc_id": "helios-reliability-review-2026",
+          "title": "Helios Grid Authority: 2026 Transmission Reliability Review",
+          "page": 1,
+          "paragraph": 2,
+          "quote": "In 2026 the network delivered 38.6 TWh of electricity, up 2.8% from 37.5 TWh in 2025.",
+          "quote_sha256": "fdeb18e094e2892380d39f403dff92b6f0b6a29beeed3d1c7aa9c9efbba4684d"
+        }
+      ]
+    }
+  ],
+  "blocked": [
+    {
+      "claim_id": "c5",
+      "index": 5,
+      "action": "blocked",
+      "text": "The Authority also said that outages would be eliminated entirely by 2028.",
+      "status": "unsupported",
+      "codes": [
+        "NO_CITATION"
+      ],
+      "findings": [
+        {
+          "code": "NO_CITATION",
+          "severity": "unsupported",
+          "message": "claim has no citation marker"
+        }
+      ],
+      "score": 0.5,
+      "coverage": 0.0,
+      "recovered": false,
+      "guard": {
+        "engine": "skipped.no_evidence",
+        "eval_name": "faithfulness",
+        "score": 0.0,
+        "passed": false,
+        "reason": "no resolved evidence to evaluate",
+        "threshold": 0.6,
+        "latency_ms": 0.0,
+        "fallback_from": null
+      },
+      "citations": []
+    }
+  ],
+  "ledger": [
+    {
+      "seq": 1,
+      "claim_id": "c1",
+      "action": "published",
+      "verdict": "supported",
+      "text_sha256": "6efca8ffc137a89df5608a25d0f0152c8bfc8f3ec7f107c63dd77ca2c522f00d",
+      "quote_sha256": "3da46c3bcbea8e911b110baecd74ed6097eff32e616ef75847b8437302dae122",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "entry_hash": "06d5e268e6ea3fd34685b79796179c670f8a24b81d0a494646f5748b55172669"
+    },
+    {
+      "seq": 2,
+      "claim_id": "c2",
+      "action": "published",
+      "verdict": "supported",
+      "text_sha256": "b0edb0ed4e72556c9af7dab1d383b058485a14de949d0b98e8336b276d8f9ebe",
+      "quote_sha256": "6d412e65c5c66e0f1ae33c5152f11f99f7e94c362ec122815b21d4278b7fa1ea",
+      "prev_hash": "06d5e268e6ea3fd34685b79796179c670f8a24b81d0a494646f5748b55172669",
+      "entry_hash": "662f2f2930e03a19127a25c23cb222d657fc6e4c2a0cb92d604439e652481634"
+    },
+    {
+      "seq": 3,
+      "claim_id": "c3",
+      "action": "repaired",
+      "verdict": "repaired",
+      "text_sha256": "9d46b249569fb228efefadffbb968cf57699e477b566ae44ea440ef93d737a3b",
+      "quote_sha256": "9d46b249569fb228efefadffbb968cf57699e477b566ae44ea440ef93d737a3b",
+      "prev_hash": "662f2f2930e03a19127a25c23cb222d657fc6e4c2a0cb92d604439e652481634",
+      "rejected_text_sha256": "81b7f33ca4b45aad014d4ec2a0135ad2bd1c0f84c97249468fb84e153b881b75",
+      "entry_hash": "48fd53b0f1c957ff4c1210ddea16c5d5fcfd3cffbaa5ffdb20d962b596dec093"
+    },
+    {
+      "seq": 4,
+      "claim_id": "c4",
+      "action": "published",
+      "verdict": "supported",
+      "text_sha256": "6f4e6c24fa54500b5a930164bf0742ed1ee58186adf8f7ca5f03f3bf6a3cfdf2",
+      "quote_sha256": "6f4e6c24fa54500b5a930164bf0742ed1ee58186adf8f7ca5f03f3bf6a3cfdf2",
+      "prev_hash": "48fd53b0f1c957ff4c1210ddea16c5d5fcfd3cffbaa5ffdb20d962b596dec093",
+      "entry_hash": "31085ad97b004dcb639051c58cfbe33e0c88e8637bf7c2adac50669232168c40"
+    },
+    {
+      "seq": 5,
+      "claim_id": "c5",
+      "action": "blocked",
+      "verdict": "unsupported",
+      "text_sha256": "91aaf2c0d51eb3b140f1bbaebf2985c4615f0ad909bb25623d09dc888d86e0d0",
+      "quote_sha256": "",
+      "prev_hash": "31085ad97b004dcb639051c58cfbe33e0c88e8637bf7c2adac50669232168c40",
+      "entry_hash": "35fc0eb21d3c0ad51b786be76b70966d73efd00d04215389dd5acd5541b43f80"
+    },
+    {
+      "seq": 6,
+      "claim_id": "c6",
+      "action": "published",
+      "verdict": "supported",
+      "text_sha256": "1f1c4422cf5ef8966118c326a6db588a77bbc855850f6f38f0e48b3e76dcbf30",
+      "quote_sha256": "fdeb18e094e2892380d39f403dff92b6f0b6a29beeed3d1c7aa9c9efbba4684d",
+      "prev_hash": "35fc0eb21d3c0ad51b786be76b70966d73efd00d04215389dd5acd5541b43f80",
+      "entry_hash": "036542a9afb1ea63d4552854f5c7b7de9b82cf2471434899ed91a7c22af7b9c0"
+    }
+  ],
+  "head_hash": "036542a9afb1ea63d4552854f5c7b7de9b82cf2471434899ed91a7c22af7b9c0",
+  "seal": {
+    "alg": "hmac-sha256",
+    "key_id": "1ec854ccbc705f2a",
+    "value": "7866bd77ad37e1c637d970e249c396d9f95506a43ccde5d98337d71d0fe8f5c4"
+  },
+  "receipt_digest": "sha256:f3f8a4707e5f81098e7e175e781c48eb4e2ada1a214dd7ffe1d03ae5d5c8d16b"
+}

@@ -1,0 +1,291 @@
+{
+  "schema": "citeseal.receipt/1",
+  "question": "What was the 2026 household network charge and how did it change?",
+  "q_id": "Q4",
+  "generated_at": "2026-12-27T00:00:00Z",
+  "mode": "offline",
+  "corpus_digest": "sha256:6b57ec338967635f5f7ffb4c5ac2d6666805049df34261557ea0ad16bd6da805",
+  "provenance": {
+    "verifier_ruleset": "citeseal.verifier/2",
+    "rule_codes": [
+      "QUOTE_NOT_IN_SOURCE",
+      "NUMERIC_MISMATCH",
+      "NUMERIC_DIRECTION_MISMATCH",
+      "NUMBER_ATTRIBUTION_MISMATCH",
+      "NEGATION_MISMATCH",
+      "DIRECTION_WORD_CONTRADICTED",
+      "WORD_POLARITY_MISMATCH",
+      "NO_CITATION",
+      "CITATION_UNRESOLVED",
+      "ENTITY_NOT_IN_SOURCE",
+      "DIRECTION_WORD_NOT_IN_SOURCE",
+      "UNSUPPORTED_CAUSE",
+      "UNSUPPORTED_SUPERLATIVE",
+      "UNSUPPORTED_SCOPE",
+      "UNSUPPORTED_COMPARISON",
+      "LOW_SUPPORT"
+    ],
+    "min_support": 0.5,
+    "guard_threshold": 0.6,
+    "guard_eval": "faithfulness",
+    "guard_engine": "offline.deterministic",
+    "generator": {
+      "source": "replay",
+      "model": null
+    },
+    "candidate_sha256": "509bbf1f156736dae9cb15fdcbc9bbfa5cc084b56c983f9da2e5a93903b2cbc2",
+    "top_k": 4,
+    "on_fail": "quote",
+    "recovery_min_coverage": 0.65,
+    "repair_min_coverage": 0.6,
+    "repair_min_question_coverage": 0.2,
+    "documents": {
+      "helios-battery-program-factsheet": {
+        "title": "Helios Grid Authority: Battery Storage Programme Fact Sheet",
+        "passages": 8,
+        "pages": [
+          1,
+          2,
+          3
+        ],
+        "sha256": "sha256:a5837b68e56ad0ebbf19e03e359aac7a2ea0e010334504a14aff61334d43b6d0"
+      },
+      "helios-glossary": {
+        "title": "Helios Grid Authority: Glossary",
+        "passages": 3,
+        "pages": [
+          1
+        ],
+        "sha256": "sha256:c1c24fd08a1d2d96fc5604b9b7dbd2b9bb79f3c9c00ae8a574ce606133bc42c3"
+      },
+      "helios-outage-incident-log-2026": {
+        "title": "Helios Grid Authority: Significant Outage Incident Log, 2026",
+        "passages": 8,
+        "pages": [
+          1,
+          2,
+          3
+        ],
+        "sha256": "sha256:b90310fffd03c24521f0a10f245d24a413828e1196f4a125d01a12c2b85eda5d"
+      },
+      "helios-reliability-review-2026": {
+        "title": "Helios Grid Authority: 2026 Transmission Reliability Review",
+        "passages": 12,
+        "pages": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "sha256": "sha256:59e3321a1af7cdc3d2e5761bc0839a779ff7caaa40c850a8a73fa0b2b2ad612e"
+      },
+      "helios-tariff-and-funding-notes": {
+        "title": "Helios Grid Authority: Tariff and Funding Notes 2026",
+        "passages": 5,
+        "pages": [
+          1,
+          2
+        ],
+        "sha256": "sha256:a7c782c44e42ee73432b2c6dc9b845cf0a3eaeefa88d131b7ee5de831066b885"
+      }
+    },
+    "input_sha256": "4473680f13a5764b05c41c457ba922142d6a73f1ed75287c135d6bac6493d143",
+    "output_sha256": "e8a197aa497760c962d8a9eab2d8f08a042337830ee2706d84778252f39a2ca1",
+    "corpus_digest": "sha256:6b57ec338967635f5f7ffb4c5ac2d6666805049df34261557ea0ad16bd6da805"
+  },
+  "summary": {
+    "claims_total": 4,
+    "published": 3,
+    "repaired": 0,
+    "blocked": 1
+  },
+  "answer": [
+    {
+      "claim_id": "c1",
+      "index": 1,
+      "action": "published",
+      "text": "For a typical household, the network charge is $14.20 per month in 2026, an increase of $0.90 on 2025.",
+      "status": "supported",
+      "codes": [],
+      "findings": [],
+      "score": 1.0,
+      "coverage": 1.0,
+      "recovered": true,
+      "guard": {
+        "engine": "offline.deterministic",
+        "eval_name": "faithfulness",
+        "score": 1.0,
+        "passed": true,
+        "reason": "6/6 content terms grounded; numeric, quote and polarity checks passed",
+        "threshold": 0.6,
+        "latency_ms": 0.0,
+        "fallback_from": null
+      },
+      "citations": [
+        {
+          "passage_id": "helios-tariff-and-funding-notes#p1#c2",
+          "doc_id": "helios-tariff-and-funding-notes",
+          "title": "Helios Grid Authority: Tariff and Funding Notes 2026",
+          "page": 1,
+          "paragraph": 2,
+          "quote": "For a typical household, the network charge is $14.20 per month in 2026, an increase of $0.90 on 2025.",
+          "quote_sha256": "4940fb204351440bf1d7d577a94a431d6b914c7012a48b6d30327b6ead6458e1"
+        }
+      ]
+    },
+    {
+      "claim_id": "c2",
+      "index": 2,
+      "action": "published",
+      "text": "The battery programme levy accounts for $1.10 of the monthly household charge.",
+      "status": "supported",
+      "codes": [],
+      "findings": [],
+      "score": 1.0,
+      "coverage": 1.0,
+      "recovered": false,
+      "guard": {
+        "engine": "offline.deterministic",
+        "eval_name": "faithfulness",
+        "score": 1.0,
+        "passed": true,
+        "reason": "7/7 content terms grounded; numeric, quote and polarity checks passed",
+        "threshold": 0.6,
+        "latency_ms": 0.0,
+        "fallback_from": null
+      },
+      "citations": [
+        {
+          "passage_id": "helios-tariff-and-funding-notes#p1#c3",
+          "doc_id": "helios-tariff-and-funding-notes",
+          "title": "Helios Grid Authority: Tariff and Funding Notes 2026",
+          "page": 1,
+          "paragraph": 3,
+          "quote": "The battery programme levy accounts for $1.10 of the monthly household charge.",
+          "quote_sha256": "4ae31666e6558ba6de982edc8c3ac0714bb46049ca0dc56418b9169c5a489421"
+        }
+      ]
+    },
+    {
+      "claim_id": "c3",
+      "index": 3,
+      "action": "published",
+      "text": "The Authority raised $500 million in bond funding in September 2026 at an average coupon of 4.6%.",
+      "status": "supported",
+      "codes": [],
+      "findings": [],
+      "score": 1.0,
+      "coverage": 1.0,
+      "recovered": false,
+      "guard": {
+        "engine": "offline.deterministic",
+        "eval_name": "faithfulness",
+        "score": 1.0,
+        "passed": true,
+        "reason": "8/8 content terms grounded; numeric, quote and polarity checks passed",
+        "threshold": 0.6,
+        "latency_ms": 0.0,
+        "fallback_from": null
+      },
+      "citations": [
+        {
+          "passage_id": "helios-tariff-and-funding-notes#p2#c1",
+          "doc_id": "helios-tariff-and-funding-notes",
+          "title": "Helios Grid Authority: Tariff and Funding Notes 2026",
+          "page": 2,
+          "paragraph": 1,
+          "quote": "The Authority raised $500 million in bond funding in September 2026 at an average coupon of 4.6%.",
+          "quote_sha256": "7ae3a40036f7434911e4189aa05b06030a6d41a710b0fbe659d14c7b213f57a6"
+        }
+      ]
+    }
+  ],
+  "blocked": [
+    {
+      "claim_id": "c4",
+      "index": 4,
+      "action": "blocked",
+      "text": "The board has approved the borrowing plan for 2027.",
+      "status": "contradicted",
+      "codes": [
+        "NEGATION_MISMATCH",
+        "REPAIR_HELD_OFF_TOPIC"
+      ],
+      "findings": [
+        {
+          "code": "NEGATION_MISMATCH",
+          "severity": "contradicted",
+          "message": "claim polarity disagrees with the evidence: The board has not yet approved the borrowing plan for 2027."
+        }
+      ],
+      "score": 0.5,
+      "coverage": 1.0,
+      "recovered": false,
+      "guard": {
+        "engine": "offline.deterministic",
+        "eval_name": "faithfulness",
+        "score": 0.5,
+        "passed": false,
+        "reason": "claim polarity disagrees with the evidence: The board has not yet approved the borrowing plan for 2027.",
+        "threshold": 0.6,
+        "latency_ms": 0.0,
+        "fallback_from": null
+      },
+      "citations": [
+        {
+          "passage_id": "helios-tariff-and-funding-notes#p2#c2",
+          "doc_id": "helios-tariff-and-funding-notes",
+          "title": "Helios Grid Authority: Tariff and Funding Notes 2026",
+          "page": 2,
+          "paragraph": 2,
+          "quote": "The board has not yet approved the borrowing plan for 2027.",
+          "quote_sha256": "231eaffde311bd3fe10343da0dfb95cdece9c9999841fca21d2db8c095b0b9c9"
+        }
+      ]
+    }
+  ],
+  "ledger": [
+    {
+      "seq": 1,
+      "claim_id": "c1",
+      "action": "published",
+      "verdict": "supported",
+      "text_sha256": "4940fb204351440bf1d7d577a94a431d6b914c7012a48b6d30327b6ead6458e1",
+      "quote_sha256": "4940fb204351440bf1d7d577a94a431d6b914c7012a48b6d30327b6ead6458e1",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "entry_hash": "afab134dc75e9324f0b0da0841568dccc0e53127e9e7cf3ba0ba24bff169fb7b"
+    },
+    {
+      "seq": 2,
+      "claim_id": "c2",
+      "action": "published",
+      "verdict": "supported",
+      "text_sha256": "4ae31666e6558ba6de982edc8c3ac0714bb46049ca0dc56418b9169c5a489421",
+      "quote_sha256": "4ae31666e6558ba6de982edc8c3ac0714bb46049ca0dc56418b9169c5a489421",
+      "prev_hash": "afab134dc75e9324f0b0da0841568dccc0e53127e9e7cf3ba0ba24bff169fb7b",
+      "entry_hash": "e7e22ffb5ec977bf257f4b99065d2f993b5f1876399d7acf93cfd6d9f80fb0a0"
+    },
+    {
+      "seq": 3,
+      "claim_id": "c3",
+      "action": "published",
+      "verdict": "supported",
+      "text_sha256": "7ae3a40036f7434911e4189aa05b06030a6d41a710b0fbe659d14c7b213f57a6",
+      "quote_sha256": "7ae3a40036f7434911e4189aa05b06030a6d41a710b0fbe659d14c7b213f57a6",
+      "prev_hash": "e7e22ffb5ec977bf257f4b99065d2f993b5f1876399d7acf93cfd6d9f80fb0a0",
+      "entry_hash": "012113fb4a5bed1fa484df70aa957dbdabdeeb45f187eeec3ba9dcfc49d0d6be"
+    },
+    {
+      "seq": 4,
+      "claim_id": "c4",
+      "action": "blocked",
+      "verdict": "contradicted",
+      "text_sha256": "d6057b25d39d2d6477b142386d2562bf218a149cdb443f2259a0ccdc589f2cfc",
+      "quote_sha256": "231eaffde311bd3fe10343da0dfb95cdece9c9999841fca21d2db8c095b0b9c9",
+      "prev_hash": "012113fb4a5bed1fa484df70aa957dbdabdeeb45f187eeec3ba9dcfc49d0d6be",
+      "entry_hash": "07164886dac51067c6cf94fcee4f40ebe9329af5b9a5fbb62f1557a722b6d86b"
+    }
+  ],
+  "head_hash": "07164886dac51067c6cf94fcee4f40ebe9329af5b9a5fbb62f1557a722b6d86b",
+  "receipt_digest": "sha256:2796f7e47864c279a84116503618ed6d58b33cc3b13f5cbd486dd616782640a1"
+}

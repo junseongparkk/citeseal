@@ -1,0 +1,30 @@
+{
+  "description": "Replay candidates for the offline demo. Each candidate_answer is a recorded model answer with inline [passage_id] citation markers; some sentences are deliberately wrong so the guard can be seen catching them. source=replay is labelled in every trace, receipt and CLI line.",
+  "questions": [
+    {
+      "q_id": "Q1",
+      "question": "How reliable was the Helios grid in 2026 compared with 2025?",
+      "candidate_answer": "The Helios Grid Authority operates a transmission network serving 4.2 million households across three regions [helios-reliability-review-2026#p1#c1]. Grid availability reached 99.92% in 2026, against a 2027 target of 99.95% [helios-reliability-review-2026#p3#c1][helios-reliability-review-2026#p3#c2]. System average interruption duration index (SAIDI) fell to 37.1 minutes per customer in 2026 from 58.7 minutes in 2025 [helios-reliability-review-2026#p2#c1]. The number of unplanned outages longer than 60 minutes dropped from 214 to 163 during the year [helios-reliability-review-2026#p2#c2]. The Authority also said that outages would be eliminated entirely by 2028. The network delivered 38.6 TWh of electricity in 2026, up 2.8% from 37.5 TWh in 2025 [helios-reliability-review-2026#p1#c2]."
+    },
+    {
+      "q_id": "Q2",
+      "question": "What is the status and outlook of the battery storage programme?",
+      "candidate_answer": "As of November 2026, six battery sites were in commercial operation with a combined capacity of 1,200 MWh [helios-battery-program-factsheet#p1#c2]. The largest site, Kestrel Point, has a storage capacity of 400 MWh and can discharge at 100 MW for four hours [helios-battery-program-factsheet#p1#c3]. Average round-trip efficiency across the six sites rose to 87.4% in 2026 from 84.9% in 2025 [helios-battery-program-factsheet#p2#c2]. The Authority is building a 250 MWh site at Northgate that will open in 2027 [helios-battery-program-factsheet#p2#c3]. The programme has cost $615 million to date, funded through a 15-year tariff levy [helios-battery-program-factsheet#p2#c1]. The Authority claims battery storage will provide 20% of electricity by 2030 [helios-battery-program-factsheet#p3#c2]."
+    },
+    {
+      "q_id": "Q3",
+      "question": "What caused the largest outage of 2026 and what did it cost?",
+      "candidate_answer": "The largest single incident occurred on 17 February, when a storm damaged two circuits near Halden Ridge [helios-outage-incident-log-2026#p1#c1]. It affected 82,000 customers for an average of 3.4 hours [helios-outage-incident-log-2026#p1#c1]. The Authority estimates the total cost of the incident at $2.7 million [helios-outage-incident-log-2026#p1#c3]. The incident log states that the storm had wind speeds of 140 km/h [helios-outage-incident-log-2026#p1#c1]. The Authority says the 17 February storm was \"the worst storm in fifty years\" [helios-outage-incident-log-2026#p1#c3]."
+    },
+    {
+      "q_id": "Q4",
+      "question": "What was the 2026 household network charge and how did it change?",
+      "candidate_answer": "For a typical household, the network charge is $14.20 per month in 2026, an increase of $0.90 on 2025. The battery programme levy accounts for $1.10 of the monthly household charge [helios-tariff-and-funding-notes#p1#c3]. The Authority raised $500 million in bond funding in September 2026 at an average coupon of 4.6% [helios-tariff-and-funding-notes#p2#c1]. The board has approved the borrowing plan for 2027 [helios-tariff-and-funding-notes#p2#c2]."
+    },
+    {
+      "q_id": "Q5",
+      "question": "How much did the Authority spend in 2026 and on what?",
+      "candidate_answer": "Operating expenditure was $1.84 billion in 2026, 6.1% above the approved budget of $1.73 billion [helios-reliability-review-2026#p4#c1]. Capital expenditure on transmission lines reached $940 million, of which $310 million went to the Eastmere-Vantia corridor [helios-reliability-review-2026#p4#c2]. The Authority expects capital expenditure to rise to $1.2 billion in 2027 [helios-reliability-review-2026#p4#c3]. Battery storage provided 3.1% of total electricity delivered in 2026 [helios-battery-program-factsheet#p3#c1]. The Authority raised $500 million in bond funding in September 2026 [helios-tariff-and-funding-notes#p2#c1]."
+    }
+  ]
+}

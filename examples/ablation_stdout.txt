@@ -1,0 +1,10 @@
+Rule-family ablation (verifier only, guard off): what each rule family added
+note: Rule-family ablation of the current verifier (guard off): each stage disables the listed rule codes. Reproduces docs/eval-report.md section 5: the original six hard claims (H01-H06) go from 0/6 blocked with the first verifier to 4/6 with the direction, attribution, polarity and change-word rules, to 6/6 with cause, superlative, scope and comparison; the expanded 37-claim slice moves 6/32 -> 12/32 -> 24/32 blocked-label claims blocked.
+  [base] first verifier: quote, number, negation, entity, citation, lexical support · original six 0/6 blocked
+        core blocked 32/32 (leak 0.000, false-block 0.000) · hard blocked 6/32 (leak 0.813, false-block 0.000) · external blocked 11/14 (leak 0.214, false-block 0.000)
+        disabled: NUMERIC_DIRECTION_MISMATCH, NUMBER_ATTRIBUTION_MISMATCH, WORD_POLARITY_MISMATCH, DIRECTION_WORD_CONTRADICTED, DIRECTION_WORD_NOT_IN_SOURCE, UNSUPPORTED_CAUSE, UNSUPPORTED_SUPERLATIVE, UNSUPPORTED_SCOPE, UNSUPPORTED_COMPARISON
+  [direction] + direction, year attribution, polarity, change words · original six 4/6 blocked
+        core blocked 32/32 (leak 0.000, false-block 0.000) · hard blocked 12/32 (leak 0.625, false-block 0.000) · external blocked 12/14 (leak 0.143, false-block 0.000)
+        disabled: UNSUPPORTED_CAUSE, UNSUPPORTED_SUPERLATIVE, UNSUPPORTED_SCOPE, UNSUPPORTED_COMPARISON
+  [full] + cause, superlative, scope, comparison (all 16 rule codes) · original six 6/6 blocked
+        core blocked 32/32 (leak 0.000, false-block 0.000) · hard blocked 24/32 (leak 0.250, false-block 0.000) · external blocked 12/14 (leak 0.143, false-block 0.000)

@@ -1,0 +1,16 @@
+[capture] citeseal exit=0; OTLP HTTP requests received: 5
+[capture] POST /tracer/v1/traces 5249 bytes
+[capture] POST /tracer/v1/traces 5386 bytes
+[capture] POST /tracer/v1/traces 4790 bytes
+[capture] POST /tracer/v1/traces 3975 bytes
+[capture] POST /tracer/v1/traces 4593 bytes
+[capture] decoded spans: 85 → repo/examples/futureagi_local/traceai-otlp-spans.jsonl
+[capture]   citeseal.ask: 5
+[capture]   citeseal.decompose: 5
+[capture]   citeseal.generate: 5
+[capture]   citeseal.guard_eval: 26
+[capture]   citeseal.repair: 8
+[capture]   citeseal.retrieve: 5
+[capture]   citeseal.seal: 5
+[capture]   citeseal.verify_claim: 26
+[capture] resource: project_name=citeseal project_type=observe

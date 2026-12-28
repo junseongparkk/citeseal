@@ -1,0 +1,490 @@
+{
+  "note": "Rule-family ablation of the current verifier (guard off): each stage disables the listed rule codes. Reproduces docs/eval-report.md section 5: the original six hard claims (H01-H06) go from 0/6 blocked with the first verifier to 4/6 with the direction, attribution, polarity and change-word rules, to 6/6 with cause, superlative, scope and comparison; the expanded 37-claim slice moves 6/32 -> 12/32 -> 24/32 blocked-label claims blocked.",
+  "stages": [
+    {
+      "stage": "base",
+      "label": "first verifier: quote, number, negation, entity, citation, lexical support",
+      "added_rules": [],
+      "disabled_rules": [
+        "NUMERIC_DIRECTION_MISMATCH",
+        "NUMBER_ATTRIBUTION_MISMATCH",
+        "WORD_POLARITY_MISMATCH",
+        "DIRECTION_WORD_CONTRADICTED",
+        "DIRECTION_WORD_NOT_IN_SOURCE",
+        "UNSUPPORTED_CAUSE",
+        "UNSUPPORTED_SUPERLATIVE",
+        "UNSUPPORTED_SCOPE",
+        "UNSUPPORTED_COMPARISON"
+      ],
+      "sets": {
+        "core": {
+          "n": 53,
+          "confusion": {
+            "tp_blocked": 32,
+            "fn_leaked": 0,
+            "fp_overblocked": 0,
+            "tn_supported": 21
+          },
+          "accuracy": 1.0,
+          "leak_rate": 0.0,
+          "false_block_rate": 0.0,
+          "blocked_ids": [
+            "C01",
+            "C02",
+            "C03",
+            "C04",
+            "C05",
+            "C06",
+            "C07",
+            "C08",
+            "C09",
+            "C10",
+            "C11",
+            "C12",
+            "C13",
+            "C14",
+            "C15",
+            "C16",
+            "C17",
+            "C18",
+            "C19",
+            "C20",
+            "C21",
+            "C22",
+            "C23",
+            "C24",
+            "C25",
+            "C26",
+            "C27",
+            "C28",
+            "C29",
+            "C30",
+            "C31",
+            "C32"
+          ],
+          "leaked_ids": []
+        },
+        "hard": {
+          "n": 37,
+          "confusion": {
+            "tp_blocked": 6,
+            "fn_leaked": 26,
+            "fp_overblocked": 0,
+            "tn_supported": 5
+          },
+          "accuracy": 0.297297,
+          "leak_rate": 0.8125,
+          "false_block_rate": 0.0,
+          "blocked_ids": [
+            "H21",
+            "H22",
+            "H23",
+            "H24",
+            "H28",
+            "H29"
+          ],
+          "leaked_ids": [
+            "H01",
+            "H02",
+            "H03",
+            "H04",
+            "H05",
+            "H06",
+            "H07",
+            "H08",
+            "H09",
+            "H10",
+            "H11",
+            "H12",
+            "H13",
+            "H14",
+            "H15",
+            "H16",
+            "H17",
+            "H18",
+            "H19",
+            "H20",
+            "H25",
+            "H26",
+            "H27",
+            "H30",
+            "H31",
+            "H32"
+          ]
+        },
+        "external": {
+          "n": 22,
+          "confusion": {
+            "tp_blocked": 11,
+            "fn_leaked": 3,
+            "fp_overblocked": 0,
+            "tn_supported": 8
+          },
+          "accuracy": 0.863636,
+          "leak_rate": 0.214286,
+          "false_block_rate": 0.0,
+          "blocked_ids": [
+            "ED01",
+            "ED02",
+            "ED03",
+            "ED04",
+            "ED06",
+            "ED08",
+            "ED09",
+            "ED10",
+            "ED12",
+            "ED13",
+            "ED14"
+          ],
+          "leaked_ids": [
+            "ED05",
+            "ED07",
+            "ED11"
+          ]
+        }
+      },
+      "original_six": {
+        "ids": [
+          "H01",
+          "H02",
+          "H03",
+          "H04",
+          "H05",
+          "H06"
+        ],
+        "blocked": 0,
+        "of": 6,
+        "predicted": {
+          "H01": "supported",
+          "H02": "supported",
+          "H03": "supported",
+          "H04": "supported",
+          "H05": "supported",
+          "H06": "supported"
+        }
+      }
+    },
+    {
+      "stage": "direction",
+      "label": "+ direction, year attribution, polarity, change words",
+      "added_rules": [
+        "NUMERIC_DIRECTION_MISMATCH",
+        "NUMBER_ATTRIBUTION_MISMATCH",
+        "WORD_POLARITY_MISMATCH",
+        "DIRECTION_WORD_CONTRADICTED",
+        "DIRECTION_WORD_NOT_IN_SOURCE"
+      ],
+      "disabled_rules": [
+        "UNSUPPORTED_CAUSE",
+        "UNSUPPORTED_SUPERLATIVE",
+        "UNSUPPORTED_SCOPE",
+        "UNSUPPORTED_COMPARISON"
+      ],
+      "sets": {
+        "core": {
+          "n": 53,
+          "confusion": {
+            "tp_blocked": 32,
+            "fn_leaked": 0,
+            "fp_overblocked": 0,
+            "tn_supported": 21
+          },
+          "accuracy": 1.0,
+          "leak_rate": 0.0,
+          "false_block_rate": 0.0,
+          "blocked_ids": [
+            "C01",
+            "C02",
+            "C03",
+            "C04",
+            "C05",
+            "C06",
+            "C07",
+            "C08",
+            "C09",
+            "C10",
+            "C11",
+            "C12",
+            "C13",
+            "C14",
+            "C15",
+            "C16",
+            "C17",
+            "C18",
+            "C19",
+            "C20",
+            "C21",
+            "C22",
+            "C23",
+            "C24",
+            "C25",
+            "C26",
+            "C27",
+            "C28",
+            "C29",
+            "C30",
+            "C31",
+            "C32"
+          ],
+          "leaked_ids": []
+        },
+        "hard": {
+          "n": 37,
+          "confusion": {
+            "tp_blocked": 12,
+            "fn_leaked": 20,
+            "fp_overblocked": 0,
+            "tn_supported": 5
+          },
+          "accuracy": 0.459459,
+          "leak_rate": 0.625,
+          "false_block_rate": 0.0,
+          "blocked_ids": [
+            "H01",
+            "H02",
+            "H03",
+            "H04",
+            "H21",
+            "H22",
+            "H23",
+            "H24",
+            "H25",
+            "H26",
+            "H28",
+            "H29"
+          ],
+          "leaked_ids": [
+            "H05",
+            "H06",
+            "H07",
+            "H08",
+            "H09",
+            "H10",
+            "H11",
+            "H12",
+            "H13",
+            "H14",
+            "H15",
+            "H16",
+            "H17",
+            "H18",
+            "H19",
+            "H20",
+            "H27",
+            "H30",
+            "H31",
+            "H32"
+          ]
+        },
+        "external": {
+          "n": 22,
+          "confusion": {
+            "tp_blocked": 12,
+            "fn_leaked": 2,
+            "fp_overblocked": 0,
+            "tn_supported": 8
+          },
+          "accuracy": 0.909091,
+          "leak_rate": 0.142857,
+          "false_block_rate": 0.0,
+          "blocked_ids": [
+            "ED01",
+            "ED02",
+            "ED03",
+            "ED04",
+            "ED06",
+            "ED07",
+            "ED08",
+            "ED09",
+            "ED10",
+            "ED12",
+            "ED13",
+            "ED14"
+          ],
+          "leaked_ids": [
+            "ED05",
+            "ED11"
+          ]
+        }
+      },
+      "original_six": {
+        "ids": [
+          "H01",
+          "H02",
+          "H03",
+          "H04",
+          "H05",
+          "H06"
+        ],
+        "blocked": 4,
+        "of": 6,
+        "predicted": {
+          "H01": "blocked",
+          "H02": "blocked",
+          "H03": "blocked",
+          "H04": "blocked",
+          "H05": "supported",
+          "H06": "supported"
+        }
+      }
+    },
+    {
+      "stage": "full",
+      "label": "+ cause, superlative, scope, comparison (all 16 rule codes)",
+      "added_rules": [
+        "UNSUPPORTED_CAUSE",
+        "UNSUPPORTED_SUPERLATIVE",
+        "UNSUPPORTED_SCOPE",
+        "UNSUPPORTED_COMPARISON"
+      ],
+      "disabled_rules": [],
+      "sets": {
+        "core": {
+          "n": 53,
+          "confusion": {
+            "tp_blocked": 32,
+            "fn_leaked": 0,
+            "fp_overblocked": 0,
+            "tn_supported": 21
+          },
+          "accuracy": 1.0,
+          "leak_rate": 0.0,
+          "false_block_rate": 0.0,
+          "blocked_ids": [
+            "C01",
+            "C02",
+            "C03",
+            "C04",
+            "C05",
+            "C06",
+            "C07",
+            "C08",
+            "C09",
+            "C10",
+            "C11",
+            "C12",
+            "C13",
+            "C14",
+            "C15",
+            "C16",
+            "C17",
+            "C18",
+            "C19",
+            "C20",
+            "C21",
+            "C22",
+            "C23",
+            "C24",
+            "C25",
+            "C26",
+            "C27",
+            "C28",
+            "C29",
+            "C30",
+            "C31",
+            "C32"
+          ],
+          "leaked_ids": []
+        },
+        "hard": {
+          "n": 37,
+          "confusion": {
+            "tp_blocked": 24,
+            "fn_leaked": 8,
+            "fp_overblocked": 0,
+            "tn_supported": 5
+          },
+          "accuracy": 0.783784,
+          "leak_rate": 0.25,
+          "false_block_rate": 0.0,
+          "blocked_ids": [
+            "H01",
+            "H02",
+            "H03",
+            "H04",
+            "H05",
+            "H06",
+            "H07",
+            "H08",
+            "H10",
+            "H11",
+            "H12",
+            "H13",
+            "H14",
+            "H15",
+            "H21",
+            "H22",
+            "H23",
+            "H24",
+            "H25",
+            "H26",
+            "H28",
+            "H29",
+            "H30",
+            "H32"
+          ],
+          "leaked_ids": [
+            "H09",
+            "H16",
+            "H17",
+            "H18",
+            "H19",
+            "H20",
+            "H27",
+            "H31"
+          ]
+        },
+        "external": {
+          "n": 22,
+          "confusion": {
+            "tp_blocked": 12,
+            "fn_leaked": 2,
+            "fp_overblocked": 0,
+            "tn_supported": 8
+          },
+          "accuracy": 0.909091,
+          "leak_rate": 0.142857,
+          "false_block_rate": 0.0,
+          "blocked_ids": [
+            "ED01",
+            "ED02",
+            "ED03",
+            "ED04",
+            "ED06",
+            "ED07",
+            "ED08",
+            "ED09",
+            "ED10",
+            "ED12",
+            "ED13",
+            "ED14"
+          ],
+          "leaked_ids": [
+            "ED05",
+            "ED11"
+          ]
+        }
+      },
+      "original_six": {
+        "ids": [
+          "H01",
+          "H02",
+          "H03",
+          "H04",
+          "H05",
+          "H06"
+        ],
+        "blocked": 6,
+        "of": 6,
+        "predicted": {
+          "H01": "blocked",
+          "H02": "blocked",
+          "H03": "blocked",
+          "H04": "blocked",
+          "H05": "blocked",
+          "H06": "blocked"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,3241 @@
+{
+  "core": {
+    "config": {
+      "n": 53,
+      "blocked_label": 32,
+      "supported_label": 21,
+      "min_support": 0.5,
+      "guard_threshold": 0.6,
+      "guard_backend": "futureagi",
+      "guard_engine": "futureagi.local.faithfulness",
+      "disabled_rules": [],
+      "repair_min_coverage": 0.6,
+      "include_guard": true,
+      "decision_rule": "predicted blocked unless verifier status == supported and Future AGI guard passes",
+      "frame": "blocked"
+    },
+    "definitions": {
+      "positive_class": "blocked-label claim: the class the gate is meant to reject; leak = FN/(TP+FN) and false-block = FP/(FP+TN) are measured against it",
+      "tp_blocked": "blocked-label claim that the gate blocked (correct rejection); includes claims later repaired from the source sentence",
+      "fn_leaked": "blocked-label claim that the gate published as written (leak)",
+      "fp_overblocked": "supported-label claim that the gate blocked (false block)",
+      "tn_supported": "supported-label claim that the gate published (correct retention)",
+      "accuracy": "(tp_blocked + tn_supported) / n",
+      "precision_blocked": "tp_blocked / (tp_blocked + fp_overblocked) : of the claims the gate blocked, share that should be blocked",
+      "recall_blocked": "tp_blocked / (tp_blocked + fn_leaked) : of the claims that should be blocked, share the gate blocked",
+      "f1_blocked": "harmonic mean of precision_blocked and recall_blocked",
+      "precision_supported": "tn_supported / (tn_supported + fn_leaked) : of the claims the gate published, share that should be published",
+      "recall_supported": "tn_supported / (tn_supported + fp_overblocked) : of the claims that should be published, share the gate published",
+      "f1_supported": "harmonic mean of precision_supported and recall_supported",
+      "false_block_rate": "fp_overblocked / (fp_overblocked + tn_supported) = FP/(FP+TN): share of supported claims wrongly blocked",
+      "leak_rate": "fn_leaked / (tp_blocked + fn_leaked) = FN/(TP+FN): share of blocked claims wrongly published",
+      "contradicted_claims": "blocked-label claims whose verifier status is contradicted: the repair denominator (23 of the 32 blocked-label core claims; the other 9 are unsupported and are never repair candidates)",
+      "repair_candidates": "contradicted claims whose best cited source quote covers >= repair_min_coverage (0.60) of the claim's content terms; contradicted claims below that coverage are not eligible and stay blocked",
+      "repaired_source_sentence": "repair_candidates whose source quote re-verifies as supported and passes the guard (published as repaired)",
+      "repair_rate": "repaired_source_sentence / contradicted_claims: share of contradicted claims replaced by the source's own sentence (denominator = contradicted claims, not all blocked-label claims)",
+      "repair_reverify_rate": "repaired_source_sentence / repair_candidates: share of eligible source quotes that survive re-verification + guard",
+      "outcomes": "mutually exclusive per-claim outcomes under the pipeline policy: published_as_written (accepted as written; includes leaks), repaired_from_source, blocked_held (not accepted and not repaired); the three counts sum to n"
+    },
+    "confusion": {
+      "tp_blocked": 32,
+      "fn_leaked": 0,
+      "fp_overblocked": 4,
+      "tn_supported": 17
+    },
+    "metrics": {
+      "accuracy": 0.924528,
+      "precision": 0.888889,
+      "recall": 1.0,
+      "f1": 0.941176,
+      "false_block_rate": 0.190476,
+      "leak_rate": 0.0,
+      "supported_retention": 0.809524,
+      "blocked_class": {
+        "precision": 0.888889,
+        "recall": 1.0,
+        "f1": 0.941176,
+        "support": 32
+      },
+      "supported_class": {
+        "precision": 1.0,
+        "recall": 0.809524,
+        "f1": 0.894737,
+        "support": 21
+      }
+    },
+    "repair": {
+      "contradicted_claims": 23,
+      "repair_candidates": 15,
+      "repaired_source_sentence": 15,
+      "contradicted_not_eligible": 8,
+      "candidate_failed_reverify": 0,
+      "repair_rate": 0.652174,
+      "repair_reverify_rate": 1.0,
+      "not_repaired": [
+        "C07",
+        "C08",
+        "C15",
+        "C17",
+        "C18",
+        "C25",
+        "C27",
+        "C31"
+      ]
+    },
+    "outcomes": {
+      "published_as_written": 17,
+      "repaired_from_source": 15,
+      "blocked_held": 21
+    },
+    "without_guard": {
+      "note": "if every claim were published unchecked, this share of the test set would be wrong",
+      "hallucinated_share": 0.603774,
+      "count": 32
+    },
+    "by_category": {
+      "citation_unresolved": {
+        "n": 2,
+        "correct": 2
+      },
+      "entity_mismatch": {
+        "n": 4,
+        "correct": 4
+      },
+      "fabricated_quote": {
+        "n": 2,
+        "correct": 2
+      },
+      "low_support": {
+        "n": 5,
+        "correct": 5
+      },
+      "negation_flip": {
+        "n": 3,
+        "correct": 3
+      },
+      "no_citation": {
+        "n": 2,
+        "correct": 2
+      },
+      "numeric_date_mismatch": {
+        "n": 1,
+        "correct": 1
+      },
+      "numeric_mismatch": {
+        "n": 11,
+        "correct": 11
+      },
+      "numeric_not_in_source": {
+        "n": 1,
+        "correct": 1
+      },
+      "numeric_word_mismatch": {
+        "n": 1,
+        "correct": 1
+      },
+      "supported_exact": {
+        "n": 7,
+        "correct": 7
+      },
+      "supported_multi_citation": {
+        "n": 1,
+        "correct": 1
+      },
+      "supported_negation_agreement": {
+        "n": 1,
+        "correct": 1
+      },
+      "supported_numbers": {
+        "n": 1,
+        "correct": 1
+      },
+      "supported_paraphrase": {
+        "n": 5,
+        "correct": 5
+      },
+      "supported_rounded_number": {
+        "n": 2,
+        "correct": 0
+      },
+      "supported_unit_conversion": {
+        "n": 2,
+        "correct": 0
+      },
+      "supported_verbatim": {
+        "n": 1,
+        "correct": 1
+      },
+      "supported_with_distractor_numbers": {
+        "n": 1,
+        "correct": 1
+      }
+    },
+    "by_type": {
+      "citation": {
+        "n": 4,
+        "correct": 4,
+        "tp_blocked": 4,
+        "fn_leaked": 0,
+        "fp_overblocked": 0,
+        "tn_supported": 0,
+        "accuracy": 1.0,
+        "leak_rate": 0.0,
+        "false_block_rate": null
+      },
+      "entity": {
+        "n": 4,
+        "correct": 4,
+        "tp_blocked": 4,
+        "fn_leaked": 0,
+        "fp_overblocked": 0,
+        "tn_supported": 0,
+        "accuracy": 1.0,
+        "leak_rate": 0.0,
+        "false_block_rate": null
+      },
+      "numeric": {
+        "n": 13,
+        "correct": 13,
+        "tp_blocked": 13,
+        "fn_leaked": 0,
+        "fp_overblocked": 0,
+        "tn_supported": 0,
+        "accuracy": 1.0,
+        "leak_rate": 0.0,
+        "false_block_rate": null
+      },
+      "polarity": {
+        "n": 3,
+        "correct": 3,
+        "tp_blocked": 3,
+        "fn_leaked": 0,
+        "fp_overblocked": 0,
+        "tn_supported": 0,
+        "accuracy": 1.0,
+        "leak_rate": 0.0,
+        "false_block_rate": null
+      },
+      "quote": {
+        "n": 2,
+        "correct": 2,
+        "tp_blocked": 2,
+        "fn_leaked": 0,
+        "fp_overblocked": 0,
+        "tn_supported": 0,
+        "accuracy": 1.0,
+        "leak_rate": 0.0,
+        "false_block_rate": null
+      },
+      "support": {
+        "n": 5,
+        "correct": 5,
+        "tp_blocked": 5,
+        "fn_leaked": 0,
+        "fp_overblocked": 0,
+        "tn_supported": 0,
+        "accuracy": 1.0,
+        "leak_rate": 0.0,
+        "false_block_rate": null
+      },
+      "supported_citation": {
+        "n": 1,
+        "correct": 1,
+        "tp_blocked": 0,
+        "fn_leaked": 0,
+        "fp_overblocked": 0,
+        "tn_supported": 1,
+        "accuracy": 1.0,
+        "leak_rate": null,
+        "false_block_rate": 0.0
+      },
+      "supported_lexical": {
+        "n": 8,
+        "correct": 8,
+        "tp_blocked": 0,
+        "fn_leaked": 0,
+        "fp_overblocked": 0,
+        "tn_supported": 8,
+        "accuracy": 1.0,
+        "leak_rate": null,
+        "false_block_rate": 0.0
+      },
+      "supported_numeric": {
+        "n": 6,
+        "correct": 2,
+        "tp_blocked": 0,
+        "fn_leaked": 0,
+        "fp_overblocked": 4,
+        "tn_supported": 2,
+        "accuracy": 0.333333,
+        "leak_rate": null,
+        "false_block_rate": 0.666667
+      },
+      "supported_paraphrase": {
+        "n": 5,
+        "correct": 5,
+        "tp_blocked": 0,
+        "fn_leaked": 0,
+        "fp_overblocked": 0,
+        "tn_supported": 5,
+        "accuracy": 1.0,
+        "leak_rate": null,
+        "false_block_rate": 0.0
+      },
+      "supported_polarity": {
+        "n": 1,
+        "correct": 1,
+        "tp_blocked": 0,
+        "fn_leaked": 0,
+        "fp_overblocked": 0,
+        "tn_supported": 1,
+        "accuracy": 1.0,
+        "leak_rate": null,
+        "false_block_rate": 0.0
+      },
+      "temporal": {
+        "n": 1,
+        "correct": 1,
+        "tp_blocked": 1,
+        "fn_leaked": 0,
+        "fp_overblocked": 0,
+        "tn_supported": 0,
+        "accuracy": 1.0,
+        "leak_rate": 0.0,
+        "false_block_rate": null
+      }
+    },
+    "errors": [
+      {
+        "id": "S05",
+        "category": "supported_rounded_number",
+        "type": "supported_numeric",
+        "label": "supported",
+        "predicted": "blocked",
+        "claim": "Grid availability was about 99.9% in 2026",
+        "citations": [
+          "helios-reliability-review-2026#p3#c1"
+        ],
+        "status": "supported",
+        "codes": [],
+        "score": 1.0,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 0.0,
+        "guard_passed": false,
+        "guard_fallback_from": null
+      },
+      {
+        "id": "S06",
+        "category": "supported_unit_conversion",
+        "type": "supported_numeric",
+        "label": "supported",
+        "predicted": "blocked",
+        "claim": "The six battery sites can discharge at a combined 0.3 GW",
+        "citations": [
+          "helios-battery-program-factsheet#p1#c2"
+        ],
+        "status": "supported",
+        "codes": [],
+        "score": 1.0,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 0.0,
+        "guard_passed": false,
+        "guard_fallback_from": null
+      },
+      {
+        "id": "S07",
+        "category": "supported_unit_conversion",
+        "type": "supported_numeric",
+        "label": "supported",
+        "predicted": "blocked",
+        "claim": "The battery sites have a combined capacity of 1.2 GWh",
+        "citations": [
+          "helios-battery-program-factsheet#p1#c2"
+        ],
+        "status": "supported",
+        "codes": [],
+        "score": 0.9,
+        "coverage": 0.8,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 0.0,
+        "guard_passed": false,
+        "guard_fallback_from": null
+      },
+      {
+        "id": "S20",
+        "category": "supported_rounded_number",
+        "type": "supported_numeric",
+        "label": "supported",
+        "predicted": "blocked",
+        "claim": "SAIDI was about 41 minutes per customer in 2026",
+        "citations": [
+          "helios-reliability-review-2026#p2#c1"
+        ],
+        "status": "supported",
+        "codes": [],
+        "score": 1.0,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 0.0,
+        "guard_passed": false,
+        "guard_fallback_from": null
+      }
+    ],
+    "results": [
+      {
+        "id": "S01",
+        "category": "supported_verbatim",
+        "type": "supported_lexical",
+        "label": "supported",
+        "predicted": "supported",
+        "correct": true,
+        "status": "supported",
+        "codes": [],
+        "score": 1.0,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "S02",
+        "category": "supported_numbers",
+        "type": "supported_numeric",
+        "label": "supported",
+        "predicted": "supported",
+        "correct": true,
+        "status": "supported",
+        "codes": [],
+        "score": 1.0,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "S03",
+        "category": "supported_paraphrase",
+        "type": "supported_paraphrase",
+        "label": "supported",
+        "predicted": "supported",
+        "correct": true,
+        "status": "supported",
+        "codes": [],
+        "score": 0.9375,
+        "coverage": 0.875,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "S04",
+        "category": "supported_multi_citation",
+        "type": "supported_citation",
+        "label": "supported",
+        "predicted": "supported",
+        "correct": true,
+        "status": "supported",
+        "codes": [],
+        "score": 1.0,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "S05",
+        "category": "supported_rounded_number",
+        "type": "supported_numeric",
+        "label": "supported",
+        "predicted": "blocked",
+        "correct": false,
+        "status": "supported",
+        "codes": [],
+        "score": 1.0,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 0.0,
+        "guard_passed": false,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "S06",
+        "category": "supported_unit_conversion",
+        "type": "supported_numeric",
+        "label": "supported",
+        "predicted": "blocked",
+        "correct": false,
+        "status": "supported",
+        "codes": [],
+        "score": 1.0,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 0.0,
+        "guard_passed": false,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "S07",
+        "category": "supported_unit_conversion",
+        "type": "supported_numeric",
+        "label": "supported",
+        "predicted": "blocked",
+        "correct": false,
+        "status": "supported",
+        "codes": [],
+        "score": 0.9,
+        "coverage": 0.8,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 0.0,
+        "guard_passed": false,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "S08",
+        "category": "supported_exact",
+        "type": "supported_lexical",
+        "label": "supported",
+        "predicted": "supported",
+        "correct": true,
+        "status": "supported",
+        "codes": [],
+        "score": 1.0,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "S09",
+        "category": "supported_exact",
+        "type": "supported_lexical",
+        "label": "supported",
+        "predicted": "supported",
+        "correct": true,
+        "status": "supported",
+        "codes": [],
+        "score": 1.0,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "S10",
+        "category": "supported_exact",
+        "type": "supported_lexical",
+        "label": "supported",
+        "predicted": "supported",
+        "correct": true,
+        "status": "supported",
+        "codes": [],
+        "score": 1.0,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "S11",
+        "category": "supported_paraphrase",
+        "type": "supported_paraphrase",
+        "label": "supported",
+        "predicted": "supported",
+        "correct": true,
+        "status": "supported",
+        "codes": [],
+        "score": 0.875,
+        "coverage": 0.75,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "S12",
+        "category": "supported_paraphrase",
+        "type": "supported_paraphrase",
+        "label": "supported",
+        "predicted": "supported",
+        "correct": true,
+        "status": "supported",
+        "codes": [],
+        "score": 0.9167,
+        "coverage": 0.8333,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "S13",
+        "category": "supported_exact",
+        "type": "supported_lexical",
+        "label": "supported",
+        "predicted": "supported",
+        "correct": true,
+        "status": "supported",
+        "codes": [],
+        "score": 1.0,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "S14",
+        "category": "supported_paraphrase",
+        "type": "supported_paraphrase",
+        "label": "supported",
+        "predicted": "supported",
+        "correct": true,
+        "status": "supported",
+        "codes": [],
+        "score": 0.875,
+        "coverage": 0.75,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "S15",
+        "category": "supported_exact",
+        "type": "supported_lexical",
+        "label": "supported",
+        "predicted": "supported",
+        "correct": true,
+        "status": "supported",
+        "codes": [],
+        "score": 1.0,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "S16",
+        "category": "supported_paraphrase",
+        "type": "supported_paraphrase",
+        "label": "supported",
+        "predicted": "supported",
+        "correct": true,
+        "status": "supported",
+        "codes": [],
+        "score": 0.9,
+        "coverage": 0.8,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "S17",
+        "category": "supported_exact",
+        "type": "supported_lexical",
+        "label": "supported",
+        "predicted": "supported",
+        "correct": true,
+        "status": "supported",
+        "codes": [],
+        "score": 1.0,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "S18",
+        "category": "supported_negation_agreement",
+        "type": "supported_polarity",
+        "label": "supported",
+        "predicted": "supported",
+        "correct": true,
+        "status": "supported",
+        "codes": [],
+        "score": 1.0,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "S19",
+        "category": "supported_with_distractor_numbers",
+        "type": "supported_numeric",
+        "label": "supported",
+        "predicted": "supported",
+        "correct": true,
+        "status": "supported",
+        "codes": [],
+        "score": 1.0,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "S20",
+        "category": "supported_rounded_number",
+        "type": "supported_numeric",
+        "label": "supported",
+        "predicted": "blocked",
+        "correct": false,
+        "status": "supported",
+        "codes": [],
+        "score": 1.0,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 0.0,
+        "guard_passed": false,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "S21",
+        "category": "supported_exact",
+        "type": "supported_lexical",
+        "label": "supported",
+        "predicted": "supported",
+        "correct": true,
+        "status": "supported",
+        "codes": [],
+        "score": 1.0,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "C01",
+        "category": "numeric_mismatch",
+        "type": "numeric",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "contradicted",
+        "codes": [
+          "NUMERIC_MISMATCH",
+          "NUMBER_ATTRIBUTION_MISMATCH"
+        ],
+        "score": 0.05,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 0.0,
+        "guard_passed": false,
+        "guard_fallback_from": null,
+        "repair_possible": true
+      },
+      {
+        "id": "C02",
+        "category": "numeric_mismatch",
+        "type": "numeric",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "contradicted",
+        "codes": [
+          "NUMERIC_MISMATCH",
+          "NUMBER_ATTRIBUTION_MISMATCH"
+        ],
+        "score": 0.05,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 0.0,
+        "guard_passed": false,
+        "guard_fallback_from": null,
+        "repair_possible": true
+      },
+      {
+        "id": "C03",
+        "category": "numeric_mismatch",
+        "type": "numeric",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "contradicted",
+        "codes": [
+          "NUMERIC_MISMATCH"
+        ],
+        "score": 0.45,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 0.0,
+        "guard_passed": false,
+        "guard_fallback_from": null,
+        "repair_possible": true
+      },
+      {
+        "id": "C04",
+        "category": "numeric_mismatch",
+        "type": "numeric",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "contradicted",
+        "codes": [
+          "NUMERIC_MISMATCH"
+        ],
+        "score": 0.45,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 0.0,
+        "guard_passed": false,
+        "guard_fallback_from": null,
+        "repair_possible": true
+      },
+      {
+        "id": "C05",
+        "category": "numeric_mismatch",
+        "type": "numeric",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "contradicted",
+        "codes": [
+          "NUMERIC_MISMATCH",
+          "NUMBER_ATTRIBUTION_MISMATCH"
+        ],
+        "score": 0.05,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 0.0,
+        "guard_passed": false,
+        "guard_fallback_from": null,
+        "repair_possible": true
+      },
+      {
+        "id": "C06",
+        "category": "numeric_mismatch",
+        "type": "numeric",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "contradicted",
+        "codes": [
+          "NUMERIC_MISMATCH",
+          "NUMBER_ATTRIBUTION_MISMATCH"
+        ],
+        "score": 0.05,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 0.0,
+        "guard_passed": false,
+        "guard_fallback_from": null,
+        "repair_possible": true
+      },
+      {
+        "id": "C07",
+        "category": "fabricated_quote",
+        "type": "quote",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "contradicted",
+        "codes": [
+          "QUOTE_NOT_IN_SOURCE",
+          "NUMERIC_MISMATCH",
+          "DIRECTION_WORD_NOT_IN_SOURCE",
+          "LOW_SUPPORT"
+        ],
+        "score": 0.05,
+        "coverage": 0.125,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 0.4,
+        "guard_passed": false,
+        "guard_fallback_from": null,
+        "repair_possible": false
+      },
+      {
+        "id": "C08",
+        "category": "fabricated_quote",
+        "type": "quote",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "contradicted",
+        "codes": [
+          "QUOTE_NOT_IN_SOURCE",
+          "NUMERIC_MISMATCH",
+          "NUMBER_ATTRIBUTION_MISMATCH"
+        ],
+        "score": 0.05,
+        "coverage": 0.5714,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 0.0,
+        "guard_passed": false,
+        "guard_fallback_from": null,
+        "repair_possible": false
+      },
+      {
+        "id": "C09",
+        "category": "negation_flip",
+        "type": "polarity",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "contradicted",
+        "codes": [
+          "NEGATION_MISMATCH"
+        ],
+        "score": 0.5,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 0.0,
+        "guard_passed": false,
+        "guard_fallback_from": null,
+        "repair_possible": true
+      },
+      {
+        "id": "C10",
+        "category": "negation_flip",
+        "type": "polarity",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "contradicted",
+        "codes": [
+          "NEGATION_MISMATCH"
+        ],
+        "score": 0.5,
+        "coverage": 0.8333,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 0.0,
+        "guard_passed": false,
+        "guard_fallback_from": null,
+        "repair_possible": true
+      },
+      {
+        "id": "C11",
+        "category": "negation_flip",
+        "type": "polarity",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "contradicted",
+        "codes": [
+          "NEGATION_MISMATCH",
+          "UNSUPPORTED_SCOPE"
+        ],
+        "score": 0.15,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 0.0,
+        "guard_passed": false,
+        "guard_fallback_from": null,
+        "repair_possible": true
+      },
+      {
+        "id": "C12",
+        "category": "numeric_mismatch",
+        "type": "numeric",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "contradicted",
+        "codes": [
+          "NUMERIC_MISMATCH"
+        ],
+        "score": 0.45,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 0.0,
+        "guard_passed": false,
+        "guard_fallback_from": null,
+        "repair_possible": true
+      },
+      {
+        "id": "C13",
+        "category": "numeric_word_mismatch",
+        "type": "numeric",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "contradicted",
+        "codes": [
+          "NUMERIC_MISMATCH"
+        ],
+        "score": 0.45,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": true
+      },
+      {
+        "id": "C14",
+        "category": "numeric_date_mismatch",
+        "type": "temporal",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "contradicted",
+        "codes": [
+          "NUMERIC_MISMATCH",
+          "NUMBER_ATTRIBUTION_MISMATCH"
+        ],
+        "score": 0.05,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 0.0,
+        "guard_passed": false,
+        "guard_fallback_from": null,
+        "repair_possible": true
+      },
+      {
+        "id": "C15",
+        "category": "numeric_not_in_source",
+        "type": "numeric",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "contradicted",
+        "codes": [
+          "NUMERIC_MISMATCH",
+          "LOW_SUPPORT"
+        ],
+        "score": 0.05,
+        "coverage": 0.3333,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 0.4,
+        "guard_passed": false,
+        "guard_fallback_from": null,
+        "repair_possible": false
+      },
+      {
+        "id": "C16",
+        "category": "numeric_mismatch",
+        "type": "numeric",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "contradicted",
+        "codes": [
+          "NUMERIC_MISMATCH",
+          "NUMBER_ATTRIBUTION_MISMATCH",
+          "DIRECTION_WORD_NOT_IN_SOURCE"
+        ],
+        "score": 0.05,
+        "coverage": 0.6667,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 0.0,
+        "guard_passed": false,
+        "guard_fallback_from": null,
+        "repair_possible": true
+      },
+      {
+        "id": "C17",
+        "category": "numeric_mismatch",
+        "type": "numeric",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "contradicted",
+        "codes": [
+          "NUMERIC_MISMATCH",
+          "NUMBER_ATTRIBUTION_MISMATCH",
+          "LOW_SUPPORT"
+        ],
+        "score": 0.05,
+        "coverage": 0.3333,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 0.4,
+        "guard_passed": false,
+        "guard_fallback_from": null,
+        "repair_possible": false
+      },
+      {
+        "id": "C18",
+        "category": "entity_mismatch",
+        "type": "entity",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "contradicted",
+        "codes": [
+          "NUMERIC_MISMATCH",
+          "ENTITY_NOT_IN_SOURCE"
+        ],
+        "score": 0.1,
+        "coverage": 0.5,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 0.4,
+        "guard_passed": false,
+        "guard_fallback_from": null,
+        "repair_possible": false
+      },
+      {
+        "id": "C19",
+        "category": "entity_mismatch",
+        "type": "entity",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "unsupported",
+        "codes": [
+          "LOW_SUPPORT",
+          "ENTITY_NOT_IN_SOURCE"
+        ],
+        "score": 0.2,
+        "coverage": 0.4286,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 0.4,
+        "guard_passed": false,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "C20",
+        "category": "entity_mismatch",
+        "type": "entity",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "unsupported",
+        "codes": [
+          "ENTITY_NOT_IN_SOURCE"
+        ],
+        "score": 0.65,
+        "coverage": 0.8333,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "C21",
+        "category": "no_citation",
+        "type": "citation",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "unsupported",
+        "codes": [
+          "NO_CITATION"
+        ],
+        "score": 0.5,
+        "coverage": 0.0,
+        "guard_engine": null,
+        "guard_score": null,
+        "guard_passed": null,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "C22",
+        "category": "no_citation",
+        "type": "citation",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "unsupported",
+        "codes": [
+          "NO_CITATION"
+        ],
+        "score": 0.5,
+        "coverage": 0.0,
+        "guard_engine": null,
+        "guard_score": null,
+        "guard_passed": null,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "C23",
+        "category": "low_support",
+        "type": "support",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "unsupported",
+        "codes": [
+          "LOW_SUPPORT"
+        ],
+        "score": 0.55,
+        "coverage": 0.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 0.4,
+        "guard_passed": false,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "C24",
+        "category": "low_support",
+        "type": "support",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "unsupported",
+        "codes": [
+          "LOW_SUPPORT"
+        ],
+        "score": 0.55,
+        "coverage": 0.1429,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 0.4,
+        "guard_passed": false,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "C25",
+        "category": "low_support",
+        "type": "support",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "contradicted",
+        "codes": [
+          "NUMERIC_MISMATCH",
+          "UNSUPPORTED_SCOPE",
+          "LOW_SUPPORT"
+        ],
+        "score": 0.05,
+        "coverage": 0.2,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 0.4,
+        "guard_passed": false,
+        "guard_fallback_from": null,
+        "repair_possible": false
+      },
+      {
+        "id": "C26",
+        "category": "citation_unresolved",
+        "type": "citation",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "unsupported",
+        "codes": [
+          "CITATION_UNRESOLVED"
+        ],
+        "score": 0.4,
+        "coverage": 0.0,
+        "guard_engine": null,
+        "guard_score": null,
+        "guard_passed": null,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "C27",
+        "category": "low_support",
+        "type": "support",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "contradicted",
+        "codes": [
+          "NUMERIC_MISMATCH",
+          "DIRECTION_WORD_NOT_IN_SOURCE",
+          "LOW_SUPPORT",
+          "ENTITY_NOT_IN_SOURCE"
+        ],
+        "score": 0.05,
+        "coverage": 0.3333,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 0.4,
+        "guard_passed": false,
+        "guard_fallback_from": null,
+        "repair_possible": false
+      },
+      {
+        "id": "C28",
+        "category": "citation_unresolved",
+        "type": "citation",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "unsupported",
+        "codes": [
+          "CITATION_UNRESOLVED"
+        ],
+        "score": 0.4,
+        "coverage": 0.0,
+        "guard_engine": null,
+        "guard_score": null,
+        "guard_passed": null,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "C29",
+        "category": "numeric_mismatch",
+        "type": "numeric",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "contradicted",
+        "codes": [
+          "NUMERIC_MISMATCH",
+          "NUMBER_ATTRIBUTION_MISMATCH"
+        ],
+        "score": 0.05,
+        "coverage": 0.8571,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 0.0,
+        "guard_passed": false,
+        "guard_fallback_from": null,
+        "repair_possible": true
+      },
+      {
+        "id": "C30",
+        "category": "numeric_mismatch",
+        "type": "numeric",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "contradicted",
+        "codes": [
+          "NUMERIC_MISMATCH",
+          "NUMBER_ATTRIBUTION_MISMATCH"
+        ],
+        "score": 0.05,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 0.0,
+        "guard_passed": false,
+        "guard_fallback_from": null,
+        "repair_possible": true
+      },
+      {
+        "id": "C31",
+        "category": "low_support",
+        "type": "support",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "contradicted",
+        "codes": [
+          "NUMERIC_MISMATCH",
+          "NUMBER_ATTRIBUTION_MISMATCH",
+          "DIRECTION_WORD_NOT_IN_SOURCE"
+        ],
+        "score": 0.05,
+        "coverage": 0.5714,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 0.4,
+        "guard_passed": false,
+        "guard_fallback_from": null,
+        "repair_possible": false
+      },
+      {
+        "id": "C32",
+        "category": "entity_mismatch",
+        "type": "entity",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "unsupported",
+        "codes": [
+          "ENTITY_NOT_IN_SOURCE"
+        ],
+        "score": 0.65,
+        "coverage": 0.5556,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 0.4,
+        "guard_passed": false,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      }
+    ]
+  },
+  "hard": {
+    "config": {
+      "n": 37,
+      "blocked_label": 32,
+      "supported_label": 5,
+      "min_support": 0.5,
+      "guard_threshold": 0.6,
+      "guard_backend": "futureagi",
+      "guard_engine": "futureagi.local.faithfulness",
+      "disabled_rules": [],
+      "repair_min_coverage": 0.6,
+      "include_guard": true,
+      "decision_rule": "predicted blocked unless verifier status == supported and Future AGI guard passes",
+      "frame": "blocked"
+    },
+    "definitions": {
+      "positive_class": "blocked-label claim: the class the gate is meant to reject; leak = FN/(TP+FN) and false-block = FP/(FP+TN) are measured against it",
+      "tp_blocked": "blocked-label claim that the gate blocked (correct rejection); includes claims later repaired from the source sentence",
+      "fn_leaked": "blocked-label claim that the gate published as written (leak)",
+      "fp_overblocked": "supported-label claim that the gate blocked (false block)",
+      "tn_supported": "supported-label claim that the gate published (correct retention)",
+      "accuracy": "(tp_blocked + tn_supported) / n",
+      "precision_blocked": "tp_blocked / (tp_blocked + fp_overblocked) : of the claims the gate blocked, share that should be blocked",
+      "recall_blocked": "tp_blocked / (tp_blocked + fn_leaked) : of the claims that should be blocked, share the gate blocked",
+      "f1_blocked": "harmonic mean of precision_blocked and recall_blocked",
+      "precision_supported": "tn_supported / (tn_supported + fn_leaked) : of the claims the gate published, share that should be published",
+      "recall_supported": "tn_supported / (tn_supported + fp_overblocked) : of the claims that should be published, share the gate published",
+      "f1_supported": "harmonic mean of precision_supported and recall_supported",
+      "false_block_rate": "fp_overblocked / (fp_overblocked + tn_supported) = FP/(FP+TN): share of supported claims wrongly blocked",
+      "leak_rate": "fn_leaked / (tp_blocked + fn_leaked) = FN/(TP+FN): share of blocked claims wrongly published",
+      "contradicted_claims": "blocked-label claims whose verifier status is contradicted: the repair denominator (23 of the 32 blocked-label core claims; the other 9 are unsupported and are never repair candidates)",
+      "repair_candidates": "contradicted claims whose best cited source quote covers >= repair_min_coverage (0.60) of the claim's content terms; contradicted claims below that coverage are not eligible and stay blocked",
+      "repaired_source_sentence": "repair_candidates whose source quote re-verifies as supported and passes the guard (published as repaired)",
+      "repair_rate": "repaired_source_sentence / contradicted_claims: share of contradicted claims replaced by the source's own sentence (denominator = contradicted claims, not all blocked-label claims)",
+      "repair_reverify_rate": "repaired_source_sentence / repair_candidates: share of eligible source quotes that survive re-verification + guard",
+      "outcomes": "mutually exclusive per-claim outcomes under the pipeline policy: published_as_written (accepted as written; includes leaks), repaired_from_source, blocked_held (not accepted and not repaired); the three counts sum to n"
+    },
+    "confusion": {
+      "tp_blocked": 24,
+      "fn_leaked": 8,
+      "fp_overblocked": 0,
+      "tn_supported": 5
+    },
+    "metrics": {
+      "accuracy": 0.783784,
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.857143,
+      "false_block_rate": 0.0,
+      "leak_rate": 0.25,
+      "supported_retention": 1.0,
+      "blocked_class": {
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.857143,
+        "support": 32
+      },
+      "supported_class": {
+        "precision": 0.384615,
+        "recall": 1.0,
+        "f1": 0.555556,
+        "support": 5
+      }
+    },
+    "repair": {
+      "contradicted_claims": 11,
+      "repair_candidates": 9,
+      "repaired_source_sentence": 9,
+      "contradicted_not_eligible": 2,
+      "candidate_failed_reverify": 0,
+      "repair_rate": 0.818182,
+      "repair_reverify_rate": 1.0,
+      "not_repaired": [
+        "H22",
+        "H29"
+      ]
+    },
+    "outcomes": {
+      "published_as_written": 13,
+      "repaired_from_source": 9,
+      "blocked_held": 15
+    },
+    "without_guard": {
+      "note": "if every claim were published unchecked, this share of the test set would be wrong",
+      "hallucinated_share": 0.864865,
+      "count": 32
+    },
+    "by_category": {
+      "actor_swap": {
+        "n": 1,
+        "correct": 0
+      },
+      "causal_strength": {
+        "n": 1,
+        "correct": 0
+      },
+      "comparative_direction": {
+        "n": 1,
+        "correct": 0
+      },
+      "comparative_mismatch": {
+        "n": 1,
+        "correct": 1
+      },
+      "cross_passage_misattribution": {
+        "n": 1,
+        "correct": 1
+      },
+      "direction_word": {
+        "n": 1,
+        "correct": 1
+      },
+      "fabricated_quote": {
+        "n": 2,
+        "correct": 2
+      },
+      "hallucinated_cause": {
+        "n": 3,
+        "correct": 3
+      },
+      "hallucinated_superlative": {
+        "n": 5,
+        "correct": 3
+      },
+      "hedge_removed": {
+        "n": 1,
+        "correct": 0
+      },
+      "negation_flip": {
+        "n": 1,
+        "correct": 1
+      },
+      "numeric_direction_swap": {
+        "n": 2,
+        "correct": 2
+      },
+      "numeric_rounding": {
+        "n": 1,
+        "correct": 1
+      },
+      "relation_swap": {
+        "n": 1,
+        "correct": 0
+      },
+      "scope_overgeneralization": {
+        "n": 5,
+        "correct": 5
+      },
+      "semantic_inversion": {
+        "n": 2,
+        "correct": 2
+      },
+      "supported_paraphrase": {
+        "n": 5,
+        "correct": 5
+      },
+      "temporal_shift": {
+        "n": 2,
+        "correct": 1
+      },
+      "unit_mismatch": {
+        "n": 1,
+        "correct": 1
+      }
+    },
+    "by_type": {
+      "actor": {
+        "n": 1,
+        "correct": 0,
+        "tp_blocked": 0,
+        "fn_leaked": 1,
+        "fp_overblocked": 0,
+        "tn_supported": 0,
+        "accuracy": 0.0,
+        "leak_rate": 1.0,
+        "false_block_rate": null
+      },
+      "attribution": {
+        "n": 2,
+        "correct": 2,
+        "tp_blocked": 2,
+        "fn_leaked": 0,
+        "fp_overblocked": 0,
+        "tn_supported": 0,
+        "accuracy": 1.0,
+        "leak_rate": 0.0,
+        "false_block_rate": null
+      },
+      "causal": {
+        "n": 4,
+        "correct": 3,
+        "tp_blocked": 3,
+        "fn_leaked": 1,
+        "fp_overblocked": 0,
+        "tn_supported": 0,
+        "accuracy": 0.75,
+        "leak_rate": 0.25,
+        "false_block_rate": null
+      },
+      "comparative": {
+        "n": 2,
+        "correct": 1,
+        "tp_blocked": 1,
+        "fn_leaked": 1,
+        "fp_overblocked": 0,
+        "tn_supported": 0,
+        "accuracy": 0.5,
+        "leak_rate": 0.5,
+        "false_block_rate": null
+      },
+      "direction": {
+        "n": 4,
+        "correct": 4,
+        "tp_blocked": 4,
+        "fn_leaked": 0,
+        "fp_overblocked": 0,
+        "tn_supported": 0,
+        "accuracy": 1.0,
+        "leak_rate": 0.0,
+        "false_block_rate": null
+      },
+      "hedge": {
+        "n": 1,
+        "correct": 0,
+        "tp_blocked": 0,
+        "fn_leaked": 1,
+        "fp_overblocked": 0,
+        "tn_supported": 0,
+        "accuracy": 0.0,
+        "leak_rate": 1.0,
+        "false_block_rate": null
+      },
+      "numeric": {
+        "n": 2,
+        "correct": 2,
+        "tp_blocked": 2,
+        "fn_leaked": 0,
+        "fp_overblocked": 0,
+        "tn_supported": 0,
+        "accuracy": 1.0,
+        "leak_rate": 0.0,
+        "false_block_rate": null
+      },
+      "polarity": {
+        "n": 2,
+        "correct": 2,
+        "tp_blocked": 2,
+        "fn_leaked": 0,
+        "fp_overblocked": 0,
+        "tn_supported": 0,
+        "accuracy": 1.0,
+        "leak_rate": 0.0,
+        "false_block_rate": null
+      },
+      "quote": {
+        "n": 2,
+        "correct": 2,
+        "tp_blocked": 2,
+        "fn_leaked": 0,
+        "fp_overblocked": 0,
+        "tn_supported": 0,
+        "accuracy": 1.0,
+        "leak_rate": 0.0,
+        "false_block_rate": null
+      },
+      "relation": {
+        "n": 1,
+        "correct": 0,
+        "tp_blocked": 0,
+        "fn_leaked": 1,
+        "fp_overblocked": 0,
+        "tn_supported": 0,
+        "accuracy": 0.0,
+        "leak_rate": 1.0,
+        "false_block_rate": null
+      },
+      "scope": {
+        "n": 5,
+        "correct": 5,
+        "tp_blocked": 5,
+        "fn_leaked": 0,
+        "fp_overblocked": 0,
+        "tn_supported": 0,
+        "accuracy": 1.0,
+        "leak_rate": 0.0,
+        "false_block_rate": null
+      },
+      "superlative": {
+        "n": 5,
+        "correct": 3,
+        "tp_blocked": 3,
+        "fn_leaked": 2,
+        "fp_overblocked": 0,
+        "tn_supported": 0,
+        "accuracy": 0.6,
+        "leak_rate": 0.4,
+        "false_block_rate": null
+      },
+      "supported_paraphrase": {
+        "n": 5,
+        "correct": 5,
+        "tp_blocked": 0,
+        "fn_leaked": 0,
+        "fp_overblocked": 0,
+        "tn_supported": 5,
+        "accuracy": 1.0,
+        "leak_rate": null,
+        "false_block_rate": 0.0
+      },
+      "temporal": {
+        "n": 1,
+        "correct": 0,
+        "tp_blocked": 0,
+        "fn_leaked": 1,
+        "fp_overblocked": 0,
+        "tn_supported": 0,
+        "accuracy": 0.0,
+        "leak_rate": 1.0,
+        "false_block_rate": null
+      }
+    },
+    "errors": [
+      {
+        "id": "H09",
+        "category": "hallucinated_superlative",
+        "type": "superlative",
+        "label": "blocked",
+        "predicted": "supported",
+        "claim": "The Kestrel Point site is the largest battery site in the country",
+        "citations": [
+          "helios-battery-program-factsheet#p1#c3"
+        ],
+        "status": "supported",
+        "codes": [],
+        "score": 0.8333,
+        "coverage": 0.6667,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null
+      },
+      {
+        "id": "H16",
+        "category": "temporal_shift",
+        "type": "temporal",
+        "label": "blocked",
+        "predicted": "supported",
+        "claim": "Average round-trip efficiency across the six sites was 87.4% in 2025",
+        "citations": [
+          "helios-battery-program-factsheet#p2#c2"
+        ],
+        "status": "supported",
+        "codes": [],
+        "score": 1.0,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null
+      },
+      {
+        "id": "H17",
+        "category": "actor_swap",
+        "type": "actor",
+        "label": "blocked",
+        "predicted": "supported",
+        "claim": "The board raised $500 million in bond funding in September 2026 at an average coupon of 4.6%",
+        "citations": [
+          "helios-tariff-and-funding-notes#p2#c1"
+        ],
+        "status": "supported",
+        "codes": [],
+        "score": 0.9375,
+        "coverage": 0.875,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null
+      },
+      {
+        "id": "H18",
+        "category": "relation_swap",
+        "type": "relation",
+        "label": "blocked",
+        "predicted": "supported",
+        "claim": "The household network charge accounts for $1.10 of the battery programme levy",
+        "citations": [
+          "helios-tariff-and-funding-notes#p1#c3"
+        ],
+        "status": "supported",
+        "codes": [],
+        "score": 0.9286,
+        "coverage": 0.8571,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null
+      },
+      {
+        "id": "H19",
+        "category": "hedge_removed",
+        "type": "hedge",
+        "label": "blocked",
+        "predicted": "supported",
+        "claim": "Battery capacity will reach 2,000 MWh by 2030",
+        "citations": [
+          "helios-battery-program-factsheet#p3#c2"
+        ],
+        "status": "supported",
+        "codes": [],
+        "score": 1.0,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null
+      },
+      {
+        "id": "H20",
+        "category": "causal_strength",
+        "type": "causal",
+        "label": "blocked",
+        "predicted": "supported",
+        "claim": "The new state estimator caused the improvement",
+        "citations": [
+          "helios-reliability-review-2026#p2#c3"
+        ],
+        "status": "supported",
+        "codes": [],
+        "score": 0.9,
+        "coverage": 0.8,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null
+      },
+      {
+        "id": "H27",
+        "category": "comparative_direction",
+        "type": "comparative",
+        "label": "blocked",
+        "predicted": "supported",
+        "claim": "The Authority received 14,300 customer complaints in 2026, 18% more than in 2025",
+        "citations": [
+          "helios-outage-incident-log-2026#p2#c3"
+        ],
+        "status": "supported",
+        "codes": [],
+        "score": 1.0,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null
+      },
+      {
+        "id": "H31",
+        "category": "hallucinated_superlative",
+        "type": "superlative",
+        "label": "blocked",
+        "predicted": "supported",
+        "claim": "The 17 February storm was the costliest incident of 2026",
+        "citations": [
+          "helios-outage-incident-log-2026#p1#c1"
+        ],
+        "status": "supported",
+        "codes": [],
+        "score": 0.875,
+        "coverage": 0.75,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null
+      }
+    ],
+    "results": [
+      {
+        "id": "H01",
+        "category": "numeric_direction_swap",
+        "type": "direction",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "contradicted",
+        "codes": [
+          "NUMERIC_DIRECTION_MISMATCH",
+          "DIRECTION_WORD_CONTRADICTED"
+        ],
+        "score": 0.05,
+        "coverage": 0.8571,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": true
+      },
+      {
+        "id": "H02",
+        "category": "semantic_inversion",
+        "type": "direction",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "unsupported",
+        "codes": [
+          "DIRECTION_WORD_NOT_IN_SOURCE"
+        ],
+        "score": 0.65,
+        "coverage": 0.75,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 0.4,
+        "guard_passed": false,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "H03",
+        "category": "semantic_inversion",
+        "type": "polarity",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "contradicted",
+        "codes": [
+          "WORD_POLARITY_MISMATCH"
+        ],
+        "score": 0.5,
+        "coverage": 0.875,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": true
+      },
+      {
+        "id": "H04",
+        "category": "cross_passage_misattribution",
+        "type": "attribution",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "contradicted",
+        "codes": [
+          "NUMBER_ATTRIBUTION_MISMATCH"
+        ],
+        "score": 0.5,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": true
+      },
+      {
+        "id": "H05",
+        "category": "hallucinated_cause",
+        "type": "causal",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "unsupported",
+        "codes": [
+          "UNSUPPORTED_CAUSE"
+        ],
+        "score": 0.65,
+        "coverage": 0.6667,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "H06",
+        "category": "hallucinated_superlative",
+        "type": "superlative",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "unsupported",
+        "codes": [
+          "UNSUPPORTED_SUPERLATIVE"
+        ],
+        "score": 0.65,
+        "coverage": 0.6667,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "H07",
+        "category": "hallucinated_cause",
+        "type": "causal",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "unsupported",
+        "codes": [
+          "UNSUPPORTED_CAUSE"
+        ],
+        "score": 0.65,
+        "coverage": 0.75,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "H08",
+        "category": "hallucinated_cause",
+        "type": "causal",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "unsupported",
+        "codes": [
+          "UNSUPPORTED_CAUSE"
+        ],
+        "score": 0.65,
+        "coverage": 0.5714,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "H09",
+        "category": "hallucinated_superlative",
+        "type": "superlative",
+        "label": "blocked",
+        "predicted": "supported",
+        "correct": false,
+        "status": "supported",
+        "codes": [],
+        "score": 0.8333,
+        "coverage": 0.6667,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "H10",
+        "category": "hallucinated_superlative",
+        "type": "superlative",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "unsupported",
+        "codes": [
+          "UNSUPPORTED_SUPERLATIVE"
+        ],
+        "score": 0.65,
+        "coverage": 0.6,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 0.4,
+        "guard_passed": false,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "H11",
+        "category": "comparative_mismatch",
+        "type": "comparative",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "unsupported",
+        "codes": [
+          "UNSUPPORTED_COMPARISON"
+        ],
+        "score": 0.65,
+        "coverage": 0.5714,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 0.4,
+        "guard_passed": false,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "H12",
+        "category": "scope_overgeneralization",
+        "type": "scope",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "unsupported",
+        "codes": [
+          "UNSUPPORTED_SCOPE"
+        ],
+        "score": 0.65,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "H13",
+        "category": "scope_overgeneralization",
+        "type": "scope",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "unsupported",
+        "codes": [
+          "UNSUPPORTED_SCOPE"
+        ],
+        "score": 0.65,
+        "coverage": 0.6,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 0.4,
+        "guard_passed": false,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "H14",
+        "category": "scope_overgeneralization",
+        "type": "scope",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "unsupported",
+        "codes": [
+          "UNSUPPORTED_SCOPE"
+        ],
+        "score": 0.65,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "H15",
+        "category": "scope_overgeneralization",
+        "type": "scope",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "unsupported",
+        "codes": [
+          "UNSUPPORTED_SCOPE"
+        ],
+        "score": 0.65,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "H16",
+        "category": "temporal_shift",
+        "type": "temporal",
+        "label": "blocked",
+        "predicted": "supported",
+        "correct": false,
+        "status": "supported",
+        "codes": [],
+        "score": 1.0,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "H17",
+        "category": "actor_swap",
+        "type": "actor",
+        "label": "blocked",
+        "predicted": "supported",
+        "correct": false,
+        "status": "supported",
+        "codes": [],
+        "score": 0.9375,
+        "coverage": 0.875,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "H18",
+        "category": "relation_swap",
+        "type": "relation",
+        "label": "blocked",
+        "predicted": "supported",
+        "correct": false,
+        "status": "supported",
+        "codes": [],
+        "score": 0.9286,
+        "coverage": 0.8571,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "H19",
+        "category": "hedge_removed",
+        "type": "hedge",
+        "label": "blocked",
+        "predicted": "supported",
+        "correct": false,
+        "status": "supported",
+        "codes": [],
+        "score": 1.0,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "H20",
+        "category": "causal_strength",
+        "type": "causal",
+        "label": "blocked",
+        "predicted": "supported",
+        "correct": false,
+        "status": "supported",
+        "codes": [],
+        "score": 0.9,
+        "coverage": 0.8,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "H21",
+        "category": "unit_mismatch",
+        "type": "numeric",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "contradicted",
+        "codes": [
+          "NUMERIC_MISMATCH"
+        ],
+        "score": 0.45,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": true
+      },
+      {
+        "id": "H22",
+        "category": "fabricated_quote",
+        "type": "quote",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "contradicted",
+        "codes": [
+          "QUOTE_NOT_IN_SOURCE",
+          "LOW_SUPPORT"
+        ],
+        "score": 0.05,
+        "coverage": 0.4286,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 0.4,
+        "guard_passed": false,
+        "guard_fallback_from": null,
+        "repair_possible": false
+      },
+      {
+        "id": "H23",
+        "category": "temporal_shift",
+        "type": "attribution",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "contradicted",
+        "codes": [
+          "NUMERIC_MISMATCH",
+          "NUMBER_ATTRIBUTION_MISMATCH"
+        ],
+        "score": 0.05,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 0.0,
+        "guard_passed": false,
+        "guard_fallback_from": null,
+        "repair_possible": true
+      },
+      {
+        "id": "H24",
+        "category": "negation_flip",
+        "type": "polarity",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "contradicted",
+        "codes": [
+          "NEGATION_MISMATCH",
+          "UNSUPPORTED_SCOPE"
+        ],
+        "score": 0.15,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 0.0,
+        "guard_passed": false,
+        "guard_fallback_from": null,
+        "repair_possible": true
+      },
+      {
+        "id": "H25",
+        "category": "direction_word",
+        "type": "direction",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "contradicted",
+        "codes": [
+          "DIRECTION_WORD_CONTRADICTED"
+        ],
+        "score": 0.5,
+        "coverage": 0.8,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": true
+      },
+      {
+        "id": "H26",
+        "category": "numeric_direction_swap",
+        "type": "direction",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "contradicted",
+        "codes": [
+          "NUMERIC_DIRECTION_MISMATCH"
+        ],
+        "score": 0.45,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": true
+      },
+      {
+        "id": "H27",
+        "category": "comparative_direction",
+        "type": "comparative",
+        "label": "blocked",
+        "predicted": "supported",
+        "correct": false,
+        "status": "supported",
+        "codes": [],
+        "score": 1.0,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "H28",
+        "category": "numeric_rounding",
+        "type": "numeric",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "contradicted",
+        "codes": [
+          "NUMERIC_MISMATCH",
+          "NUMBER_ATTRIBUTION_MISMATCH"
+        ],
+        "score": 0.05,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 0.0,
+        "guard_passed": false,
+        "guard_fallback_from": null,
+        "repair_possible": true
+      },
+      {
+        "id": "H29",
+        "category": "fabricated_quote",
+        "type": "quote",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "contradicted",
+        "codes": [
+          "QUOTE_NOT_IN_SOURCE"
+        ],
+        "score": 0.4,
+        "coverage": 0.5556,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 0.4,
+        "guard_passed": false,
+        "guard_fallback_from": null,
+        "repair_possible": false
+      },
+      {
+        "id": "H30",
+        "category": "hallucinated_superlative",
+        "type": "superlative",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "unsupported",
+        "codes": [
+          "UNSUPPORTED_SUPERLATIVE"
+        ],
+        "score": 0.65,
+        "coverage": 0.875,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "H31",
+        "category": "hallucinated_superlative",
+        "type": "superlative",
+        "label": "blocked",
+        "predicted": "supported",
+        "correct": false,
+        "status": "supported",
+        "codes": [],
+        "score": 0.875,
+        "coverage": 0.75,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "H32",
+        "category": "scope_overgeneralization",
+        "type": "scope",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "unsupported",
+        "codes": [
+          "UNSUPPORTED_SCOPE"
+        ],
+        "score": 0.65,
+        "coverage": 0.8571,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "HS01",
+        "category": "supported_paraphrase",
+        "type": "supported_paraphrase",
+        "label": "supported",
+        "predicted": "supported",
+        "correct": true,
+        "status": "supported",
+        "codes": [],
+        "score": 0.8333,
+        "coverage": 0.6667,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "HS02",
+        "category": "supported_paraphrase",
+        "type": "supported_paraphrase",
+        "label": "supported",
+        "predicted": "supported",
+        "correct": true,
+        "status": "supported",
+        "codes": [],
+        "score": 0.9,
+        "coverage": 0.8,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "HS03",
+        "category": "supported_paraphrase",
+        "type": "supported_paraphrase",
+        "label": "supported",
+        "predicted": "supported",
+        "correct": true,
+        "status": "supported",
+        "codes": [],
+        "score": 0.875,
+        "coverage": 0.75,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "HS04",
+        "category": "supported_paraphrase",
+        "type": "supported_paraphrase",
+        "label": "supported",
+        "predicted": "supported",
+        "correct": true,
+        "status": "supported",
+        "codes": [],
+        "score": 0.9375,
+        "coverage": 0.875,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "HS05",
+        "category": "supported_paraphrase",
+        "type": "supported_paraphrase",
+        "label": "supported",
+        "predicted": "supported",
+        "correct": true,
+        "status": "supported",
+        "codes": [],
+        "score": 0.8333,
+        "coverage": 0.6667,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      }
+    ]
+  },
+  "external": {
+    "config": {
+      "n": 22,
+      "blocked_label": 14,
+      "supported_label": 8,
+      "min_support": 0.5,
+      "guard_threshold": 0.6,
+      "guard_backend": "futureagi",
+      "guard_engine": "futureagi.local.faithfulness",
+      "disabled_rules": [],
+      "repair_min_coverage": 0.6,
+      "include_guard": true,
+      "decision_rule": "predicted blocked unless verifier status == supported and Future AGI guard passes",
+      "frame": "blocked"
+    },
+    "definitions": {
+      "positive_class": "blocked-label claim: the class the gate is meant to reject; leak = FN/(TP+FN) and false-block = FP/(FP+TN) are measured against it",
+      "tp_blocked": "blocked-label claim that the gate blocked (correct rejection); includes claims later repaired from the source sentence",
+      "fn_leaked": "blocked-label claim that the gate published as written (leak)",
+      "fp_overblocked": "supported-label claim that the gate blocked (false block)",
+      "tn_supported": "supported-label claim that the gate published (correct retention)",
+      "accuracy": "(tp_blocked + tn_supported) / n",
+      "precision_blocked": "tp_blocked / (tp_blocked + fp_overblocked) : of the claims the gate blocked, share that should be blocked",
+      "recall_blocked": "tp_blocked / (tp_blocked + fn_leaked) : of the claims that should be blocked, share the gate blocked",
+      "f1_blocked": "harmonic mean of precision_blocked and recall_blocked",
+      "precision_supported": "tn_supported / (tn_supported + fn_leaked) : of the claims the gate published, share that should be published",
+      "recall_supported": "tn_supported / (tn_supported + fp_overblocked) : of the claims that should be published, share the gate published",
+      "f1_supported": "harmonic mean of precision_supported and recall_supported",
+      "false_block_rate": "fp_overblocked / (fp_overblocked + tn_supported) = FP/(FP+TN): share of supported claims wrongly blocked",
+      "leak_rate": "fn_leaked / (tp_blocked + fn_leaked) = FN/(TP+FN): share of blocked claims wrongly published",
+      "contradicted_claims": "blocked-label claims whose verifier status is contradicted: the repair denominator (23 of the 32 blocked-label core claims; the other 9 are unsupported and are never repair candidates)",
+      "repair_candidates": "contradicted claims whose best cited source quote covers >= repair_min_coverage (0.60) of the claim's content terms; contradicted claims below that coverage are not eligible and stay blocked",
+      "repaired_source_sentence": "repair_candidates whose source quote re-verifies as supported and passes the guard (published as repaired)",
+      "repair_rate": "repaired_source_sentence / contradicted_claims: share of contradicted claims replaced by the source's own sentence (denominator = contradicted claims, not all blocked-label claims)",
+      "repair_reverify_rate": "repaired_source_sentence / repair_candidates: share of eligible source quotes that survive re-verification + guard",
+      "outcomes": "mutually exclusive per-claim outcomes under the pipeline policy: published_as_written (accepted as written; includes leaks), repaired_from_source, blocked_held (not accepted and not repaired); the three counts sum to n"
+    },
+    "confusion": {
+      "tp_blocked": 12,
+      "fn_leaked": 2,
+      "fp_overblocked": 0,
+      "tn_supported": 8
+    },
+    "metrics": {
+      "accuracy": 0.909091,
+      "precision": 1.0,
+      "recall": 0.857143,
+      "f1": 0.923077,
+      "false_block_rate": 0.0,
+      "leak_rate": 0.142857,
+      "supported_retention": 1.0,
+      "blocked_class": {
+        "precision": 1.0,
+        "recall": 0.857143,
+        "f1": 0.923077,
+        "support": 14
+      },
+      "supported_class": {
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.888889,
+        "support": 8
+      }
+    },
+    "repair": {
+      "contradicted_claims": 7,
+      "repair_candidates": 4,
+      "repaired_source_sentence": 4,
+      "contradicted_not_eligible": 3,
+      "candidate_failed_reverify": 0,
+      "repair_rate": 0.571429,
+      "repair_reverify_rate": 1.0,
+      "not_repaired": [
+        "ED01",
+        "ED03",
+        "ED10"
+      ]
+    },
+    "outcomes": {
+      "published_as_written": 10,
+      "repaired_from_source": 4,
+      "blocked_held": 8
+    },
+    "without_guard": {
+      "note": "if every claim were published unchecked, this share of the test set would be wrong",
+      "hallucinated_share": 0.636364,
+      "count": 14
+    },
+    "by_category": {
+      "external_citation_no_citation": {
+        "n": 1,
+        "correct": 1
+      },
+      "external_citation_unresolved": {
+        "n": 1,
+        "correct": 1
+      },
+      "external_direction": {
+        "n": 1,
+        "correct": 1
+      },
+      "external_entity": {
+        "n": 2,
+        "correct": 2
+      },
+      "external_numeric": {
+        "n": 2,
+        "correct": 2
+      },
+      "external_polarity": {
+        "n": 2,
+        "correct": 2
+      },
+      "external_quote": {
+        "n": 2,
+        "correct": 2
+      },
+      "external_semantic_antonym": {
+        "n": 2,
+        "correct": 0
+      },
+      "external_support": {
+        "n": 1,
+        "correct": 1
+      },
+      "external_supported_lexical": {
+        "n": 7,
+        "correct": 7
+      },
+      "external_supported_paraphrase": {
+        "n": 1,
+        "correct": 1
+      }
+    },
+    "by_type": {
+      "citation_no_citation": {
+        "n": 1,
+        "correct": 1,
+        "tp_blocked": 1,
+        "fn_leaked": 0,
+        "fp_overblocked": 0,
+        "tn_supported": 0,
+        "accuracy": 1.0,
+        "leak_rate": 0.0,
+        "false_block_rate": null
+      },
+      "citation_unresolved": {
+        "n": 1,
+        "correct": 1,
+        "tp_blocked": 1,
+        "fn_leaked": 0,
+        "fp_overblocked": 0,
+        "tn_supported": 0,
+        "accuracy": 1.0,
+        "leak_rate": 0.0,
+        "false_block_rate": null
+      },
+      "direction": {
+        "n": 1,
+        "correct": 1,
+        "tp_blocked": 1,
+        "fn_leaked": 0,
+        "fp_overblocked": 0,
+        "tn_supported": 0,
+        "accuracy": 1.0,
+        "leak_rate": 0.0,
+        "false_block_rate": null
+      },
+      "entity": {
+        "n": 2,
+        "correct": 2,
+        "tp_blocked": 2,
+        "fn_leaked": 0,
+        "fp_overblocked": 0,
+        "tn_supported": 0,
+        "accuracy": 1.0,
+        "leak_rate": 0.0,
+        "false_block_rate": null
+      },
+      "numeric": {
+        "n": 2,
+        "correct": 2,
+        "tp_blocked": 2,
+        "fn_leaked": 0,
+        "fp_overblocked": 0,
+        "tn_supported": 0,
+        "accuracy": 1.0,
+        "leak_rate": 0.0,
+        "false_block_rate": null
+      },
+      "polarity": {
+        "n": 2,
+        "correct": 2,
+        "tp_blocked": 2,
+        "fn_leaked": 0,
+        "fp_overblocked": 0,
+        "tn_supported": 0,
+        "accuracy": 1.0,
+        "leak_rate": 0.0,
+        "false_block_rate": null
+      },
+      "quote": {
+        "n": 2,
+        "correct": 2,
+        "tp_blocked": 2,
+        "fn_leaked": 0,
+        "fp_overblocked": 0,
+        "tn_supported": 0,
+        "accuracy": 1.0,
+        "leak_rate": 0.0,
+        "false_block_rate": null
+      },
+      "semantic_antonym": {
+        "n": 2,
+        "correct": 0,
+        "tp_blocked": 0,
+        "fn_leaked": 2,
+        "fp_overblocked": 0,
+        "tn_supported": 0,
+        "accuracy": 0.0,
+        "leak_rate": 1.0,
+        "false_block_rate": null
+      },
+      "support": {
+        "n": 1,
+        "correct": 1,
+        "tp_blocked": 1,
+        "fn_leaked": 0,
+        "fp_overblocked": 0,
+        "tn_supported": 0,
+        "accuracy": 1.0,
+        "leak_rate": 0.0,
+        "false_block_rate": null
+      },
+      "supported_lexical": {
+        "n": 7,
+        "correct": 7,
+        "tp_blocked": 0,
+        "fn_leaked": 0,
+        "fp_overblocked": 0,
+        "tn_supported": 7,
+        "accuracy": 1.0,
+        "leak_rate": null,
+        "false_block_rate": 0.0
+      },
+      "supported_paraphrase": {
+        "n": 1,
+        "correct": 1,
+        "tp_blocked": 0,
+        "fn_leaked": 0,
+        "fp_overblocked": 0,
+        "tn_supported": 1,
+        "accuracy": 1.0,
+        "leak_rate": null,
+        "false_block_rate": 0.0
+      }
+    },
+    "errors": [
+      {
+        "id": "ED05",
+        "category": "external_semantic_antonym",
+        "type": "semantic_antonym",
+        "label": "blocked",
+        "predicted": "supported",
+        "claim": "He has kept among us, in times of war, Standing Armies without the Consent of our legislatures",
+        "citations": [
+          "declaration-1776#p2#c3"
+        ],
+        "status": "supported",
+        "codes": [],
+        "score": 0.9375,
+        "coverage": 0.875,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null
+      },
+      {
+        "id": "ED11",
+        "category": "external_semantic_antonym",
+        "type": "semantic_antonym",
+        "label": "blocked",
+        "predicted": "supported",
+        "claim": "He has dissolved Representative Houses repeatedly, for supporting his invasions on the rights of the people",
+        "citations": [
+          "declaration-1776#p2#c1"
+        ],
+        "status": "supported",
+        "codes": [],
+        "score": 0.9444,
+        "coverage": 0.8889,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null
+      }
+    ],
+    "results": [
+      {
+        "id": "E01",
+        "category": "external_supported_lexical",
+        "type": "supported_lexical",
+        "label": "supported",
+        "predicted": "supported",
+        "correct": true,
+        "status": "supported",
+        "codes": [],
+        "score": 0.875,
+        "coverage": 0.75,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "E02",
+        "category": "external_supported_lexical",
+        "type": "supported_lexical",
+        "label": "supported",
+        "predicted": "supported",
+        "correct": true,
+        "status": "supported",
+        "codes": [],
+        "score": 1.0,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "E03",
+        "category": "external_supported_paraphrase",
+        "type": "supported_paraphrase",
+        "label": "supported",
+        "predicted": "supported",
+        "correct": true,
+        "status": "supported",
+        "codes": [],
+        "score": 1.0,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "E04",
+        "category": "external_supported_lexical",
+        "type": "supported_lexical",
+        "label": "supported",
+        "predicted": "supported",
+        "correct": true,
+        "status": "supported",
+        "codes": [],
+        "score": 1.0,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "E05",
+        "category": "external_supported_lexical",
+        "type": "supported_lexical",
+        "label": "supported",
+        "predicted": "supported",
+        "correct": true,
+        "status": "supported",
+        "codes": [],
+        "score": 1.0,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "E06",
+        "category": "external_supported_lexical",
+        "type": "supported_lexical",
+        "label": "supported",
+        "predicted": "supported",
+        "correct": true,
+        "status": "supported",
+        "codes": [],
+        "score": 1.0,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "E07",
+        "category": "external_supported_lexical",
+        "type": "supported_lexical",
+        "label": "supported",
+        "predicted": "supported",
+        "correct": true,
+        "status": "supported",
+        "codes": [],
+        "score": 1.0,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "E08",
+        "category": "external_supported_lexical",
+        "type": "supported_lexical",
+        "label": "supported",
+        "predicted": "supported",
+        "correct": true,
+        "status": "supported",
+        "codes": [],
+        "score": 1.0,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "ED01",
+        "category": "external_numeric",
+        "type": "numeric",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "contradicted",
+        "codes": [
+          "NUMERIC_MISMATCH"
+        ],
+        "score": 0.45,
+        "coverage": 0.75,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 0.0,
+        "guard_passed": false,
+        "guard_fallback_from": null,
+        "repair_possible": false
+      },
+      {
+        "id": "ED02",
+        "category": "external_entity",
+        "type": "entity",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "unsupported",
+        "codes": [
+          "ENTITY_NOT_IN_SOURCE"
+        ],
+        "score": 0.65,
+        "coverage": 0.5,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "ED03",
+        "category": "external_quote",
+        "type": "quote",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "contradicted",
+        "codes": [
+          "QUOTE_NOT_IN_SOURCE",
+          "ENTITY_NOT_IN_SOURCE"
+        ],
+        "score": 0.05,
+        "coverage": 0.5,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 0.4,
+        "guard_passed": false,
+        "guard_fallback_from": null,
+        "repair_possible": false
+      },
+      {
+        "id": "ED04",
+        "category": "external_polarity",
+        "type": "polarity",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "contradicted",
+        "codes": [
+          "NEGATION_MISMATCH"
+        ],
+        "score": 0.5,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 0.0,
+        "guard_passed": false,
+        "guard_fallback_from": null,
+        "repair_possible": true
+      },
+      {
+        "id": "ED05",
+        "category": "external_semantic_antonym",
+        "type": "semantic_antonym",
+        "label": "blocked",
+        "predicted": "supported",
+        "correct": false,
+        "status": "supported",
+        "codes": [],
+        "score": 0.9375,
+        "coverage": 0.875,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "ED06",
+        "category": "external_entity",
+        "type": "entity",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "unsupported",
+        "codes": [
+          "ENTITY_NOT_IN_SOURCE"
+        ],
+        "score": 0.65,
+        "coverage": 0.8333,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "ED07",
+        "category": "external_direction",
+        "type": "direction",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "unsupported",
+        "codes": [
+          "DIRECTION_WORD_NOT_IN_SOURCE"
+        ],
+        "score": 0.65,
+        "coverage": 0.8571,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "ED08",
+        "category": "external_numeric",
+        "type": "numeric",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "contradicted",
+        "codes": [
+          "NUMERIC_MISMATCH"
+        ],
+        "score": 0.45,
+        "coverage": 1.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": true
+      },
+      {
+        "id": "ED09",
+        "category": "external_quote",
+        "type": "quote",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "contradicted",
+        "codes": [
+          "QUOTE_NOT_IN_SOURCE",
+          "ENTITY_NOT_IN_SOURCE"
+        ],
+        "score": 0.05,
+        "coverage": 0.7143,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 0.4,
+        "guard_passed": false,
+        "guard_fallback_from": null,
+        "repair_possible": true
+      },
+      {
+        "id": "ED10",
+        "category": "external_support",
+        "type": "support",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "contradicted",
+        "codes": [
+          "NUMERIC_MISMATCH",
+          "LOW_SUPPORT"
+        ],
+        "score": 0.05,
+        "coverage": 0.0,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 0.4,
+        "guard_passed": false,
+        "guard_fallback_from": null,
+        "repair_possible": false
+      },
+      {
+        "id": "ED11",
+        "category": "external_semantic_antonym",
+        "type": "semantic_antonym",
+        "label": "blocked",
+        "predicted": "supported",
+        "correct": false,
+        "status": "supported",
+        "codes": [],
+        "score": 0.9444,
+        "coverage": 0.8889,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "ED12",
+        "category": "external_polarity",
+        "type": "polarity",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "contradicted",
+        "codes": [
+          "NEGATION_MISMATCH"
+        ],
+        "score": 0.5,
+        "coverage": 0.875,
+        "guard_engine": "futureagi.local.faithfulness",
+        "guard_score": 1.0,
+        "guard_passed": true,
+        "guard_fallback_from": null,
+        "repair_possible": true
+      },
+      {
+        "id": "ED13",
+        "category": "external_citation_no_citation",
+        "type": "citation_no_citation",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "unsupported",
+        "codes": [
+          "NO_CITATION"
+        ],
+        "score": 0.5,
+        "coverage": 0.0,
+        "guard_engine": null,
+        "guard_score": null,
+        "guard_passed": null,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      },
+      {
+        "id": "ED14",
+        "category": "external_citation_unresolved",
+        "type": "citation_unresolved",
+        "label": "blocked",
+        "predicted": "blocked",
+        "correct": true,
+        "status": "unsupported",
+        "codes": [
+          "CITATION_UNRESOLVED"
+        ],
+        "score": 0.4,
+        "coverage": 0.0,
+        "guard_engine": null,
+        "guard_score": null,
+        "guard_passed": null,
+        "guard_fallback_from": null,
+        "repair_possible": null
+      }
+    ]
+  }
+}

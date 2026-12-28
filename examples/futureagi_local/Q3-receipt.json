@@ -1,0 +1,359 @@
+{
+  "schema": "citeseal.receipt/1",
+  "question": "What caused the largest outage of 2026 and what did it cost?",
+  "q_id": "Q3",
+  "generated_at": "2026-12-28T00:00:00Z",
+  "mode": "futureagi",
+  "corpus_digest": "sha256:6b57ec338967635f5f7ffb4c5ac2d6666805049df34261557ea0ad16bd6da805",
+  "provenance": {
+    "verifier_ruleset": "citeseal.verifier/2",
+    "rule_codes": [
+      "QUOTE_NOT_IN_SOURCE",
+      "NUMERIC_MISMATCH",
+      "NUMERIC_DIRECTION_MISMATCH",
+      "NUMBER_ATTRIBUTION_MISMATCH",
+      "NEGATION_MISMATCH",
+      "DIRECTION_WORD_CONTRADICTED",
+      "WORD_POLARITY_MISMATCH",
+      "NO_CITATION",
+      "CITATION_UNRESOLVED",
+      "ENTITY_NOT_IN_SOURCE",
+      "DIRECTION_WORD_NOT_IN_SOURCE",
+      "UNSUPPORTED_CAUSE",
+      "UNSUPPORTED_SUPERLATIVE",
+      "UNSUPPORTED_SCOPE",
+      "UNSUPPORTED_COMPARISON",
+      "LOW_SUPPORT"
+    ],
+    "min_support": 0.5,
+    "guard_threshold": 0.6,
+    "guard_eval": "faithfulness",
+    "guard_engine": "futureagi.local.faithfulness",
+    "generator": {
+      "source": "replay",
+      "model": null
+    },
+    "candidate_sha256": "487cd15477f4cdcd827856c0c4bfbb4bded46386fb2ba2fc84b42bdc502e84a2",
+    "top_k": 4,
+    "on_fail": "quote",
+    "recovery_min_coverage": 0.65,
+    "repair_min_coverage": 0.6,
+    "repair_min_question_coverage": 0.2,
+    "documents": {
+      "helios-battery-program-factsheet": {
+        "title": "Helios Grid Authority: Battery Storage Programme Fact Sheet",
+        "passages": 8,
+        "pages": [
+          1,
+          2,
+          3
+        ],
+        "sha256": "sha256:a5837b68e56ad0ebbf19e03e359aac7a2ea0e010334504a14aff61334d43b6d0"
+      },
+      "helios-glossary": {
+        "title": "Helios Grid Authority: Glossary",
+        "passages": 3,
+        "pages": [
+          1
+        ],
+        "sha256": "sha256:c1c24fd08a1d2d96fc5604b9b7dbd2b9bb79f3c9c00ae8a574ce606133bc42c3"
+      },
+      "helios-outage-incident-log-2026": {
+        "title": "Helios Grid Authority: Significant Outage Incident Log, 2026",
+        "passages": 8,
+        "pages": [
+          1,
+          2,
+          3
+        ],
+        "sha256": "sha256:b90310fffd03c24521f0a10f245d24a413828e1196f4a125d01a12c2b85eda5d"
+      },
+      "helios-reliability-review-2026": {
+        "title": "Helios Grid Authority: 2026 Transmission Reliability Review",
+        "passages": 12,
+        "pages": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "sha256": "sha256:59e3321a1af7cdc3d2e5761bc0839a779ff7caaa40c850a8a73fa0b2b2ad612e"
+      },
+      "helios-tariff-and-funding-notes": {
+        "title": "Helios Grid Authority: Tariff and Funding Notes 2026",
+        "passages": 5,
+        "pages": [
+          1,
+          2
+        ],
+        "sha256": "sha256:a7c782c44e42ee73432b2c6dc9b845cf0a3eaeefa88d131b7ee5de831066b885"
+      }
+    },
+    "input_sha256": "a9ad53bc9b7506d3e7b5e2a7ed51095c8d7678381e7103f9ff8d7d205d25edcd",
+    "output_sha256": "33f51174e3c9f973cdedb3a659e6916e619883ad510c6706d7d5cdfcd856e5ef",
+    "corpus_digest": "sha256:6b57ec338967635f5f7ffb4c5ac2d6666805049df34261557ea0ad16bd6da805"
+  },
+  "summary": {
+    "claims_total": 5,
+    "published": 3,
+    "repaired": 0,
+    "blocked": 2
+  },
+  "answer": [
+    {
+      "claim_id": "c1",
+      "index": 1,
+      "action": "published",
+      "text": "The largest single incident occurred on 17 February, when a storm damaged two circuits near Halden Ridge.",
+      "status": "supported",
+      "codes": [],
+      "findings": [],
+      "score": 1.0,
+      "coverage": 1.0,
+      "recovered": false,
+      "guard": {
+        "engine": "futureagi.local.faithfulness",
+        "eval_name": "faithfulness",
+        "score": 1.0,
+        "passed": true,
+        "reason": "1/1 claims supported",
+        "threshold": 0.6,
+        "latency_ms": 0.06950000170036219,
+        "fallback_from": null
+      },
+      "citations": [
+        {
+          "passage_id": "helios-outage-incident-log-2026#p1#c1",
+          "doc_id": "helios-outage-incident-log-2026",
+          "title": "Helios Grid Authority: Significant Outage Incident Log, 2026",
+          "page": 1,
+          "paragraph": 1,
+          "quote": "The largest single incident of 2026 occurred on 17 February, when a storm damaged two circuits near Halden Ridge; 82,000 customers lost supply for an average of 3.4 hours.",
+          "quote_sha256": "18ecda19a460a2acc048b086b874db8d20ab6ee5c3210798b66f8a97aa04fcbb"
+        }
+      ]
+    },
+    {
+      "claim_id": "c2",
+      "index": 2,
+      "action": "published",
+      "text": "It affected 82,000 customers for an average of 3.4 hours.",
+      "status": "supported",
+      "codes": [],
+      "findings": [],
+      "score": 0.875,
+      "coverage": 0.75,
+      "recovered": false,
+      "guard": {
+        "engine": "futureagi.local.faithfulness",
+        "eval_name": "faithfulness",
+        "score": 1.0,
+        "passed": true,
+        "reason": "1/1 claims supported",
+        "threshold": 0.6,
+        "latency_ms": 0.03799000114668161,
+        "fallback_from": null
+      },
+      "citations": [
+        {
+          "passage_id": "helios-outage-incident-log-2026#p1#c1",
+          "doc_id": "helios-outage-incident-log-2026",
+          "title": "Helios Grid Authority: Significant Outage Incident Log, 2026",
+          "page": 1,
+          "paragraph": 1,
+          "quote": "The largest single incident of 2026 occurred on 17 February, when a storm damaged two circuits near Halden Ridge; 82,000 customers lost supply for an average of 3.4 hours.",
+          "quote_sha256": "18ecda19a460a2acc048b086b874db8d20ab6ee5c3210798b66f8a97aa04fcbb"
+        }
+      ]
+    },
+    {
+      "claim_id": "c3",
+      "index": 3,
+      "action": "published",
+      "text": "The Authority estimates the total cost of the incident at $2.7 million.",
+      "status": "supported",
+      "codes": [],
+      "findings": [],
+      "score": 1.0,
+      "coverage": 1.0,
+      "recovered": false,
+      "guard": {
+        "engine": "futureagi.local.faithfulness",
+        "eval_name": "faithfulness",
+        "score": 1.0,
+        "passed": true,
+        "reason": "1/1 claims supported",
+        "threshold": 0.6,
+        "latency_ms": 0.03067000216105953,
+        "fallback_from": null
+      },
+      "citations": [
+        {
+          "passage_id": "helios-outage-incident-log-2026#p1#c3",
+          "doc_id": "helios-outage-incident-log-2026",
+          "title": "Helios Grid Authority: Significant Outage Incident Log, 2026",
+          "page": 1,
+          "paragraph": 3,
+          "quote": "The Authority estimates the total cost of the 17 February storm incident at $2.7 million.",
+          "quote_sha256": "9a6c91298d81dc0b976b7d9a2fee50f96d7a24ebe6267857cb5f12276f27c96e"
+        }
+      ]
+    }
+  ],
+  "blocked": [
+    {
+      "claim_id": "c4",
+      "index": 4,
+      "action": "blocked",
+      "text": "The incident log states that the storm had wind speeds of 140 km/h.",
+      "status": "contradicted",
+      "codes": [
+        "NUMERIC_MISMATCH",
+        "LOW_SUPPORT"
+      ],
+      "findings": [
+        {
+          "code": "NUMERIC_MISMATCH",
+          "severity": "contradicted",
+          "message": "number(s) not in the cited evidence: 140 km/h"
+        },
+        {
+          "code": "LOW_SUPPORT",
+          "severity": "unsupported",
+          "message": "only 2/6 content terms are grounded in the evidence (threshold 0.50)"
+        }
+      ],
+      "score": 0.05,
+      "coverage": 0.3333,
+      "recovered": false,
+      "guard": {
+        "engine": "futureagi.local.faithfulness",
+        "eval_name": "faithfulness",
+        "score": 0.4,
+        "passed": false,
+        "reason": "0/1 claims supported. 1 neutral",
+        "threshold": 0.6,
+        "latency_ms": 0.03648100027930923,
+        "fallback_from": null
+      },
+      "citations": [
+        {
+          "passage_id": "helios-outage-incident-log-2026#p1#c1",
+          "doc_id": "helios-outage-incident-log-2026",
+          "title": "Helios Grid Authority: Significant Outage Incident Log, 2026",
+          "page": 1,
+          "paragraph": 1,
+          "quote": "The largest single incident of 2026 occurred on 17 February, when a storm damaged two circuits near Halden Ridge; 82,000 customers lost supply for an average of 3.4 hours.",
+          "quote_sha256": "18ecda19a460a2acc048b086b874db8d20ab6ee5c3210798b66f8a97aa04fcbb"
+        }
+      ]
+    },
+    {
+      "claim_id": "c5",
+      "index": 5,
+      "action": "blocked",
+      "text": "The Authority says the 17 February storm was \"the worst storm in fifty years\".",
+      "status": "contradicted",
+      "codes": [
+        "QUOTE_NOT_IN_SOURCE",
+        "UNSUPPORTED_SUPERLATIVE",
+        "LOW_SUPPORT"
+      ],
+      "findings": [
+        {
+          "code": "QUOTE_NOT_IN_SOURCE",
+          "severity": "contradicted",
+          "message": "quoted text not found in the cited passage: \"the worst storm in fifty years\""
+        },
+        {
+          "code": "UNSUPPORTED_SUPERLATIVE",
+          "severity": "unsupported",
+          "message": "superlative or absolute wording 'the worst' is not supported by the evidence"
+        },
+        {
+          "code": "LOW_SUPPORT",
+          "severity": "unsupported",
+          "message": "only 3/7 content terms are grounded in the evidence (threshold 0.50)"
+        }
+      ],
+      "score": 0.05,
+      "coverage": 0.4286,
+      "recovered": false,
+      "guard": {
+        "engine": "futureagi.local.faithfulness",
+        "eval_name": "faithfulness",
+        "score": 0.4,
+        "passed": false,
+        "reason": "0/1 claims supported. 1 neutral",
+        "threshold": 0.6,
+        "latency_ms": 0.031360003049485385,
+        "fallback_from": null
+      },
+      "citations": [
+        {
+          "passage_id": "helios-outage-incident-log-2026#p1#c3",
+          "doc_id": "helios-outage-incident-log-2026",
+          "title": "Helios Grid Authority: Significant Outage Incident Log, 2026",
+          "page": 1,
+          "paragraph": 3,
+          "quote": "The Authority estimates the total cost of the 17 February storm incident at $2.7 million.",
+          "quote_sha256": "9a6c91298d81dc0b976b7d9a2fee50f96d7a24ebe6267857cb5f12276f27c96e"
+        }
+      ]
+    }
+  ],
+  "ledger": [
+    {
+      "seq": 1,
+      "claim_id": "c1",
+      "action": "published",
+      "verdict": "supported",
+      "text_sha256": "2ff02736a51b974b5e10ce780bbda7eeccf913dda2fddf8a6f98920565307952",
+      "quote_sha256": "18ecda19a460a2acc048b086b874db8d20ab6ee5c3210798b66f8a97aa04fcbb",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "entry_hash": "45f0faed84ce107798fbd4fe52660422736ec69416fa3343bdb0221fa33433da"
+    },
+    {
+      "seq": 2,
+      "claim_id": "c2",
+      "action": "published",
+      "verdict": "supported",
+      "text_sha256": "e86507cbd2fd78c5ee57047cdff2a38978b6ada1147b22633757435b64e18a86",
+      "quote_sha256": "18ecda19a460a2acc048b086b874db8d20ab6ee5c3210798b66f8a97aa04fcbb",
+      "prev_hash": "45f0faed84ce107798fbd4fe52660422736ec69416fa3343bdb0221fa33433da",
+      "entry_hash": "a3ec467468a675cbcf41619201e03e24140d642b98e2507b5697b515e0d97de1"
+    },
+    {
+      "seq": 3,
+      "claim_id": "c3",
+      "action": "published",
+      "verdict": "supported",
+      "text_sha256": "95959a574da7f3066fcc8b5ea6ca6b3de2c223f8529d99af7dff2c15d2bed96d",
+      "quote_sha256": "9a6c91298d81dc0b976b7d9a2fee50f96d7a24ebe6267857cb5f12276f27c96e",
+      "prev_hash": "a3ec467468a675cbcf41619201e03e24140d642b98e2507b5697b515e0d97de1",
+      "entry_hash": "aede832e9def88f01379c124bebbe53902306cfb114546ea6906b815cb76a135"
+    },
+    {
+      "seq": 4,
+      "claim_id": "c4",
+      "action": "blocked",
+      "verdict": "contradicted",
+      "text_sha256": "539a7314a56021f78464b5cb1347202abaa336faf00bede9fb1a9171a32731f6",
+      "quote_sha256": "18ecda19a460a2acc048b086b874db8d20ab6ee5c3210798b66f8a97aa04fcbb",
+      "prev_hash": "aede832e9def88f01379c124bebbe53902306cfb114546ea6906b815cb76a135",
+      "entry_hash": "b26fde66e1062da7a2df9715695a71274375c987f7b864b72dd5411551c389a3"
+    },
+    {
+      "seq": 5,
+      "claim_id": "c5",
+      "action": "blocked",
+      "verdict": "contradicted",
+      "text_sha256": "6f8d224504e8a30468be6d67f3919e8e5ce319ec41da85a2163b40485e19ddf2",
+      "quote_sha256": "9a6c91298d81dc0b976b7d9a2fee50f96d7a24ebe6267857cb5f12276f27c96e",
+      "prev_hash": "b26fde66e1062da7a2df9715695a71274375c987f7b864b72dd5411551c389a3",
+      "entry_hash": "56c2bfa1d9f35a7d67c74a890307f306a2b82e901938f24125e38684ce638d0b"
+    }
+  ],
+  "head_hash": "56c2bfa1d9f35a7d67c74a890307f306a2b82e901938f24125e38684ce638d0b",
+  "receipt_digest": "sha256:cafbe5e2af1f3091378c76bcdd2323c4bfe9bbbbc0c6a3e655c35768ab78a821"
+}

@@ -1,0 +1,142 @@
+CiteSeal demo: every sentence needs proof
+corpus: 36 passages · digest sha256:6b57ec338967635f5f7…
+mode: offline · guard threshold 0.6
+
+Question: How reliable was the Helios grid in 2026 compared with 2025?
+Mode: offline · guard: offline.deterministic · generator: replay · trace exporter: local.jsonl
+
+Answer (5 of 6 claims kept: 4 verified, 1 repaired):
+  [1] (verified) The Helios Grid Authority operates a transmission network serving 4.2 million households across three regions.
+       source: Helios Grid Authority: 2026 Transmission Reliability Review, p.1 [helios-reliability-review-2026#p1#c1]
+       quote: "The Helios Grid Authority (HGA) operates the high-voltage transmission network serving 4.2 million households across three regions."
+  [2] (verified) Grid availability reached 99.92% in 2026, against a 2027 target of 99.95%.
+       source: Helios Grid Authority: 2026 Transmission Reliability Review, p.3 [helios-reliability-review-2026#p3#c1]; Helios Grid Authority: 2026 Transmission Reliability Review, p.3 [helios-reliability-review-2026#p3#c2]
+       quote: "Grid availability, measured as the share of time all circuits were in service, reached 99.92% in 2026."
+  [3] (repaired) System average interruption duration index (SAIDI) fell to 41.3 minutes per customer in 2026, compared with 58.7 minutes in 2025.
+       source: Helios Grid Authority: 2026 Transmission Reliability Review, p.2 [helios-reliability-review-2026#p2#c1]
+       model sentence replaced: System average interruption duration index (SAIDI) fell to 37.1 minutes per customer in 2026 from 58.7 minutes in 2025.
+       rejected because: NUMERIC_MISMATCH, NUMBER_ATTRIBUTION_MISMATCH
+       quote: "System average interruption duration index (SAIDI) fell to 41.3 minutes per customer in 2026, compared with 58.7 minutes in 2025."
+  [4] (verified) The number of unplanned outages longer than 60 minutes dropped from 214 to 163 during the year.
+       source: Helios Grid Authority: 2026 Transmission Reliability Review, p.2 [helios-reliability-review-2026#p2#c2]
+       quote: "The number of unplanned outages longer than 60 minutes dropped from 214 to 163 during the year."
+  [6] (verified) The network delivered 38.6 TWh of electricity in 2026, up 2.8% from 37.5 TWh in 2025.
+       source: Helios Grid Authority: 2026 Transmission Reliability Review, p.1 [helios-reliability-review-2026#p1#c2]
+       quote: "In 2026 the network delivered 38.6 TWh of electricity, up 2.8% from 37.5 TWh in 2025."
+
+Blocked (1):
+  [5] NO_CITATION: The Authority also said that outages would be eliminated entirely by 2028.
+       claim has no citation marker
+
+Ledger: 6 entries · head 036542a9afb1ea63… · receipt_digest sha256:c0fd1ff70167e03b…
+Offline verification: VALID (ledger 6, citations 6)
+Trace: 19 spans → examples/demo/traces/Q1-trace.jsonl
+------------------------------------------------------------------------------
+
+Question: What is the status and outlook of the battery storage programme?
+Mode: offline · guard: offline.deterministic · generator: replay · trace exporter: local.jsonl
+
+Answer (4 of 6 claims kept: 4 verified, 0 repaired):
+  [1] (verified) As of November 2026, six battery sites were in commercial operation with a combined capacity of 1,200 MWh.
+       source: Helios Grid Authority: Battery Storage Programme Fact Sheet, p.1 [helios-battery-program-factsheet#p1#c2]
+       quote: "As of November 2026, six battery sites were in commercial operation with a combined capacity of 1,200 MWh and a maximum discharge power of …"
+  [2] (verified) The largest site, Kestrel Point, has a storage capacity of 400 MWh and can discharge at 100 MW for four hours.
+       source: Helios Grid Authority: Battery Storage Programme Fact Sheet, p.1 [helios-battery-program-factsheet#p1#c3]
+       quote: "The largest site, Kestrel Point, has a storage capacity of 400 MWh and can discharge at 100 MW for four hours."
+  [3] (verified) Average round-trip efficiency across the six sites rose to 87.4% in 2026 from 84.9% in 2025.
+       source: Helios Grid Authority: Battery Storage Programme Fact Sheet, p.2 [helios-battery-program-factsheet#p2#c2]
+       quote: "Average round-trip efficiency across the six sites was 87.4% in 2026, up from 84.9% in 2025."
+  [5] (verified) The programme has cost $615 million to date, funded through a 15-year tariff levy.
+       source: Helios Grid Authority: Battery Storage Programme Fact Sheet, p.2 [helios-battery-program-factsheet#p2#c1]
+       quote: "The Programme has cost $615 million to date, funded through a 15-year tariff levy."
+
+Blocked (2):
+  [4] NUMERIC_MISMATCH, NUMBER_ATTRIBUTION_MISMATCH, ENTITY_NOT_IN_SOURCE: The Authority is building a 250 MWh site at Northgate that will open in 2027.
+       number(s) not in the cited evidence: 250 MWh, 2027
+       number(s) and adjacent year never appear together in one cited passage: 250 MWh / 2027
+  [6] NUMERIC_MISMATCH, NUMBER_ATTRIBUTION_MISMATCH, LOW_SUPPORT: The Authority claims battery storage will provide 20% of electricity by 2030.
+       number(s) not in the cited evidence: 20%
+       number(s) and adjacent year never appear together in one cited passage: 20% / 2030
+
+Ledger: 6 entries · head c58541112ddc6949… · receipt_digest sha256:01c85257e91d6fbe…
+Offline verification: VALID (ledger 6, citations 4)
+Trace: 19 spans → examples/demo/traces/Q2-trace.jsonl
+------------------------------------------------------------------------------
+
+Question: What caused the largest outage of 2026 and what did it cost?
+Mode: offline · guard: offline.deterministic · generator: replay · trace exporter: local.jsonl
+
+Answer (3 of 5 claims kept: 3 verified, 0 repaired):
+  [1] (verified) The largest single incident occurred on 17 February, when a storm damaged two circuits near Halden Ridge.
+       source: Helios Grid Authority: Significant Outage Incident Log, 2026, p.1 [helios-outage-incident-log-2026#p1#c1]
+       quote: "The largest single incident of 2026 occurred on 17 February, when a storm damaged two circuits near Halden Ridge; 82,000 customers lost sup…"
+  [2] (verified) It affected 82,000 customers for an average of 3.4 hours.
+       source: Helios Grid Authority: Significant Outage Incident Log, 2026, p.1 [helios-outage-incident-log-2026#p1#c1]
+       quote: "The largest single incident of 2026 occurred on 17 February, when a storm damaged two circuits near Halden Ridge; 82,000 customers lost sup…"
+  [3] (verified) The Authority estimates the total cost of the incident at $2.7 million.
+       source: Helios Grid Authority: Significant Outage Incident Log, 2026, p.1 [helios-outage-incident-log-2026#p1#c3]
+       quote: "The Authority estimates the total cost of the 17 February storm incident at $2.7 million."
+
+Blocked (2):
+  [4] NUMERIC_MISMATCH, LOW_SUPPORT: The incident log states that the storm had wind speeds of 140 km/h.
+       number(s) not in the cited evidence: 140 km/h
+       only 2/6 content terms are grounded in the evidence (threshold 0.50)
+  [5] QUOTE_NOT_IN_SOURCE, UNSUPPORTED_SUPERLATIVE, LOW_SUPPORT: The Authority says the 17 February storm was "the worst storm in fifty years".
+       quoted text not found in the cited passage: "the worst storm in fifty years"
+       superlative or absolute wording 'the worst' is not supported by the evidence
+
+Ledger: 5 entries · head 56c2bfa1d9f35a7d… · receipt_digest sha256:878d2f098884b3d3…
+Offline verification: VALID (ledger 5, citations 3)
+Trace: 17 spans → examples/demo/traces/Q3-trace.jsonl
+------------------------------------------------------------------------------
+
+Question: What was the 2026 household network charge and how did it change?
+Mode: offline · guard: offline.deterministic · generator: replay · trace exporter: local.jsonl
+
+Answer (3 of 4 claims kept: 3 verified, 0 repaired):
+  [1] (recovered citation) For a typical household, the network charge is $14.20 per month in 2026, an increase of $0.90 on 2025.
+       source: Helios Grid Authority: Tariff and Funding Notes 2026, p.1 [helios-tariff-and-funding-notes#p1#c2]
+       quote: "For a typical household, the network charge is $14.20 per month in 2026, an increase of $0.90 on 2025."
+  [2] (verified) The battery programme levy accounts for $1.10 of the monthly household charge.
+       source: Helios Grid Authority: Tariff and Funding Notes 2026, p.1 [helios-tariff-and-funding-notes#p1#c3]
+       quote: "The battery programme levy accounts for $1.10 of the monthly household charge."
+  [3] (verified) The Authority raised $500 million in bond funding in September 2026 at an average coupon of 4.6%.
+       source: Helios Grid Authority: Tariff and Funding Notes 2026, p.2 [helios-tariff-and-funding-notes#p2#c1]
+       quote: "The Authority raised $500 million in bond funding in September 2026 at an average coupon of 4.6%."
+
+Blocked (1):
+  [4] NEGATION_MISMATCH, REPAIR_HELD_OFF_TOPIC: The board has approved the borrowing plan for 2027.
+       claim polarity disagrees with the evidence: The board has not yet approved the borrowing plan for 2027.
+
+Ledger: 4 entries · head 07164886dac51067… · receipt_digest sha256:2796f7e47864c279…
+Offline verification: VALID (ledger 4, citations 3)
+Trace: 14 spans → examples/demo/traces/Q4-trace.jsonl
+------------------------------------------------------------------------------
+
+Question: How much did the Authority spend in 2026 and on what?
+Mode: offline · guard: offline.deterministic · generator: replay · trace exporter: local.jsonl
+
+Answer (5 of 5 claims kept: 4 verified, 1 repaired):
+  [1] (verified) Operating expenditure was $1.84 billion in 2026, 6.1% above the approved budget of $1.73 billion.
+       source: Helios Grid Authority: 2026 Transmission Reliability Review, p.4 [helios-reliability-review-2026#p4#c1]
+       quote: "Operating expenditure was $1.84 billion in 2026, 6.1% above the approved budget of $1.73 billion."
+  [2] (verified) Capital expenditure on transmission lines reached $940 million, of which $310 million went to the Eastmere-Vantia corridor.
+       source: Helios Grid Authority: 2026 Transmission Reliability Review, p.4 [helios-reliability-review-2026#p4#c2]
+       quote: "Capital expenditure on transmission lines reached $940 million, of which $310 million went to the Eastmere-Vantia corridor."
+  [3] (repaired) The Authority expects capital expenditure to remain flat in 2027 at approximately $950 million.
+       source: Helios Grid Authority: 2026 Transmission Reliability Review, p.4 [helios-reliability-review-2026#p4#c3]
+       model sentence replaced: The Authority expects capital expenditure to rise to $1.2 billion in 2027.
+       rejected because: NUMERIC_MISMATCH, NUMBER_ATTRIBUTION_MISMATCH, DIRECTION_WORD_NOT_IN_SOURCE
+       quote: "The Authority expects capital expenditure to remain flat in 2027 at approximately $950 million."
+  [4] (verified) Battery storage provided 3.1% of total electricity delivered in 2026.
+       source: Helios Grid Authority: Battery Storage Programme Fact Sheet, p.3 [helios-battery-program-factsheet#p3#c1]
+       quote: "Battery storage provided 3.1% of total electricity delivered in 2026."
+  [5] (verified) The Authority raised $500 million in bond funding in September 2026.
+       source: Helios Grid Authority: Tariff and Funding Notes 2026, p.2 [helios-tariff-and-funding-notes#p2#c1]
+       quote: "The Authority raised $500 million in bond funding in September 2026 at an average coupon of 4.6%."
+
+Ledger: 5 entries · head eee199c94b54bc23… · receipt_digest sha256:1acec15c72e19b5f…
+Offline verification: VALID (ledger 5, citations 5)
+Trace: 16 spans → examples/demo/traces/Q5-trace.jsonl
+------------------------------------------------------------------------------
+Demo totals: claims=26 published=18 repaired=2 blocked=6
