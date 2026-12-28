@@ -10,8 +10,9 @@ Two ways to record the Future AGI segment (1:50-2:25):
   `doctor` prints `mode: futureagi`, the guard prints `guard: futureagi.local.faithfulness` and the
   trace exporter prints `futureagi.traceai` when `FI_TRACES_URL` points at a collector. This is the
   Future AGI `ai-evaluation` 1.1.0 local engine and the `fi-instrumentation-otel` exporter actually
-  running. Show that terminal output (and, if the self-hosted Future AGI stack is up, the Observe
-  UI screenshots from `docs/screenshots/`).
+  running. Show that terminal output. With Future AGI Cloud keys set (hosted Turing,
+  `CITESEAL_FA_MODEL=turing_flash CITESEAL_FA_EVAL=groundedness`) the same lines show
+  `guard: futureagi.turing_flash.groundedness`; the Cloud captures are in `docs/screenshots/`.
 - Without the package installed, record the offline form and label it offline (never present
   offline output as a Future AGI call).
 
@@ -101,8 +102,9 @@ python3 -m citeseal bench --hard --external --json examples/eval_report_futureag
 Show: the per-claim guard in a receipt (`futureagi.local.faithfulness`, score, `fallback_from:
 null`), the exported span count (`Trace: 19 spans`, `trace exporter: futureagi.traceai`), and from
 the committed artifacts `examples/futureagi_local/traceai-otlp-spans.jsonl` (85 spans, project
-`citeseal`, type `observe`). If the self-hosted Future AGI stack is running, show
-`docs/screenshots/01-observe-trace.png` ... `06-live-vs-offline-comparison.png` instead.
+`citeseal`, type `observe`). The Future AGI Cloud run is in `examples/futureagi_cloud/`
+(`guard: futureagi.turing_flash.groundedness`) with UI captures in `docs/screenshots/`
+(`01-observe-trace.png` ... `06-live-vs-offline-comparison.png`).
 
 > "The guard is Future AGI's `ai-evaluation` package: `fi.evals.evaluate('faithfulness',
 > output=claim, context=passage)`. With no model argument it runs the local engine inside the
@@ -130,7 +132,7 @@ python3 -m citeseal bench --ablation --hard --external | sed -n '/Rule-family ab
 - [ ] `ask --qid Q1` output includes the Mode line, the repaired sentence, the blocked claim, `VALID`, `19 spans`
 - [ ] `verify` valid → `VALID`; tampered → `INVALID` with the 3 error codes; sealed → VALID with demo key; anchor line printed
 - [ ] `report` HTML shown (verified / repaired / blocked, citation links)
-- [ ] Future AGI segment: `doctor`, Future AGI guard bench (core 32/0/4/17, hard 24/8/0/5, external 12/2/0/8), traceAI export; UI screenshots if the self-hosted stack is up
+- [ ] Future AGI segment: `doctor`, Future AGI guard bench (offline core 32/0/0/21 or local-engine 32/0/4/17, hosted Cloud 32/0/0/21; hard 30/2/0/5 hosted; external 14/0/0/8 hosted), traceAI export; Cloud UI screenshots in `docs/screenshots/`
 - [ ] `bench --ablation --hard --external` shows 0/6 → 4/6 → 6/6 and 6/32 → 12/32 → 24/32
 - [ ] Total ≤ 3:00; upload as an unlisted or public link in the submission dashboard
 

@@ -11,6 +11,12 @@ python3 -m unittest discover -s tests
 
 # Future AGI guard (ai-evaluation 1.1.0 local engine; pip install -r requirements-live.txt first)
 python3 -m citeseal bench --hard --external --json examples/eval_report_futureagi_local.json
+
+# Future AGI Cloud hosted Turing guard (FI_API_KEY + FI_SECRET_KEY from the vault; CITESEAL_FA_EVAL=groundedness)
+export CITESEAL_FA_MODEL=turing_flash CITESEAL_FA_EVAL=groundedness
+python3 -m citeseal bench --json /tmp/core.json                                  # core 53
+python3 -m citeseal bench --bench data/bench/claim_bench_hard.jsonl --json /tmp/hard.json
+python3 -m citeseal bench --bench data/external/claims.jsonl --corpus data/external/corpus --json /tmp/external.json
 ```
 
 ## 1. Datasets and labelling procedure
@@ -103,7 +109,7 @@ here; it is not double-counted.
 - Citation recovery: coverage ≥ `0.65` with a full `supported` verdict and guard pass.
 - These thresholds were set from the rule design and the core set; they were **not** tuned on the
   external slice. Threshold behaviour for the Future AGI `ai-evaluation` local engine is measured
-  in §7.4; a hosted model's score scale is not yet measured (§7).
+  in §7.4 and for the hosted Turing Cloud guard in §7.5.
 
 ## 4. Core results (n = 53)
 
@@ -244,10 +250,13 @@ decrease, a comparative direction the change-word list does not carry.
 
 The local-engine column is measured (`examples/eval_report_futureagi_local.json`): the Future AGI
 `ai-evaluation` 1.1.0 local engine scores all eight hard leaks 1.0, so it does not catch them
-(§7.4). The hosted Turing judge column is still open: no hosted credentials exist in this
-environment (Cloud waitlist), and `docs/live-evidence-runbook.md` specifies how to fill it. No
-number in that column is invented. External leaks ED05 and ED11 also score 1.0 on the local
-engine.
+(§7.4). External leaks ED05 and ED11 also score 1.0 on the local engine.
+
+**Hosted Turing guard (measured 2026-12-28, §7.5).** With the Future AGI Cloud `groundedness`
+template on `turing_flash`, **six of these eight hard leaks are rejected** (guard score 0.0):
+H09, H16, H17, H18, H27 and H31. Two still pass the hosted guard at 1.0 and leak: **H19** (hedge
+removal) and **H20** (causal strengthening, "caused" vs "attributed"). Both external leaks
+(ED05, ED11) are rejected by the hosted guard. Evidence: `examples/eval_report_futureagi_cloud.json`.
 
 ## 6. External-document slice (n = 22: 14 blocked, 8 supported)
 
@@ -268,22 +277,19 @@ share every other token with the source, the same limit as the Helios residuals.
 
 ## 7. Semantic-evaluation agreement
 
-**Hosted judge (Future AGI Turing, or an LLM-as-judge): NOT YET MEASURED.** **Future AGI
-`ai-evaluation` 1.1.0 local engine: MEASURED (§7.4).** The adapter is implemented and tested with
-injected fakes (`tests/test_guard_and_adapter.py` asserts the `fi.evals.evaluate` call arguments,
-result mapping, threshold rule, fallback recording, span nesting and shutdown). A run against the
-hosted Turing model requires `FI_API_KEY` / `FI_SECRET_KEY` plus `CITESEAL_FA_MODEL=turing_flash`
-(Future AGI Cloud, waitlisted, or a self-hosted Enterprise licence). What remains to fill in for
-the hosted judge:
-
-1. run `python3 -m citeseal ask --qid Q1 --live --out receipts/Q1-live.json --trace-dir traces/live` (drop `--live` without an OpenAI key);
-2. run the hard slice and external slice against the hosted guard: `python3 -m citeseal bench --hard --external --json examples/eval_report_live.json` (per-claim `guard_engine`, `guard_score`, `guard_passed`, `guard_fallback_from` in `results[]`; `config.guard_backend: futureagi`, `config.guard_engine`);
-3. record live caught / missed among the 8 hard + 2 external leaks, and live false blocks among
-   the 13 supported hard/external claims;
-4. record the live score distribution and whether 0.60 remains the right threshold.
+**Future AGI Cloud hosted Turing guard: MEASURED (§7.5).** **Future AGI `ai-evaluation` 1.1.0
+local engine: MEASURED (§7.4).** **Other judges (OpenAI/LLM-as-judge with a provider key): not
+measured.** The adapter is implemented and tested with injected fakes
+(`tests/test_guard_and_adapter.py` asserts the `fi.evals.evaluate` call arguments, result
+mapping, threshold rule, fallback recording, span nesting and shutdown). The hosted run needs
+`FI_API_KEY` / `FI_SECRET_KEY` plus `CITESEAL_FA_MODEL=turing_flash` (Future AGI Cloud). On Cloud
+the eval template is `groundedness` (`CITESEAL_FA_EVAL=groundedness`): the Cloud eval registry
+(`/sdk/api/v1/get-evals/`, 178 templates for this account) has no `faithfulness` template, which
+is the local-engine metric name (the Cloud call returns `400 eval_not_found`).
 
 `guard.threshold` is configurable in `FutureAGIConfig.threshold`; the choice rationale for the
-offline scorer is in §3 and does not transfer automatically to the hosted model's score scale.
+offline scorer is in §3 and does not transfer automatically to a hosted model's score scale
+(§7.5 reports what the hosted score scale turned out to be).
 
 ### 7.1 Offline layer contribution (verifier-only vs guard-only vs combined)
 
@@ -313,8 +319,8 @@ the offline numbers here do not demonstrate one.
 
 Below 0.90 the offline guard does not bind on these sets (the lowest supported claim scores
 0.875); above that, false blocks rise sharply. This is a property of the offline scorer's scale,
-so it does not transfer to a hosted model: the hosted threshold trade-off is not yet measured.
-The Future AGI `ai-evaluation` local engine's threshold behaviour is in §7.4.
+so it does not transfer to a hosted model. The Future AGI `ai-evaluation` local engine's threshold
+behaviour is in §7.4; the hosted Turing guard's score scale is in §7.5 (its scores are binary).
 
 ### 7.3 Failure behaviour (implemented and unit-tested)
 
@@ -387,8 +393,71 @@ word-overlap heuristic. It adds nothing to the leak rate.
 The honest summary: this is Future AGI's real evaluation library executing, and it shows that the
 **local engine is a lexical heuristic, not a semantic judge**. The deterministic verifier is the
 working layer; the held claims go to the human review queue; the semantic layer that could catch
-the 8 + 2 leaks is a hosted LLM judge, which has not been measured yet (§7). The 4 held claims
-are the measured cost of the second layer at this operating point, not hidden.
+the 8 + 2 leaks is the hosted Turing guard, measured in §7.5. The 4 held claims are the measured
+cost of the local-engine second layer at this operating point, not hidden.
+
+### 7.5 Future AGI Cloud hosted Turing guard (measured 2026-12-28)
+
+Executed against Future AGI Cloud (`https://api.futureagi.com`) with a free Developer plan key
+(no card on file), guard engine `futureagi.turing_flash.groundedness` (model `turing_flash`, eval
+template `groundedness`, threshold 0.60):
+
+```bash
+export CITESEAL_FA_MODEL=turing_flash CITESEAL_FA_EVAL=groundedness   # FI_API_KEY, FI_SECRET_KEY from the vault
+python3 -m citeseal doctor                       # mode: futureagi · guard_engine: futureagi.turing_flash.groundedness · trace_exporter: futureagi.traceai
+python3 -m citeseal ask --qid Q1 --out examples/futureagi_cloud/ask-Q1-receipt.json --trace-dir examples/futureagi_cloud/traces
+python3 -m citeseal demo --out-dir examples/futureagi_cloud --timestamp 2026-12-28T07:10:00Z
+python3 -m citeseal bench ...                    # 53 core + 37 hard + 22 external, merged into examples/eval_report_futureagi_cloud.json
+```
+
+The call is
+`fi.evals.evaluate("groundedness", output=claim, context=cited_passages, model="turing_flash", fi_api_key=..., fi_secret_key=..., fi_base_url="https://api.futureagi.com")`.
+Every receipt records `mode: futureagi`, `provenance.guard_engine: futureagi.turing_flash.groundedness`
+and `guard_fallback_from: null`; the benchmark scored 106 claims (49 core, 37 hard, 20 external)
+with **0 fallbacks**. Full report: `examples/eval_report_futureagi_cloud.json`;
+stdout: `examples/bench_futureagi_cloud_stdout.txt`; demo receipts, traces and transcript:
+`examples/futureagi_cloud/`.
+
+| Layer | Core leak / false-block | Hard leak / false-block | External leak / false-block |
+|---|---|---|---|
+| Deterministic verifier only (`bench --no-guard`) | 0.000 / 0.000 | 0.250 / 0.000 | 0.143 / 0.000 |
+| Future AGI hosted Turing guard only (`guard.passed`) | 0.000 / 0.000 | 0.125 / 0.000 | 0.083 / 0.000 |
+| **Verifier + Future AGI hosted Turing guard** | **0.000 / 0.000** | **0.063 / 0.000** | **0.000 / 0.000** |
+| Verifier + Future AGI local engine (§7.4) | 0.000 / 0.190 | 0.250 / 0.000 | 0.143 / 0.000 |
+
+Combined confusion (verifier + hosted Turing guard, threshold 0.60):
+
+| Set | TP | FN (leak) | FP (false block) | TN | Accuracy | Outcomes |
+|---|---:|---:|---:|---:|---:|---|
+| Core (n=53) | 32 | 0 | 0 | 21 | 1.000 | 21 published as written + 15 repaired + 17 blocked/held |
+| Hard (n=37) | 30 | 2 | 0 | 5 | 0.946 | 7 + 9 + 21 |
+| External (n=22) | 14 | 0 | 0 | 8 | 1.000 | 8 + 4 + 10 |
+
+**What the hosted measurement says.**
+
+- **Leaks:** the hosted guard catches **6 of the 8 hard residual leaks** (H09, H16, H17, H18, H27,
+  H31) and **both external leaks** (ED05, ED11): 8 of 10, against 0 of 10 for the local engine.
+  The two remaining hard leaks are **H19** (hedge removal) and **H20** (causal strengthening);
+  the guard scored both 1.0.
+- **False blocks: 0.** Every supported claim the guard scored passed (21 core, 5 hard, 8
+  external), including the four core claims (S05, S06, S07, S20) that the local engine held.
+- **Guard alone** (no verifier): core leak 0.000 (0/28), hard 0.125 (4/32: H12, H14, H19, H20),
+  external 0.083 (1/12: ED09); false-block 0.000 in all three sets. H12, H14 and ED09 are
+  blocked by the deterministic verifier, so they do not leak in the combined pipeline.
+- **Score scale: binary.** Hosted `groundedness` returned 0.0 or 1.0 only (core 28 / 21, hard
+  28 / 9, external 11 / 9). At this scale the threshold has no intermediate operating point
+  between 0.01 and 1.00; 0.60 remains a valid cut (any threshold in (0.0, 1.0) gives the same
+  combined result). The score is a Pass/Fail verdict mapped to 1.0 / 0.0, not a graded score.
+- **Demo:** all five demo receipts ran through the hosted guard with the same totals as offline
+  (26 claims: 18 published, 2 repaired, 6 blocked) and re-verify `VALID`; the Q1 guard scores
+  are 1.0 and `fallback_from: null` on every claim.
+- **Platform:** the Future AGI Cloud Observe project `citeseal` received six `citeseal.ask`
+  traces (one `ask` run + five demo questions; 19 / 19 / 19 / 17 / 14 / 16 spans, all status OK),
+  and the `groundedness` Usage log lists the hosted evaluation runs (170 runs at capture time).
+  Screenshots: `docs/screenshots/01` to `06`.
+- **Not measured here:** the `--live` OpenAI generator (no OpenAI key), other Cloud templates
+  (for example `detect_hallucination`, `factual_accuracy`), and a graded score threshold. The
+  two remaining leaks (H19, H20) still need human review or a stricter template.
 
 ## 8. Demo run (offline replay, 5 questions, 26 claims)
 
@@ -402,7 +471,8 @@ are the measured cost of the second layer at this operating point, not hidden.
 
 Totals: **18 published, 2 repaired, 6 blocked**; all five receipts re-verify offline (`VALID`).
 The Q4 change is the repair-policy fix requested by the feedback: a contradicted claim is not
-forced into an off-topic source sentence.
+forced into an off-topic source sentence. The same demo was also executed with the Future AGI
+Cloud hosted Turing guard (`examples/futureagi_cloud/`, §7.5) and gave the same totals.
 
 ## 9. Limits of this evaluation
 
@@ -413,8 +483,10 @@ forced into an off-topic source sentence.
   checks), so the offline result measures the rule set, not an independent second model. The
   Future AGI `ai-evaluation` 1.1.0 local engine was measured separately (§7.4): it ran a lexical
   word-overlap fallback (the optional transformer model was not installed; it is not a semantic
-  judge), catches 0 of the 10 residual leaks and holds 4 of the 21 supported core claims. A hosted LLM judge (Future AGI Turing or a provider model) is the
-  layer that could catch semantic leaks; its agreement is not tested here.
+  judge), catches 0 of the 10 residual leaks and holds 4 of the 21 supported core claims. The
+  hosted Future AGI Turing guard (§7.5) caught 8 of the 10 residual leaks with 0 false blocks on
+  these sets; it missed H19 and H20, and its scores are binary. Other LLM-as-judge models are not
+  tested here.
 - No false blocks were observed on 21 + 5 + 8 supported claims, which bounds the false-block rate
   only weakly (with n = 34 supported claims the rule of three gives an upper 95% bound near 9%).
 - **Retrieval and source-coverage failure paths are not evaluated in this report:** (1) a correct

@@ -115,8 +115,9 @@ A reader who receives `receipt.json` and (optionally) the corpus folder:
    was issued (out-of-band anchor; see `docs/trust-model.md`).
 3. Check `mode` / `provenance.guard_engine`: `offline.deterministic` and `local.jsonl` on the trace
    mean the built-in scorer and JSONL tracer were used. `futureagi.local.faithfulness` means the
-   Future AGI `ai-evaluation` local engine scored the claim; `futureagi.turing_flash.faithfulness`
-   means the hosted Turing eval did; `futureagi.traceai` on the trace means traceAI exported it.
+   Future AGI `ai-evaluation` local engine scored the claim; `futureagi.turing_flash.groundedness`
+   means the Future AGI Cloud hosted Turing guard did (eval name `CITESEAL_FA_EVAL`);
+   `futureagi.traceai` on the trace means traceAI exported it.
 4. If `seal` is present, verify with the shared key (the seal is an HMAC-SHA256 authentication code;
    there is no public key and `key_id` is only an identifier for key selection); without the key
    `verify` returns `SEAL_KEY_REQUIRED`. The bundled `demo-seal-key-not-secret` is an example key

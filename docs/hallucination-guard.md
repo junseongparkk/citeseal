@@ -11,9 +11,11 @@ proper nouns must be grounded; a causal phrase's argument, superlative wording, 
 comparisons must be backed by the evidence; and enough of the sentence's content words must be
 supported. A faithfulness guard then scores the claim against the cited passage with Future AGI's
 `ai-evaluation` package (`fi.evals.evaluate("faithfulness", output=claim, context=passage)`; the
-run executed here used the package's local word-overlap fallback because its optional transformer
-model was not installed, a hosted Turing model is used when `CITESEAL_FA_MODEL=turing_flash` and
-keys are set, and the built-in deterministic scorer is used when the package is absent). A claim
+Future AGI Cloud hosted Turing guard uses the Cloud template `groundedness` with
+`model="turing_flash"` and scored 8 of 10 residual leaks with 0 false blocks in the measured run,
+`docs/eval-report.md` §7.5; the local engine ran the package's word-overlap fallback because its
+optional transformer model was not installed; the built-in deterministic scorer is used when the
+package is absent). A claim
 is published only when its citation resolves, the deterministic verifier finds no explicit
 evidence violation, and the configured faithfulness guard passes. Quoted text must match the source
 verbatim; ordinary paraphrases are checked for evidence support rather than required to be

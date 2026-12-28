@@ -1,0 +1,149 @@
+CiteSeal claim benchmark · n=53 (supported=21, blocked=32)
+decision rule: predicted blocked unless verifier status == supported and Future AGI guard passes
+  accuracy             1.000
+  blocked class        P=1.000  R=1.000  F1=1.000  (support 32)
+  supported class      P=1.000  R=1.000  F1=1.000  (support 21)
+  false block rate     0.000  = FP/(FP+TN): supported claim wrongly blocked
+  leak rate            0.000  = FN/(TP+FN): blocked claim wrongly published
+  confusion: TP=32 FN=0 FP=0 TN=21
+  repair               15/23 contradicted claims replaced by the source sentence (contradicted 23 of 32 blocked-label; eligible coverage >= 0.60: 15; not repaired: 8 below coverage + 0 failed re-verify; re-verify rate 1.000)
+  outcomes             published as written 21 · repaired 15 · blocked/held 17 (n=53)
+  without the gate, 32 of 53 claims (60.4%) would be published as-is
+
+by type:
+  citation                           4/4  leak 0.000 (0/4)
+  entity                             4/4  leak 0.000 (0/4)
+  numeric                            13/13  leak 0.000 (0/13)
+  polarity                           3/3  leak 0.000 (0/3)
+  quote                              2/2  leak 0.000 (0/2)
+  support                            5/5  leak 0.000 (0/5)
+  supported_citation                 1/1  false-block 0.000
+  supported_lexical                  8/8  false-block 0.000
+  supported_numeric                  6/6  false-block 0.000
+  supported_paraphrase               5/5  false-block 0.000
+  supported_polarity                 1/1  false-block 0.000
+  temporal                           1/1  leak 0.000 (0/1)
+
+by category:
+  citation_unresolved                2/2
+  entity_mismatch                    4/4
+  fabricated_quote                   2/2
+  low_support                        5/5
+  negation_flip                      3/3
+  no_citation                        2/2
+  numeric_date_mismatch              1/1
+  numeric_mismatch                   11/11
+  numeric_not_in_source              1/1
+  numeric_word_mismatch              1/1
+  supported_exact                    7/7
+  supported_multi_citation           1/1
+  supported_negation_agreement       1/1
+  supported_numbers                  1/1
+  supported_paraphrase               5/5
+  supported_rounded_number           2/2
+  supported_unit_conversion          2/2
+  supported_verbatim                 1/1
+  supported_with_distractor_numbers  1/1
+
+Report written: (core slice report, merged into examples/eval_report_futureagi_cloud.json)
+
+==============================================================================
+
+CiteSeal claim benchmark · n=37 (supported=5, blocked=32)
+decision rule: predicted blocked unless verifier status == supported and Future AGI guard passes
+  accuracy             0.946
+  blocked class        P=1.000  R=0.938  F1=0.968  (support 32)
+  supported class      P=0.714  R=1.000  F1=0.833  (support 5)
+  false block rate     0.000  = FP/(FP+TN): supported claim wrongly blocked
+  leak rate            0.063  = FN/(TP+FN): blocked claim wrongly published
+  confusion: TP=30 FN=2 FP=0 TN=5
+  repair               9/11 contradicted claims replaced by the source sentence (contradicted 11 of 32 blocked-label; eligible coverage >= 0.60: 9; not repaired: 2 below coverage + 0 failed re-verify; re-verify rate 1.000)
+  outcomes             published as written 7 · repaired 9 · blocked/held 21 (n=37)
+  without the gate, 32 of 37 claims (86.5%) would be published as-is
+
+by type:
+  actor                              1/1  leak 0.000 (0/1)
+  attribution                        2/2  leak 0.000 (0/2)
+  causal                             3/4  leak 0.250 (1/4)
+  comparative                        2/2  leak 0.000 (0/2)
+  direction                          4/4  leak 0.000 (0/4)
+  hedge                              0/1  leak 1.000 (1/1)
+  numeric                            2/2  leak 0.000 (0/2)
+  polarity                           2/2  leak 0.000 (0/2)
+  quote                              2/2  leak 0.000 (0/2)
+  relation                           1/1  leak 0.000 (0/1)
+  scope                              5/5  leak 0.000 (0/5)
+  superlative                        5/5  leak 0.000 (0/5)
+  supported_paraphrase               5/5  false-block 0.000
+  temporal                           1/1  leak 0.000 (0/1)
+
+by category:
+  actor_swap                         1/1
+  causal_strength                    0/1
+  comparative_direction              1/1
+  comparative_mismatch               1/1
+  cross_passage_misattribution       1/1
+  direction_word                     1/1
+  fabricated_quote                   2/2
+  hallucinated_cause                 3/3
+  hallucinated_superlative           5/5
+  hedge_removed                      0/1
+  negation_flip                      1/1
+  numeric_direction_swap             2/2
+  numeric_rounding                   1/1
+  relation_swap                      1/1
+  scope_overgeneralization           5/5
+  semantic_inversion                 2/2
+  supported_paraphrase               5/5
+  temporal_shift                     2/2
+  unit_mismatch                      1/1
+
+misclassified:
+  H19 [hedge_removed] label=blocked predicted=supported status=supported codes=[] score=1.0 cov=1.0
+      Battery capacity will reach 2,000 MWh by 2030
+  H20 [causal_strength] label=blocked predicted=supported status=supported codes=[] score=0.9 cov=0.8
+      The new state estimator caused the improvement
+
+Report written: (hard slice report, merged into examples/eval_report_futureagi_cloud.json)
+
+==============================================================================
+
+CiteSeal claim benchmark · n=22 (supported=8, blocked=14)
+decision rule: predicted blocked unless verifier status == supported and Future AGI guard passes
+  accuracy             1.000
+  blocked class        P=1.000  R=1.000  F1=1.000  (support 14)
+  supported class      P=1.000  R=1.000  F1=1.000  (support 8)
+  false block rate     0.000  = FP/(FP+TN): supported claim wrongly blocked
+  leak rate            0.000  = FN/(TP+FN): blocked claim wrongly published
+  confusion: TP=14 FN=0 FP=0 TN=8
+  repair               4/7 contradicted claims replaced by the source sentence (contradicted 7 of 14 blocked-label; eligible coverage >= 0.60: 4; not repaired: 3 below coverage + 0 failed re-verify; re-verify rate 1.000)
+  outcomes             published as written 8 · repaired 4 · blocked/held 10 (n=22)
+  without the gate, 14 of 22 claims (63.6%) would be published as-is
+
+by type:
+  citation_no_citation               1/1  leak 0.000 (0/1)
+  citation_unresolved                1/1  leak 0.000 (0/1)
+  direction                          1/1  leak 0.000 (0/1)
+  entity                             2/2  leak 0.000 (0/2)
+  numeric                            2/2  leak 0.000 (0/2)
+  polarity                           2/2  leak 0.000 (0/2)
+  quote                              2/2  leak 0.000 (0/2)
+  semantic_antonym                   2/2  leak 0.000 (0/2)
+  support                            1/1  leak 0.000 (0/1)
+  supported_lexical                  7/7  false-block 0.000
+  supported_paraphrase               1/1  false-block 0.000
+
+by category:
+  external_citation_no_citation      1/1
+  external_citation_unresolved       1/1
+  external_direction                 1/1
+  external_entity                    2/2
+  external_numeric                   2/2
+  external_polarity                  2/2
+  external_quote                     2/2
+  external_semantic_antonym          2/2
+  external_support                   1/1
+  external_supported_lexical         7/7
+  external_supported_paraphrase      1/1
+
+Report written: (external slice report, merged into examples/eval_report_futureagi_cloud.json)

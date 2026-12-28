@@ -36,7 +36,7 @@ public key**.
   5-question demo (26 claims: 18 published, 2 repaired, 6 blocked) produces 5 receipts that
   re-verify `VALID`; benchmarks run on 53 core + 37 hard + 22 external claims; the rule ablation
   reproduces original six 0/6 -> 4/6 -> 6/6 and hard slice 6/32 -> 12/32 -> 24/32. The repository
-  has 90 files (~1.0 MB).
+  has 114 files (~2.1 MB).
 - **Future AGI `ai-evaluation` 1.1.0 local engine (no key, no network):** the guard runs
   `fi.evals.evaluate("faithfulness", output=claim, context=passage)` (the participant guide's
   call). The optional transformer model was **not** installed, so the package ran its
@@ -45,20 +45,33 @@ public key**.
   held **4 of the 21 supported core claims (false-block 4/21 = 0.190)**; combined core accuracy is
   49/53 = 0.925. Evidence: `examples/eval_report_futureagi_local.json`,
   `examples/futureagi_local/`, `examples/ablation_report.json`.
+- **Future AGI Cloud hosted Turing guard (live, 2026-12-28):** after the early-access waitlist
+  cleared (the account had been waitlisted earlier that day), the guard ran against Future AGI
+  Cloud with a free Developer plan key (no card): engine `futureagi.turing_flash.groundedness`
+  (model `turing_flash`, Cloud eval template `groundedness`, threshold 0.60), 106 benchmark
+  claims guard-scored, **0 fallbacks**. On the same 53 core + 37 hard + 22 external claims:
+  core 32/0/0/21 (accuracy 1.000), hard 30/2/0/5 (accuracy 0.946), external 14/0/0/8 (accuracy
+  1.000). The hosted guard caught **8 of the 10 residual leaks** (6 of 8 hard: H09, H16, H17,
+  H18, H27, H31; both external: ED05, ED11) with **0 false blocks**, where the `ai-evaluation`
+  local engine caught 0 of 10 and held 4 supported core claims. The two remaining hard leaks
+  (H19 hedge removal, H20 causal strengthening) still pass the guard. Evidence:
+  `examples/eval_report_futureagi_cloud.json`, `examples/futureagi_cloud/` (5 demo receipts + 1
+  ask receipt, 6 traces, transcript), `examples/bench_futureagi_cloud_stdout.txt`.
 - **Future AGI `traceAI` (`fi-instrumentation-otel` 1.5.2):** OTLP/HTTP export to a local
   collector: **5 requests, 85 spans** for the 5 demo questions (resource `project_name=citeseal`,
-  `project_type=observe`; `examples/futureagi_local/traceai-otlp-spans.jsonl`).
+  `project_type=observe`; `examples/futureagi_local/traceai-otlp-spans.jsonl`), and live export
+  to Future AGI Cloud Observe project `citeseal` (`https://api.futureagi.com`): **6 traces**
+  (ask Q1 + 5 demo questions, 19 / 19 / 19 / 17 / 14 / 16 spans), all status OK
+  (`examples/futureagi_cloud/traces/`, `docs/screenshots/01-observe-trace.png`).
 
 ### What remains unverified
 
-- **Hosted Turing** (`model="turing_flash"`): implemented and unit-tested with injected fakes,
-  **not run** against Future AGI Cloud (account waitlisted) or a self-hosted Enterprise licence.
-  No offline or local-engine number is a hosted Turing result.
-- **OpenAI `--live` generation** and the **Future AGI Observe UI screenshots** on a self-hosted
-  Docker stack: not executed / not captured.
-- **Semantic agreement of a model judge:** the local word-overlap fallback added no leak detection
-  (0/10) and cost 4/21 supported core claims; a hosted LLM judge's agreement and threshold are
-  unmeasured.
+- **OpenAI `--live` candidate generation:** not executed (no OpenAI key). The guard and trace
+  were live against Future AGI Cloud; candidate sentences came from the replay set
+  (`generator.source: replay`).
+- **Other hosted judges and evals:** the Cloud `groundedness` guard scores are binary (0.0 / 1.0);
+  H19 (hedge removal) and H20 (causal strengthening) still pass it, and other Cloud templates or
+  an LLM-as-judge with another provider key were not measured.
 - **Evaluation independence:** all three label sets and the corpus were written by the single
   author as regression seeds (the external slice is a public-domain 1776 Declaration with
   author-written labels); this is not an independent blind benchmark.
@@ -93,7 +106,9 @@ reader, and a receipt that records what happened.
   installed, the default is the participant guide's call
   `evaluate("faithfulness", output=claim, context=passage)` on the local engine that ships inside
   `ai-evaluation` (no key, no network). Setting `CITESEAL_FA_MODEL=turing_flash` with
-  `FI_API_KEY` and `FI_SECRET_KEY` sends the same call to Future AGI's hosted Turing engine.
+  `FI_API_KEY` and `FI_SECRET_KEY` sends the same call to Future AGI's hosted Turing engine
+  (on Future AGI Cloud set `CITESEAL_FA_EVAL=groundedness`: the Cloud eval registry has no
+  `faithfulness` template).
 - **Future AGI `traceAI`** (`fi-instrumentation-otel`): OpenTelemetry spans for every step,
   exported over OTLP/HTTP to the collector in `FI_TRACES_URL` (for example a self-hosted Future AGI
   at `http://localhost:4318`). Without a configured collector the trace stays in local JSON Lines.
@@ -203,15 +218,18 @@ decomposition, verification, the guard, repair, the ledger and the trace are com
 run. `--live` replaces the replay candidate with an OpenAI chat completion over the retrieved
 passages (see `docs/futureagi-integration.md` and `docs/live-evidence-runbook.md`).
 
-**What is executed and what is not.** The Future AGI `ai-evaluation` local engine guard and the
-`traceAI` OTLP export are executed for real (`examples/futureagi_local/`: 5 demo receipts, 5 traces,
-85 spans received from `fi-instrumentation-otel`; `examples/eval_report_futureagi_local.json`).
-The hosted Turing engine (`model="turing_flash"`) and the `--live` OpenAI generator are covered by
-tests that inject fake Future AGI modules but have **not** been called against the real hosted
-services (no credentials here: the Future AGI Cloud account is waitlisted, and a self-hosted
-Future AGI install serves Turing models only with an Enterprise licence). Offline runs are
-labelled `offline.deterministic` / `local.jsonl` and never claim a Future AGI call was made; a
-failed Future AGI call falls back to the offline scorer and records `fallback_from`.
+**What is executed and what is not.** Everything Future AGI has executed here is labelled in
+`examples/`. Offline (`offline.deterministic` / `local.jsonl`): `examples/demo/`,
+`examples/eval_report.json`. Future AGI `ai-evaluation` 1.1.0 local engine + traceAI to a local
+collector: `examples/futureagi_local/` (5 demo receipts, 5 traces, 85 spans received from
+`fi-instrumentation-otel`) and `examples/eval_report_futureagi_local.json`. Future AGI Cloud
+live run (hosted Turing guard `futureagi.turing_flash.groundedness` + traceAI to
+`https://api.futureagi.com`, 2026-12-28): `examples/futureagi_cloud/` (6 receipts, 6 traces,
+transcript), `examples/eval_report_futureagi_cloud.json`, and the six captures in
+`docs/screenshots/`. Not executed: `citeseal ask --live` (the OpenAI generator needs an OpenAI
+key). A failed Future AGI call falls back to the offline scorer and records `fallback_from`.
+The local engine ran a word-overlap fallback (a lexical heuristic, not a semantic judge); the
+hosted Cloud guard is a real hosted judge (scores 0.0 / 1.0).
 
 ### Running against your own documents
 
@@ -324,8 +342,8 @@ evidence scorer, not an independent model). The guard alone is much weaker: it l
 (0.063), 22/32 hard (0.688) and 5/14 external (0.357) blocked claims. Raising the offline guard
 threshold has no effect between 0.50 and 0.80 and then adds false blocks (at 0.90: 0.095 core,
 0.600 hard, 0.125 external). The independent semantic contribution has to come from a model the
-verifier does not share; the Future AGI guard's own measurement is below, and the hosted Turing
-model's agreement and threshold trade-off are **not yet measured** (see `docs/eval-report.md` §7).
+verifier does not share; the Future AGI guard's own measurements are below (local engine) and in
+`docs/eval-report.md` §7.5 (hosted Turing).
 
 ### Future AGI guard: ai-evaluation 1.1.0 local engine (executed 2026-12-28)
 
@@ -355,6 +373,42 @@ the guard add?": at this operating point the deterministic verifier does the wor
 claims go to the human review queue (`citeseal review`), and a semantic judge (hosted Turing, or
 an LLM-as-judge with your own provider key on a self-hosted install) is the next thing to
 measure. The 4 held claims are the conservative cost of the second layer, not hidden.
+
+### Future AGI guard: Cloud hosted Turing (executed 2026-12-28)
+
+After the Future AGI Cloud early-access waitlist cleared on 2026-12-28, the same guard ran on
+Future AGI's hosted Turing model with a free Developer plan key (no card):
+`fi.evals.evaluate("groundedness", output=claim, context=cited_passages, model="turing_flash",
+fi_api_key=..., fi_secret_key=..., fi_base_url="https://api.futureagi.com")`. The Cloud eval
+registry (178 templates for this account) has no `faithfulness` template (a hosted call returns
+`400 eval_not_found`), so the Cloud run sets `CITESEAL_FA_EVAL=groundedness`, the Cloud template
+that scores a claim against its cited context. Engine label in every receipt and result:
+`futureagi.turing_flash.groundedness`; 106 claims guard-scored (49 core, 37 hard, 20 external),
+**0 `fallback_from`**. Full report: `examples/eval_report_futureagi_cloud.json`; receipts, traces
+and transcript: `examples/futureagi_cloud/`.
+
+| Set | n (blocked / supported) | TP | FN (leak) | FP (false block) | TN | Accuracy | Leak / false-block | Outcomes |
+|---|---|---:|---:|---:|---:|---:|---|---|
+| Core labelled claims | 53 (32 / 21) | 32 | 0 | 0 | 21 | 1.000 | 0.000 / 0.000 | 21 published + 15 repaired + 17 blocked/held = 53 |
+| Hard adversarial slice | 37 (32 / 5) | 30 | 2 | 0 | 5 | 0.946 | 0.063 / 0.000 | 7 + 9 + 21 = 37 |
+| External document (1776 Declaration) | 22 (14 / 8) | 14 | 0 | 0 | 8 | 1.000 | 0.000 / 0.000 | 8 + 4 + 10 = 22 |
+
+- **Leaks:** the hosted guard caught **6 of the 8 hard leaks** (H09, H16, H17, H18, H27, H31) and
+  **both external leaks** (ED05, ED11): 8 of 10, against 0 of 10 for the local engine. Remaining
+  leaks: **H19** (hedge removal) and **H20** (causal strengthening), both scored 1.0.
+- **False blocks: 0.** All 21 + 5 + 8 supported claims passed the guard, including S05, S06, S07
+  and S20 that the local engine held.
+- **Guard alone** (no verifier): core leak 0.000 (0/28) / false-block 0.000 (0/21); hard 0.125
+  (4/32: H12, H14, H19, H20) / 0.000 (0/5); external 0.083 (1/12: ED09) / 0.000 (0/8). The
+  verifier still blocks H12, H14 and ED09, so they do not leak in the combined pipeline.
+- **Score scale:** hosted `groundedness` returned 0.0 or 1.0 only (core 28 / 21, hard 28 / 9,
+  external 11 / 9): a Pass/Fail verdict mapped to 1.0 / 0.0, so 0.60 cuts with no intermediate
+  operating point.
+- **Live artefacts:** the 5 demo receipts (`mode: futureagi`, `guard_engine:
+  futureagi.turing_flash.groundedness`, `fallback_from: null`) give the same totals as offline
+  (26 claims: 18 published · 2 repaired · 6 blocked) and re-verify `VALID`; traceAI exported 6
+  traces to Cloud Observe project `citeseal`, and the `groundedness` Usage log lists the hosted
+  evaluation runs. Captures: `docs/screenshots/01-observe-trace.png` ... `06-live-vs-offline-comparison.png`.
 
 ### Before / after: what each rule family added (reproducible ablation)
 
@@ -389,8 +443,9 @@ H31 synthesised superlative ("costliest" is outside the superlative word list). 
 ED05 ("in times of war" vs "in times of peace"), ED11 ("supporting" vs "opposing"). These are the
 class of error a semantic faithfulness judge (a hosted LLM judge) and human review are meant to
 catch. The Future AGI `ai-evaluation` local engine that ran here did **not** catch any of them
-(0 of 8 hard, 0 of 2 external); a hosted semantic judge has not been measured yet and is the next
-step in `docs/live-evidence-runbook.md`.
+(0 of 8 hard, 0 of 2 external). The Future AGI Cloud hosted Turing guard caught **6 of the 8**
+hard leaks (H09, H16, H17, H18, H27, H31) and **both** external leaks; H19 and H20 still pass
+it (`docs/eval-report.md` §7.5).
 
 Without the gate, 32 of 53 core claims (60.4%), 32 of 37 hard claims (86.5%) and 14 of 22 external
 claims (63.6%) would be published as-is. See `docs/eval-report.md` for the full tables, threshold
@@ -403,14 +458,15 @@ once, each detected from what is installed and configured:
 
 | Guide requirement | CiteSeal implementation | What was executed here | What is pending |
 |---|---|---|---|
-| **Evaluate** | `FutureAGIBridge.evaluate_faithfulness` -> `fi.evals.evaluate("faithfulness", output=claim, context=passage)` | **Future AGI `ai-evaluation` 1.1.0 local engine** (no key, no network): `examples/eval_report_futureagi_local.json`, `examples/futureagi_local/Q*-receipt.json` (`engine: futureagi.local.faithfulness`) | hosted Turing (`model="turing_flash"`): implemented, covered by injected-fake tests; needs Future AGI Cloud (waitlist) or a self-hosted Enterprise licence |
-| **Guard** | `CiteSealPipeline.ask`: published only if verifier `supported` **and** guard `passed` | offline decision + Future AGI local-engine decision both executed; the measured difference is the 4 held core claims above | hosted Turing score in the decision (same code path) |
-| **Observe** | `TraceSession` -> `fi_instrumentation.register(project_name="citeseal", project_type=ProjectType.OBSERVE)`, one span per step | **Future AGI `traceAI` (`fi-instrumentation-otel` 1.5.2) OTLP/HTTP export executed** to a local collector: 5 requests, 85 spans for the 5 demo questions, resource `project_name=citeseal`, `project_type=observe` (`examples/futureagi_local/traceai-otlp-spans.jsonl`, `examples/futureagi_local/traces/`) | the Future AGI Observe UI screenshots (self-hosted Docker stack, `docs/live-evidence-runbook.md` §3) |
+| **Evaluate** | `FutureAGIBridge.evaluate_faithfulness` -> `fi.evals.evaluate` | **Future AGI Cloud hosted Turing guard** (`model="turing_flash"`, Cloud template `groundedness`; `engine: futureagi.turing_flash.groundedness`; `examples/eval_report_futureagi_cloud.json`, `examples/futureagi_cloud/Q*-receipt.json`) and **Future AGI `ai-evaluation` 1.1.0 local engine** (`engine: futureagi.local.faithfulness`; `examples/eval_report_futureagi_local.json`, `examples/futureagi_local/`) | another judge model (LLM-as-judge with a provider key) |
+| **Guard** | `CiteSealPipeline.ask`: published only if verifier `supported` **and** guard `passed` | offline decision, Future AGI local-engine decision and Future AGI Cloud hosted Turing decision (hosted: 8/10 residual leaks caught, 0 false blocks) | another judge model |
+| **Observe** | `TraceSession` -> `fi_instrumentation.register(project_name="citeseal", project_type=ProjectType.OBSERVE)`, one span per step | **Future AGI Cloud Observe project `citeseal`**: 6 traces (ask + 5 demo, 19 + 85 spans, all OK; `examples/futureagi_cloud/traces/`, `docs/screenshots/01`, `01b`, `02`, `03`); **local collector**: 5 requests, 85 spans (`examples/futureagi_local/traceai-otlp-spans.jsonl`) | none |
 
 Guard engine labels written into receipts: `offline.deterministic` (package absent or
 `CITESEAL_GUARD=offline`), `futureagi.local.faithfulness` (local engine), or
 `futureagi.<model>.<eval>` (hosted Turing, when `CITESEAL_FA_MODEL=turing_flash` and
-`FI_API_KEY` + `FI_SECRET_KEY` are set). Trace exporter labels: `local.jsonl` or
+`FI_API_KEY` + `FI_SECRET_KEY` are set; `futureagi.turing_flash.groundedness` on Future AGI
+Cloud, where `CITESEAL_FA_EVAL=groundedness`). Trace exporter labels: `local.jsonl` or
 `futureagi.traceai`.
 
 ### Local engine (works now, no account)
@@ -421,6 +477,26 @@ python3 -m citeseal doctor                          # mode: futureagi; guard_eng
 python3 -m citeseal ask --qid Q1 --out receipts/Q1-futureagi.json --trace-dir traces
 python3 -m citeseal bench --hard --external --json examples/eval_report_futureagi_local.json
 ```
+
+### Future AGI Cloud (hosted Turing + Cloud Observe, executed 2026-12-28)
+
+```bash
+# FI_API_KEY and FI_SECRET_KEY from app.futureagi.com -> Keys (read from the vault, never committed)
+export CITESEAL_FA_MODEL=turing_flash CITESEAL_FA_EVAL=groundedness
+python3 -m citeseal doctor                          # mode: futureagi; guard_engine: futureagi.turing_flash.groundedness; trace_exporter: futureagi.traceai
+python3 -m citeseal ask --qid Q1 --out examples/futureagi_cloud/ask-Q1-receipt.json --trace-dir examples/futureagi_cloud/traces
+python3 -m citeseal demo --out-dir examples/futureagi_cloud --timestamp 2026-12-28T07:10:00Z
+# bench: run core (53), hard (37) and external (22) as three slices and merge into one report
+python3 -m citeseal bench --json /tmp/core.json
+python3 -m citeseal bench --bench data/bench/claim_bench_hard.jsonl --json /tmp/hard.json
+python3 -m citeseal bench --bench data/external/claims.jsonl --corpus data/external/corpus --json /tmp/external.json
+```
+
+With `FI_BASE_URL` left at its default `https://api.futureagi.com` and Cloud keys set, `doctor`
+reports `trace_exporter: futureagi.traceai`, `trace_endpoint: https://api.futureagi.com` and
+`hosted_turing_ready: True`; every span goes to Cloud Observe project `citeseal`
+(`/tracer/v1/traces`). Set `CITESEAL_FA_EVAL=groundedness` on Cloud: the Cloud eval registry has
+no `faithfulness` template (that name is the local-engine metric).
 
 ### Self-hosted Future AGI (free Docker stack) for the Observe UI and the OTLP collector
 
@@ -452,26 +528,30 @@ claim with cited evidence is scored by the Future AGI guard (`config.guard_backe
 `config.guard_engine`; per-claim `guard_engine`, `guard_score`, `guard_passed`,
 `guard_fallback_from` in `results[]`).
 
-**Evidence:** `examples/futureagi_local/` (demo transcript, 5 receipts, 5 traces, decoded OTLP
+**Evidence:** `examples/futureagi_cloud/` (live Cloud demo receipts, traces, transcript, README),
+`examples/eval_report_futureagi_cloud.json`, `examples/bench_futureagi_cloud_stdout.txt`,
+`examples/futureagi_local/` (local-engine demo transcript, 5 receipts, 5 traces, decoded OTLP
 spans, capture log), `examples/eval_report_futureagi_local.json`,
-`examples/ablation_report.json`; status in `examples/live_evidence_manifest.json`
-(`status: partial`); screenshots still to capture: `docs/screenshots/01-observe-trace.png` ...
-`06-live-vs-offline-comparison.png` (`docs/live-evidence-runbook.md` §0, §3).
+examples/ablation_report.json`; status in `examples/live_evidence_manifest.json`
+(`status: captured`); screenshots in `docs/screenshots/01-observe-trace.png` ...
+`06-live-vs-offline-comparison.png` (`docs/live-evidence-runbook.md` §3).
 
 **Bonus checklist -> what to show:**
 
-1. *A trace of one full run, step by step*: offline `examples/demo/traces/Q1-trace.jsonl` (19
-   spans); Future AGI traceAI `examples/futureagi_local/traces/Q1-trace.jsonl` and the decoded OTLP
-   payload `examples/futureagi_local/traceai-otlp-spans.jsonl` (85 spans across the 5 demo
-   questions, project `citeseal`, type `observe`); self-hosted Observe UI after the Docker step.
-2. *Evals on a small test set, with the scores*: `examples/eval_report.json` (offline guard) and
-   `examples/eval_report_futureagi_local.json` (Future AGI `ai-evaluation` local engine), plus the
-   per-claim `guard` block in every receipt.
+1. *A trace of one full run, step by step*: Future AGI Cloud Observe -> project `citeseal` ->
+   `citeseal.ask` trace (`docs/screenshots/01-observe-trace.png`, 19 spans; span attributes in
+   `02` and `03`); local copies `examples/futureagi_cloud/traces/ask-Q1-trace.jsonl` and
+   `Q1-trace.jsonl`; offline `examples/demo/traces/Q1-trace.jsonl` (19 spans); local-collector
+   OTLP payload `examples/futureagi_local/traceai-otlp-spans.jsonl` (85 spans).
+2. *Evals on a small test set, with the scores*: `examples/eval_report_futureagi_cloud.json`
+   (hosted Turing, platform rows in `docs/screenshots/04-platform-eval-table.png`),
+   `examples/eval_report_futureagi_local.json` (local engine) and `examples/eval_report.json`
+   (offline), plus the per-claim `guard` block in every receipt.
 3. *One thing you fixed because a trace or eval showed it was wrong*: `python3 -m citeseal bench
    --ablation --hard --external` -> the original six adversarial claims went 0/6 -> 4/6 -> 6/6 as
    the direction, attribution, polarity and change-word rules, then cause, superlative, scope and
    comparison rules, were added (`docs/eval-report.md` §5); the expanded 37-claim slice went 6/32 ->
-   12/32 -> 24/32.
+   12/32 -> 24/32, and the hosted Turing guard then caught 6 of the 8 remaining hard leaks.
 
 ## How CiteSeal avoids hallucinating (submission paragraph)
 
@@ -527,22 +607,21 @@ signature); uncertainty is held back rather than guessed.
   receipt.json`) out of band or share the seal key for third-party attestation. The bundled demo
   key `demo-seal-key-not-secret` is an example only; the CLI warns when it is used and it must
   never be used to seal a real receipt. See `docs/trust-model.md`.
-- Live mode (Future AGI hosted Turing eval, OpenAI generation, traceAI export to a remote
-  collector) needs credentials and has not been executed in this environment: the Future AGI Cloud
-  account is waitlisted and a self-hosted Future AGI stack serves Turing models only with an
-  Enterprise licence. What was executed for real is the Future AGI `ai-evaluation` 1.1.0 local
-  engine guard and the traceAI OTLP export to a local collector (`examples/futureagi_local/`); the
-  local engine ran a word-overlap fallback (a lexical heuristic, not a semantic judge), so it
-  holds 4 of 21 supported core claims (false-block 4/21 = 0.190) and catches none of the 8 hard
-  or 2 external residual leaks (0/10, measured in the Results section above). Hosted Turing calls
-  are covered by tests that inject fake Future AGI modules, and by `citeseal doctor`.
+- Live mode: Future AGI Cloud hosted Turing guard and traceAI export to Cloud Observe are
+executed and measured (`examples/futureagi_cloud/`, `examples/eval_report_futureagi_cloud.json`,
+`docs/eval-report.md` §7.5). What was **not** executed is `citeseal ask --live` (the OpenAI
+generator needs an OpenAI key) and any other judge model. The `ai-evaluation` local engine ran a
+word-overlap fallback (a lexical heuristic, not a semantic judge): holds 4 of 21 supported core
+claims (false-block 4/21 = 0.190) and catches none of the 8 hard or 2 external residual leaks
+(0/10, measured in the Results section above). The hosted Turing guard caught 8 of 10 residual
+leaks with 0 false blocks; H19 and H20 remain, and its scores are binary (0.0 / 1.0).
 - Evaluation independence: labels were written by one author. The follow-up plan is two
   independent blind labellers per claim with published disagreements, a holdout set not used
   while writing rules, and separate reporting of retrieval and source-coverage failure paths
   (missed top-k, wrong citation, multi-hop, conflicting passages, table and footnote anchors);
   see `docs/limitations.md` and `docs/eval-report.md` §9.
 
-## Repository layout (90 files, ~1.0 MB)
+## Repository layout (114 files, ~2.1 MB)
 
 ```
 citeseal/            pipeline, verifier (16 rule codes), guard, Future AGI adapter, ledger, tracer,
@@ -553,10 +632,14 @@ data/external/       public-domain Declaration of Independence (12 passages) + c
 data/demo_questions.json   5 replay candidates (labelled source: replay)
 examples/            demo transcript, receipts, traces, eval report, ablation report, tampered receipt,
                      Q1-report.html, review_Q2.txt, sealed_Q1-receipt.json, live_evidence_manifest.json
-examples/futureagi_local/  Future AGI ai-evaluation local-engine demo (5 receipts, 5 traces) and the
+examples/futureagi_cloud/   Future AGI Cloud live run (hosted Turing guard): 5 demo receipts + 1 ask
+                     receipt, 6 traces (85 + 19 spans), demo transcript
+examples/futureagi_local/   Future AGI ai-evaluation local-engine demo (5 receipts, 5 traces) and the
                      85 decoded traceAI OTLP spans from a local collector
 docs/                architecture, submission summary, Future AGI integration, live-evidence runbook,
                      eval report, user guide, trust model, guard paragraph, video script, limits
+docs/screenshots/    Future AGI Cloud UI captures (Observe trace, span attributes, eval logs) and the
+                     terminal receipt / side-by-side comparison renders
 tests/               131 unittest test methods
 requirements.txt     (empty: standard library only)
 requirements-live.txt  ai-evaluation==1.1.0, fi-instrumentation-otel>=1.5.0, traceai-openai, openai

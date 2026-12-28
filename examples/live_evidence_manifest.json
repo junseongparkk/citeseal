@@ -1,6 +1,6 @@
 {
-  "status": "partial",
-  "note": "Executed 2026-12-28: the Future AGI ai-evaluation 1.1.0 local-engine guard (fi.evals.evaluate('faithfulness', output=claim, context=cited_passages), no key, no network) and the traceAI (fi-instrumentation-otel 1.5.2) OTLP/HTTP export to a local collector (5 requests, 85 spans, project citeseal, type observe). Pending: a hosted Turing run (Future AGI Cloud account is waitlisted; a self-hosted Future AGI stack serves Turing models only with an Enterprise licence) and the six Observe/eval UI screenshots on a self-hosted Docker stack (docs/live-evidence-runbook.md). Offline artifacts stay labelled offline.deterministic / local.jsonl.",
+  "status": "captured",
+  "note": "Executed 2026-12-28 in two stages. (1) ai-evaluation 1.1.0 local-engine guard (fi.evals.evaluate('faithfulness', output=claim, context=cited_passages), no key, no network) and traceAI (fi-instrumentation-otel 1.5.2) OTLP/HTTP export to a local collector (5 requests, 85 spans). (2) Future AGI Cloud live run with a free Developer plan key: hosted Turing guard (model turing_flash, Cloud template groundedness) and traceAI export to https://api.futureagi.com (project citeseal, type observe): 5 demo receipts + 1 ask receipt, 6 Cloud traces (85 + 19 spans), 112-claim benchmark (106 claims guard-scored, 0 fallbacks). The six UI/terminal screenshots are captured (docs/screenshots/). Offline artifacts stay labelled offline.deterministic / local.jsonl.",
   "captured_at": "2026-12-28",
   "futureagi_project": "citeseal",
   "qid": "Q1",
@@ -46,25 +46,89 @@
   },
   "ablation_report": "examples/ablation_report.json",
   "hosted_turing": {
-    "measured": false,
-    "guard_engine": "futureagi.turing_flash.faithfulness",
-    "needs": "Future AGI Cloud key (account waitlisted) or a self-hosted Future AGI Enterprise licence; set CITESEAL_FA_MODEL=turing_flash with FI_API_KEY and FI_SECRET_KEY"
+    "measured": true,
+    "provider": "Future AGI Cloud (https://api.futureagi.com), free Developer plan, no card",
+    "model": "turing_flash",
+    "eval_template": "groundedness",
+    "guard_engine": "futureagi.turing_flash.groundedness",
+    "threshold": 0.6,
+    "call": "fi.evals.evaluate('groundedness', output=claim, context=cited_passages, model='turing_flash', fi_api_key=..., fi_secret_key=..., fi_base_url='https://api.futureagi.com')",
+    "note_on_eval_name": "The Cloud eval registry (/sdk/api/v1/get-evals/, 178 templates) has no 'faithfulness' template (400 eval_not_found); 'groundedness' takes output+context and is the Cloud template for scoring a claim against its cited context.",
+    "directory": "examples/futureagi_cloud/",
+    "demo_transcript": "examples/futureagi_cloud/demo_transcript.txt",
+    "receipts": [
+      "examples/futureagi_cloud/Q1-receipt.json",
+      "examples/futureagi_cloud/Q2-receipt.json",
+      "examples/futureagi_cloud/Q3-receipt.json",
+      "examples/futureagi_cloud/Q4-receipt.json",
+      "examples/futureagi_cloud/Q5-receipt.json"
+    ],
+    "trace_files": [
+      "examples/futureagi_cloud/traces/Q1-trace.jsonl",
+      "examples/futureagi_cloud/traces/Q2-trace.jsonl",
+      "examples/futureagi_cloud/traces/Q3-trace.jsonl",
+      "examples/futureagi_cloud/traces/Q4-trace.jsonl",
+      "examples/futureagi_cloud/traces/Q5-trace.jsonl"
+    ],
+    "ask_receipt": "examples/futureagi_cloud/ask-Q1-receipt.json",
+    "ask_trace": "examples/futureagi_cloud/traces/ask-Q1-trace.jsonl",
+    "demo_spans": 85,
+    "ask_spans": 19,
+    "demo_guard_eval_spans": 26,
+    "bench_report": "examples/eval_report_futureagi_cloud.json",
+    "bench_stdout": "examples/bench_futureagi_cloud_stdout.txt",
+    "bench_summary": {
+      "core": {"tp": 32, "fn": 0, "fp": 0, "tn": 21, "accuracy": 1.0, "leak_rate": 0.0, "false_block_rate": 0.0},
+      "hard": {"tp": 30, "fn": 2, "fp": 0, "tn": 5, "accuracy": 0.946, "leak_rate": 0.063, "false_block_rate": 0.0},
+      "external": {"tp": 14, "fn": 0, "fp": 0, "tn": 8, "accuracy": 1.0, "leak_rate": 0.0, "false_block_rate": 0.0},
+      "guard_scored_claims": 106,
+      "guard_fallback_count": 0,
+      "leaks_caught": {"hard": 6, "external": 2},
+      "leaks_caught_ids": ["H09", "H16", "H17", "H18", "H27", "H31", "ED05", "ED11"],
+      "leaks_missed_ids": ["H19", "H20"],
+      "guard_only": {
+        "core": {"leak_rate": 0.0, "leak_ids": [], "false_block_rate": 0.0},
+        "hard": {"leak_rate": 0.125, "leak_ids": ["H12", "H14", "H19", "H20"], "false_block_rate": 0.0},
+        "external": {"leak_rate": 0.083, "leak_ids": ["ED09"], "false_block_rate": 0.0}
+      },
+      "score_distribution": {
+        "core": {"0.0": 28, "1.0": 21},
+        "hard": {"0.0": 28, "1.0": 9},
+        "external": {"0.0": 11, "1.0": 9}
+      },
+      "threshold_note": "scores are binary (0.0 / 1.0); no intermediate operating point between 0.01 and 1.00"
+    },
+    "cloud_observe": {
+      "project": "citeseal",
+      "project_type": "observe",
+      "endpoint": "https://api.futureagi.com/tracer/v1/traces",
+      "traces_received": 6,
+      "first_trace_id": "4748666c-7843-4eca-abe4-1b784990efeb",
+      "status": "all 6 traces OK in the Observe UI"
+    },
+    "platform_eval_logs": {
+      "page": "Evals -> groundedness -> Usage -> Evaluation Logs",
+      "runs": 170,
+      "fields": ["Score", "Result", "Input", "Reason", "Source", "Ran at"]
+    },
+    "rounding": "three decimals, round half up from exact counts (hard accuracy 35/37 = 0.946, leak 2/32 = 0.063)"
   },
   "screenshots": {
     "01_observe_trace": "docs/screenshots/01-observe-trace.png",
+    "01b_observe_traces_list": "docs/screenshots/01b-observe-traces-list.png",
     "02_observe_verify_claim": "docs/screenshots/02-observe-verify-claim.png",
     "03_guard_eval_attributes": "docs/screenshots/03-guard-eval-attributes.png",
     "04_platform_eval_table": "docs/screenshots/04-platform-eval-table.png",
     "05_live_receipt_mode": "docs/screenshots/05-live-receipt-mode.png",
     "06_live_vs_offline_comparison": "docs/screenshots/06-live-vs-offline-comparison.png"
   },
-  "screenshots_captured": false,
+  "screenshots_captured": true,
   "means": {
-    "doctor_mode_line": "mode: futureagi · guard_engine: futureagi.local.faithfulness · trace_exporter: local.jsonl (or futureagi.traceai with FI_TRACES_URL)",
+    "doctor_mode_line": "mode: futureagi · guard_engine: futureagi.turing_flash.groundedness · trace_exporter: futureagi.traceai (Cloud); mode: futureagi · guard_engine: futureagi.local.faithfulness · trace_exporter: local.jsonl (local engine)",
     "receipt_mode": "futureagi",
-    "receipt_guard_engine": "futureagi.local.faithfulness",
+    "receipt_guard_engine": "futureagi.turing_flash.groundedness (Cloud) / futureagi.local.faithfulness (local engine)",
     "trace_exporter": "futureagi.traceai",
     "fallback_occurred": false,
-    "hosted_turing_measured": false
+    "hosted_turing_measured": true
   }
 }

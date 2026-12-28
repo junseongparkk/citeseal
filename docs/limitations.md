@@ -37,9 +37,11 @@ Future AGI `ai-evaluation` 1.1.0 local engine was measured (`docs/eval-report.md
 used its word-overlap fallback (a lexical heuristic, not a semantic judge; its optional
 transformer model was not installed), it catches 0 of the 8 hard and 0 of the 2 external leaks
 (0/10), and it holds 4 of the 21 supported core claims (false-block 4/21 = 0.190; numeric
-rounding and unit conversions). A hosted LLM judge's agreement is **not yet measured** (no hosted
-credentials: the Future AGI Cloud account is waitlisted; the free self-hosted Docker stack serves
-Turing models only with an Enterprise licence, see `docs/live-evidence-runbook.md` §0).
+rounding and unit conversions). The Future AGI Cloud hosted Turing guard was measured too
+(`docs/eval-report.md` §7.5): it catches 6 of the 8 hard leaks (H09, H16, H17, H18, H27, H31) and
+both external leaks (ED05, ED11), with 0 false blocks; **H19** (hedge removal) and **H20** (causal
+strengthening) still pass it, and its scores are binary (0.0 / 1.0). A stricter template or an
+LLM-as-judge with another provider key was not measured.
 
 ## Retrieval and source-coverage failure paths (not yet evaluated)
 
@@ -134,10 +136,12 @@ rate only weakly (n = 34; rule of three ≈ 9% upper 95% bound). Known risks:
   comparative lists are English).
 - Live mode (OpenAI generation, Future AGI hosted Turing eval, traceAI export to a remote
   collector) requires credentials and network; failure falls back and is recorded explicitly in
-  the receipt (`fallback_from`). **Hosted live mode has not been executed yet**: the Future AGI
-  Cloud account is waitlisted, and a self-hosted Future AGI stack serves Turing models only with an
-  Enterprise licence. Executed here: the Future AGI `ai-evaluation` 1.1.0 local-engine guard (no
-  key, no network) and the `traceAI` OTLP/HTTP export to a local collector (`examples/futureagi_local/`).
+  the receipt (`fallback_from`). Executed live on Future AGI Cloud (2026-12-28): the hosted Turing
+  guard `futureagi.turing_flash.groundedness` and the `traceAI` OTLP/HTTP export to Cloud Observe
+  project `citeseal` (`examples/futureagi_cloud/`, `examples/eval_report_futureagi_cloud.json`).
+  Also executed: the Future AGI `ai-evaluation` 1.1.0 local-engine guard (no key, no network) and
+  the `traceAI` OTLP/HTTP export to a local collector (`examples/futureagi_local/`). Not executed:
+  `citeseal ask --live` (OpenAI generator, no OpenAI key).
 - The default corpus and labelled benchmarks are fictional and in-repo; they are a regression seed.
   The external slice is a real public-domain document but its labels were written by the same
   author.

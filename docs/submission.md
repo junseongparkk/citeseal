@@ -53,6 +53,7 @@ faithfulness guard for semantic support, and human review for what cannot be con
 | Eval numbers | `examples/eval_report.json`, `docs/eval-report.md` |
 | Future AGI guard (ai-evaluation 1.1.0 local engine) on the same sets | `examples/eval_report_futureagi_local.json`, README "Future AGI guard" |
 | Future AGI traceAI OTLP export + local-engine demo | `examples/futureagi_local/` (`demo_transcript.txt`, `Q*-receipt.json`, `traces/`, `traceai-otlp-spans.jsonl`) |
+| Future AGI Cloud live run (hosted Turing guard + Cloud Observe traces) | `examples/futureagi_cloud/`, `examples/eval_report_futureagi_cloud.json`, `examples/bench_futureagi_cloud_stdout.txt`, `docs/screenshots/01` ... `06` |
 | Before/after rule ablation (0/6 -> 4/6 -> 6/6) | `examples/ablation_report.json`, `python3 -m citeseal bench --ablation --hard --external` |
 | Future AGI wiring | `docs/futureagi-integration.md`, `citeseal/futureagi.py`, `citeseal/tracing.py` |
 | Live evidence commands and pending items | `docs/live-evidence-runbook.md`, `examples/live_evidence_manifest.json` |
@@ -66,6 +67,7 @@ faithfulness guard for semantic support, and human review for what cannot be con
 - [x] Public-ready repository tree with README, MIT licence, CI workflow, `.env.example`, tests (131 unittest test methods)
 - [x] Offline pipeline executed: 5-question demo, 26 claims -> 18 published, 2 repaired, 6 blocked, 5/5 receipts VALID
 - [x] Benchmarks: core 53 (1.000 accuracy, 0 leaks, 0 false blocks), hard slice 37 (24/32 blocked, 0 false blocks), external 22 (12/14 blocked, 0 false blocks)
+- [x] **Future AGI executed on Cloud (2026-12-28):** hosted Turing guard `futureagi.turing_flash.groundedness` on the 53 + 37 + 22 claims (106 guard-scored, 0 fallbacks): core 32/0/0/21 (accuracy 1.000), hard 30/2/0/5 (accuracy 0.946), external 14/0/0/8 (accuracy 1.000); 8 of 10 residual leaks caught (H09, H16, H17, H18, H27, H31, ED05, ED11), 0 false blocks, H19 and H20 remain; 5 demo receipts + 1 ask receipt, 6 Cloud Observe traces (19 + 85 spans), screenshots `docs/screenshots/01` ... `06`
 - [x] **Future AGI executed locally:** `ai-evaluation` 1.1.0 local engine ran its word-overlap fallback (optional transformer model not installed; a lexical heuristic, not a semantic judge): guard results core 32/0/4/17 (accuracy 0.925, false-block 0.190; 4 of 21 supported core claims held), hard 24/8/0/5, external 12/2/0/8, 0 of 10 residual leaks caught, reported plainly; plus `traceAI` OTLP/HTTP export (5 requests, 85 spans, project `citeseal`, type `observe`)
 - [x] **Before/after rule ablation** (`citeseal bench --ablation`): original six hard claims 0/6 -> 4/6 -> 6/6; expanded slice 6/32 -> 12/32 -> 24/32
 - [x] Per-class precision/recall/F1, confusion matrices, positive-class definition, metric definitions, repair breakdown (core: 23 contradicted -> 15 eligible -> 15 repaired; 8 below coverage + 9 unsupported held blocked; exclusive outcomes 21 + 15 + 17 = 53), per-type breakdown
@@ -79,7 +81,7 @@ faithfulness guard for semantic support, and human review for what cannot be con
 
 - [ ] Register on the hackathon page (Spaces account) before the registration deadline
 - [ ] Push the repository to a public GitHub repo and check README renders
-- [ ] Optional bonus capture: start the free self-hosted Future AGI Docker stack (`docs/live-evidence-runbook.md` §0 Option A) to screenshot the Observe UI (`docs/screenshots/01` ... `06`); the guard and traceAI export themselves are already executed (`examples/futureagi_local/`)
+- [x] Bonus capture done on Future AGI Cloud: Observe traces, span attributes, platform eval log table, terminal receipt and comparison (`docs/screenshots/01` ... `06`, `docs/screenshots/README.md`); the self-hosted Docker stack was not needed
 - [ ] Record the 2-3 minute demo video from the script
 - [ ] Submit from the Spaces dashboard with repo link, video link and screenshots before the project deadline
 

@@ -1,26 +1,22 @@
-# Screenshots: Future AGI UI capture pending
+# Screenshots: Future AGI Cloud UI captures (2026-12-28)
 
-No screenshot exists yet. What is already executed and committed as files (not UI captures):
-the Future AGI `ai-evaluation` 1.1.0 local-engine guard (`examples/eval_report_futureagi_local.json`,
-`examples/futureagi_local/Q*-receipt.json`) and the `traceAI` OTLP/HTTP export to a local collector
-(`examples/futureagi_local/traceai-otlp-spans.jsonl`: 85 spans, resource `project_name=citeseal`,
-`project_type=observe`). The six UI screenshots below need a Future AGI backend: the free
-self-hosted Docker stack in `docs/live-evidence-runbook.md` §0 Option A (or Cloud when the waitlist
-clears). Capture them per `docs/live-evidence-runbook.md` §3, then update
-`examples/live_evidence_manifest.json` (`status: captured`).
+Captured in the Future AGI Cloud account (`app.futureagi.com`) after the waitlist cleared on
+2026-12-28, with the hosted Turing guard (`CITESEAL_FA_MODEL=turing_flash`,
+`CITESEAL_FA_EVAL=groundedness`) and the traceAI exporter sending spans to
+`https://api.futureagi.com` (Observe project `citeseal`). No API key or credential value appears
+in any capture (the account key pages were not captured with values).
 
-| File | What must be visible |
+| File | What is visible |
 |---|---|
-| `01-observe-trace.png` | Future AGI -> Observe -> project `citeseal` -> full `citeseal.ask` span tree (19 spans for Q1) |
-| `02-observe-verify-claim.png` | one `citeseal.verify_claim` span's attributes (verdict, codes, score, coverage) |
-| `03-guard-eval-attributes.png` | one `citeseal.guard_eval` span (`citeseal.guard.engine = futureagi.local.faithfulness` on the free self-hosted stack; `futureagi.turing_flash.faithfulness` on Cloud or with an Enterprise licence; score, passed) |
-| `04-platform-eval-table.png` | evaluation rows for project `citeseal` on the Future AGI platform |
-| `05-live-receipt-mode.png` | `doctor` showing `mode: futureagi`, `guard_engine: ...`, `trace_exporter: futureagi.traceai` + receipt excerpt with `fallback_from: null` |
-| `06-live-vs-offline-comparison.png` | Q1 offline vs Future AGI receipt side-by-side table (`docs/live-evidence-runbook.md` §4) |
+| `01-observe-trace.png` | Future AGI -> Observe -> project `citeseal` -> the `citeseal.ask` trace (Q1) with the full span tree: retrieve -> generate -> decompose -> verify_claim x6 -> guard_eval x6 -> repair x2 -> seal (19 spans, 9.6 s) |
+| `01b-observe-traces-list.png` | Observe -> `citeseal` trace list: six `citeseal.ask` traces (one `ask` run + five demo questions), all status OK |
+| `02-observe-verify-claim.png` | one `citeseal.verify_claim` span's attributes: `citeseal.claim_id`, `citeseal.verdict`, `citeseal.codes`, `citeseal.score`, `citeseal.coverage`, `citeseal.recovered` |
+| `03-guard-eval-attributes.png` | one `citeseal.guard_eval` span: `citeseal.guard.engine = futureagi.turing_flash.groundedness`, `citeseal.guard.eval_name = groundedness`, `citeseal.guard.score = 1`, `citeseal.guard.passed = true` |
+| `04-platform-eval-table.png` | Evals -> `groundedness` -> Usage: Runs 170 and the Evaluation Logs table (Score, Result, Input, Reason, Source, Ran at) for the live guard calls |
+| `05-live-receipt-mode.png` | terminal render: `citeseal doctor` output (`mode: futureagi`, `guard_engine: futureagi.turing_flash.groundedness`, `trace_exporter: futureagi.traceai`, `trace_endpoint: https://api.futureagi.com`) and the Q1 receipt excerpt with `guard.engine` and `fallback_from: null` |
+| `06-live-vs-offline-comparison.png` | Q1 side-by-side table: offline receipt vs Future AGI local-engine receipt vs Future AGI Cloud hosted Turing receipt (mode, guard engine, generator source, trace exporter, summary, claim 3, guard score) |
 
-Evidence that already exists: `examples/demo/traces/Q1-trace.jsonl` (19 spans, exporter
-`local.jsonl`), `examples/futureagi_local/traces/Q1-trace.jsonl` (19 spans, exporter
-`futureagi.traceai`), `examples/futureagi_local/traceai-otlp-spans.jsonl`,
-`examples/eval_report.json`, `examples/eval_report_futureagi_local.json`,
-`examples/ablation_report.json`, `examples/demo/Q*-receipt.json`,
-`examples/futureagi_local/Q*-receipt.json`.
+Backing files: `examples/futureagi_cloud/` (5 demo receipts + 1 ask receipt, 6 traces, demo
+transcript), `examples/eval_report_futureagi_cloud.json` (53 core + 37 hard + 22 external
+claims), `examples/bench_futureagi_cloud_stdout.txt`, and the earlier local-engine artifacts in
+`examples/futureagi_local/` and `examples/eval_report_futureagi_local.json`.

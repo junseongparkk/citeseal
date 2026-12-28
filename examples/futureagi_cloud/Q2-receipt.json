@@ -1,0 +1,408 @@
+{
+  "schema": "citeseal.receipt/1",
+  "question": "What is the status and outlook of the battery storage programme?",
+  "q_id": "Q2",
+  "generated_at": "2026-12-28T07:10:00Z",
+  "mode": "futureagi",
+  "corpus_digest": "sha256:6b57ec338967635f5f7ffb4c5ac2d6666805049df34261557ea0ad16bd6da805",
+  "provenance": {
+    "verifier_ruleset": "citeseal.verifier/2",
+    "rule_codes": [
+      "QUOTE_NOT_IN_SOURCE",
+      "NUMERIC_MISMATCH",
+      "NUMERIC_DIRECTION_MISMATCH",
+      "NUMBER_ATTRIBUTION_MISMATCH",
+      "NEGATION_MISMATCH",
+      "DIRECTION_WORD_CONTRADICTED",
+      "WORD_POLARITY_MISMATCH",
+      "NO_CITATION",
+      "CITATION_UNRESOLVED",
+      "ENTITY_NOT_IN_SOURCE",
+      "DIRECTION_WORD_NOT_IN_SOURCE",
+      "UNSUPPORTED_CAUSE",
+      "UNSUPPORTED_SUPERLATIVE",
+      "UNSUPPORTED_SCOPE",
+      "UNSUPPORTED_COMPARISON",
+      "LOW_SUPPORT"
+    ],
+    "min_support": 0.5,
+    "guard_threshold": 0.6,
+    "guard_eval": "groundedness",
+    "guard_engine": "futureagi.turing_flash.groundedness",
+    "generator": {
+      "source": "replay",
+      "model": null
+    },
+    "candidate_sha256": "614373ef6ed5e398ca72476d3286c15e5f084dbec46617ec7afa1211535e2ccc",
+    "top_k": 4,
+    "on_fail": "quote",
+    "recovery_min_coverage": 0.65,
+    "repair_min_coverage": 0.6,
+    "repair_min_question_coverage": 0.2,
+    "documents": {
+      "helios-battery-program-factsheet": {
+        "title": "Helios Grid Authority: Battery Storage Programme Fact Sheet",
+        "passages": 8,
+        "pages": [
+          1,
+          2,
+          3
+        ],
+        "sha256": "sha256:a5837b68e56ad0ebbf19e03e359aac7a2ea0e010334504a14aff61334d43b6d0"
+      },
+      "helios-glossary": {
+        "title": "Helios Grid Authority: Glossary",
+        "passages": 3,
+        "pages": [
+          1
+        ],
+        "sha256": "sha256:c1c24fd08a1d2d96fc5604b9b7dbd2b9bb79f3c9c00ae8a574ce606133bc42c3"
+      },
+      "helios-outage-incident-log-2026": {
+        "title": "Helios Grid Authority: Significant Outage Incident Log, 2026",
+        "passages": 8,
+        "pages": [
+          1,
+          2,
+          3
+        ],
+        "sha256": "sha256:b90310fffd03c24521f0a10f245d24a413828e1196f4a125d01a12c2b85eda5d"
+      },
+      "helios-reliability-review-2026": {
+        "title": "Helios Grid Authority: 2026 Transmission Reliability Review",
+        "passages": 12,
+        "pages": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "sha256": "sha256:59e3321a1af7cdc3d2e5761bc0839a779ff7caaa40c850a8a73fa0b2b2ad612e"
+      },
+      "helios-tariff-and-funding-notes": {
+        "title": "Helios Grid Authority: Tariff and Funding Notes 2026",
+        "passages": 5,
+        "pages": [
+          1,
+          2
+        ],
+        "sha256": "sha256:a7c782c44e42ee73432b2c6dc9b845cf0a3eaeefa88d131b7ee5de831066b885"
+      }
+    },
+    "input_sha256": "3ed2528af19f8cd86b56b83d6a260af9e68819604c2d20a420b051884ecc7a72",
+    "output_sha256": "9ae698a8c25bf84c1f41e9c7f42f51073ae6e662f7b36d9f5542e8ed46db0a19",
+    "corpus_digest": "sha256:6b57ec338967635f5f7ffb4c5ac2d6666805049df34261557ea0ad16bd6da805"
+  },
+  "summary": {
+    "claims_total": 6,
+    "published": 4,
+    "repaired": 0,
+    "blocked": 2
+  },
+  "answer": [
+    {
+      "claim_id": "c1",
+      "index": 1,
+      "action": "published",
+      "text": "As of November 2026, six battery sites were in commercial operation with a combined capacity of 1,200 MWh.",
+      "status": "supported",
+      "codes": [],
+      "findings": [],
+      "score": 1.0,
+      "coverage": 1.0,
+      "recovered": false,
+      "guard": {
+        "engine": "futureagi.turing_flash.groundedness",
+        "eval_name": "groundedness",
+        "score": 1.0,
+        "passed": true,
+        "reason": "The output is strictly grounded in the provided context, as it accurately reports the number of battery sites and their combined capacity. While the output omits the maximum discharge power mentioned in the context, it does not introduce any unsupported claims or external knowledge. The information ",
+        "threshold": 0.6,
+        "latency_ms": 1337.8513599998314,
+        "fallback_from": null
+      },
+      "citations": [
+        {
+          "passage_id": "helios-battery-program-factsheet#p1#c2",
+          "doc_id": "helios-battery-program-factsheet",
+          "title": "Helios Grid Authority: Battery Storage Programme Fact Sheet",
+          "page": 1,
+          "paragraph": 2,
+          "quote": "As of November 2026, six battery sites were in commercial operation with a combined capacity of 1,200 MWh and a maximum discharge power of 300 MW.",
+          "quote_sha256": "4eddd7eadd7c60c585dda44dc971dfd9d97b3dea60a0c63657f0166a914a00cf"
+        }
+      ]
+    },
+    {
+      "claim_id": "c2",
+      "index": 2,
+      "action": "published",
+      "text": "The largest site, Kestrel Point, has a storage capacity of 400 MWh and can discharge at 100 MW for four hours.",
+      "status": "supported",
+      "codes": [],
+      "findings": [],
+      "score": 1.0,
+      "coverage": 1.0,
+      "recovered": false,
+      "guard": {
+        "engine": "futureagi.turing_flash.groundedness",
+        "eval_name": "groundedness",
+        "score": 1.0,
+        "passed": true,
+        "reason": "The output is a verbatim repetition of the provided context. Every claim regarding the storage capacity of 400 MWh and the discharge rate of 100 MW for four hours at Kestrel Point is directly supported by the source text. No external information or unsupported extrapolations were introduced.",
+        "threshold": 0.6,
+        "latency_ms": 1428.4797450000042,
+        "fallback_from": null
+      },
+      "citations": [
+        {
+          "passage_id": "helios-battery-program-factsheet#p1#c3",
+          "doc_id": "helios-battery-program-factsheet",
+          "title": "Helios Grid Authority: Battery Storage Programme Fact Sheet",
+          "page": 1,
+          "paragraph": 3,
+          "quote": "The largest site, Kestrel Point, has a storage capacity of 400 MWh and can discharge at 100 MW for four hours.",
+          "quote_sha256": "adb0b376073c8febb6d115c9da0dfb5f6e921afdd3df7f9e19d51fc371df56c9"
+        }
+      ]
+    },
+    {
+      "claim_id": "c3",
+      "index": 3,
+      "action": "published",
+      "text": "Average round-trip efficiency across the six sites rose to 87.4% in 2026 from 84.9% in 2025.",
+      "status": "supported",
+      "codes": [],
+      "findings": [],
+      "score": 0.9,
+      "coverage": 0.8,
+      "recovered": false,
+      "guard": {
+        "engine": "futureagi.turing_flash.groundedness",
+        "eval_name": "groundedness",
+        "score": 1.0,
+        "passed": true,
+        "reason": "The output accurately reflects the information provided in the context. The context states the efficiency was 87.4% in 2026 and 84.9% in 2025, which directly supports the output's claim that the efficiency rose to 87.4% from 84.9%. No external information or unsupported extrapolations were included.",
+        "threshold": 0.6,
+        "latency_ms": 1337.059199999885,
+        "fallback_from": null
+      },
+      "citations": [
+        {
+          "passage_id": "helios-battery-program-factsheet#p2#c2",
+          "doc_id": "helios-battery-program-factsheet",
+          "title": "Helios Grid Authority: Battery Storage Programme Fact Sheet",
+          "page": 2,
+          "paragraph": 2,
+          "quote": "Average round-trip efficiency across the six sites was 87.4% in 2026, up from 84.9% in 2025.",
+          "quote_sha256": "b36a275a440a63ddc932fee05f3afb30af9834ccc805d8bde3f0af2c304dbcc6"
+        }
+      ]
+    },
+    {
+      "claim_id": "c5",
+      "index": 5,
+      "action": "published",
+      "text": "The programme has cost $615 million to date, funded through a 15-year tariff levy.",
+      "status": "supported",
+      "codes": [],
+      "findings": [],
+      "score": 1.0,
+      "coverage": 1.0,
+      "recovered": false,
+      "guard": {
+        "engine": "futureagi.turing_flash.groundedness",
+        "eval_name": "groundedness",
+        "score": 1.0,
+        "passed": true,
+        "reason": "The output is perfectly grounded in the provided context. Every detail regarding the $615 million cost and the 15-year tariff levy is directly present in the source text. No external information or unsupported extrapolations were added.",
+        "threshold": 0.6,
+        "latency_ms": 1473.710932000131,
+        "fallback_from": null
+      },
+      "citations": [
+        {
+          "passage_id": "helios-battery-program-factsheet#p2#c1",
+          "doc_id": "helios-battery-program-factsheet",
+          "title": "Helios Grid Authority: Battery Storage Programme Fact Sheet",
+          "page": 2,
+          "paragraph": 1,
+          "quote": "The Programme has cost $615 million to date, funded through a 15-year tariff levy.",
+          "quote_sha256": "5564524353f7d9cc5339bb30fb2d7fc804f82a4e57b81e10a5730759fec5941b"
+        }
+      ]
+    }
+  ],
+  "blocked": [
+    {
+      "claim_id": "c4",
+      "index": 4,
+      "action": "blocked",
+      "text": "The Authority is building a 250 MWh site at Northgate that will open in 2027.",
+      "status": "contradicted",
+      "codes": [
+        "NUMERIC_MISMATCH",
+        "NUMBER_ATTRIBUTION_MISMATCH",
+        "ENTITY_NOT_IN_SOURCE"
+      ],
+      "findings": [
+        {
+          "code": "NUMERIC_MISMATCH",
+          "severity": "contradicted",
+          "message": "number(s) not in the cited evidence: 250 MWh, 2027"
+        },
+        {
+          "code": "NUMBER_ATTRIBUTION_MISMATCH",
+          "severity": "contradicted",
+          "message": "number(s) and adjacent year never appear together in one cited passage: 250 MWh / 2027"
+        },
+        {
+          "code": "ENTITY_NOT_IN_SOURCE",
+          "severity": "unsupported",
+          "message": "named term(s) not in the cited evidence: Northgate"
+        }
+      ],
+      "score": 0.05,
+      "coverage": 0.5,
+      "recovered": false,
+      "guard": {
+        "engine": "futureagi.turing_flash.groundedness",
+        "eval_name": "groundedness",
+        "score": 0.0,
+        "passed": false,
+        "reason": "The output claims the Authority is building a 250 MWh site at Northgate opening in 2027, but this information is entirely absent from the provided context. The context only mentions future plans for sites at Marlowe Flats and Dunmere. To improve, ensure all factual claims are explicitly supported by",
+        "threshold": 0.6,
+        "latency_ms": 1451.3878230000046,
+        "fallback_from": null
+      },
+      "citations": [
+        {
+          "passage_id": "helios-battery-program-factsheet#p2#c3",
+          "doc_id": "helios-battery-program-factsheet",
+          "title": "Helios Grid Authority: Battery Storage Programme Fact Sheet",
+          "page": 2,
+          "paragraph": 3,
+          "quote": "The Authority plans two further sites, at Marlowe Flats and Dunmere, adding 600 MWh by the end of 2028.",
+          "quote_sha256": "756f6225333a704531030a59263bae6d06e5fb9d9e6f2f1aebcab64b0f5b1452"
+        }
+      ]
+    },
+    {
+      "claim_id": "c6",
+      "index": 6,
+      "action": "blocked",
+      "text": "The Authority claims battery storage will provide 20% of electricity by 2030.",
+      "status": "contradicted",
+      "codes": [
+        "NUMERIC_MISMATCH",
+        "NUMBER_ATTRIBUTION_MISMATCH",
+        "LOW_SUPPORT"
+      ],
+      "findings": [
+        {
+          "code": "NUMERIC_MISMATCH",
+          "severity": "contradicted",
+          "message": "number(s) not in the cited evidence: 20%"
+        },
+        {
+          "code": "NUMBER_ATTRIBUTION_MISMATCH",
+          "severity": "contradicted",
+          "message": "number(s) and adjacent year never appear together in one cited passage: 20% / 2030"
+        },
+        {
+          "code": "LOW_SUPPORT",
+          "severity": "unsupported",
+          "message": "only 2/6 content terms are grounded in the evidence (threshold 0.50)"
+        }
+      ],
+      "score": 0.05,
+      "coverage": 0.3333,
+      "recovered": false,
+      "guard": {
+        "engine": "futureagi.turing_flash.groundedness",
+        "eval_name": "groundedness",
+        "score": 0.0,
+        "passed": false,
+        "reason": "The output claims that battery storage will provide 20% of electricity by 2030, which is not supported by the provided context. The context only states that the Authority's modelling assumes battery capacity will reach 2,000 MWh by 2030, with no mention of electricity percentage contributions. To im",
+        "threshold": 0.6,
+        "latency_ms": 1579.2258960000254,
+        "fallback_from": null
+      },
+      "citations": [
+        {
+          "passage_id": "helios-battery-program-factsheet#p3#c2",
+          "doc_id": "helios-battery-program-factsheet",
+          "title": "Helios Grid Authority: Battery Storage Programme Fact Sheet",
+          "page": 3,
+          "paragraph": 2,
+          "quote": "The Authority's modelling assumes battery capacity will reach 2,000 MWh by 2030.",
+          "quote_sha256": "926fc63e7a9045c1eff72722d8cb9ad9505adfcb003202fefcce861aad9f4874"
+        }
+      ]
+    }
+  ],
+  "ledger": [
+    {
+      "seq": 1,
+      "claim_id": "c1",
+      "action": "published",
+      "verdict": "supported",
+      "text_sha256": "8e95a1f47b9df1cfe859f7a44e681f2065031d026c926fd6d34ddfeca20196d1",
+      "quote_sha256": "4eddd7eadd7c60c585dda44dc971dfd9d97b3dea60a0c63657f0166a914a00cf",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "entry_hash": "d01c580ec5f5bc99a5aeda5ab2f9fdc49ea25934e666c92089396e80455e7b6b"
+    },
+    {
+      "seq": 2,
+      "claim_id": "c2",
+      "action": "published",
+      "verdict": "supported",
+      "text_sha256": "adb0b376073c8febb6d115c9da0dfb5f6e921afdd3df7f9e19d51fc371df56c9",
+      "quote_sha256": "adb0b376073c8febb6d115c9da0dfb5f6e921afdd3df7f9e19d51fc371df56c9",
+      "prev_hash": "d01c580ec5f5bc99a5aeda5ab2f9fdc49ea25934e666c92089396e80455e7b6b",
+      "entry_hash": "7b9b9ec13708737096fb5eaef6386e1cacbef9c784ff20b6af1358a2541db0c8"
+    },
+    {
+      "seq": 3,
+      "claim_id": "c3",
+      "action": "published",
+      "verdict": "supported",
+      "text_sha256": "6db30a2d734f262721249e64d10ed224f75e9ef007231c97047b0c9951c4b301",
+      "quote_sha256": "b36a275a440a63ddc932fee05f3afb30af9834ccc805d8bde3f0af2c304dbcc6",
+      "prev_hash": "7b9b9ec13708737096fb5eaef6386e1cacbef9c784ff20b6af1358a2541db0c8",
+      "entry_hash": "35f281cb6657a20fb2f69099942e71cd16b45aefbcc464d2372e09bcb84c0cd6"
+    },
+    {
+      "seq": 4,
+      "claim_id": "c4",
+      "action": "blocked",
+      "verdict": "contradicted",
+      "text_sha256": "bcd47b2bb565929e296d3d250c11e58cc5f6cc6b94fe09db42f18b99bbcf268b",
+      "quote_sha256": "756f6225333a704531030a59263bae6d06e5fb9d9e6f2f1aebcab64b0f5b1452",
+      "prev_hash": "35f281cb6657a20fb2f69099942e71cd16b45aefbcc464d2372e09bcb84c0cd6",
+      "entry_hash": "65c00ab6cb1d31acee679d719d60b8b07a7c4fd6ca04dcf092d67e1f71a841f6"
+    },
+    {
+      "seq": 5,
+      "claim_id": "c5",
+      "action": "published",
+      "verdict": "supported",
+      "text_sha256": "25b09b31735be99b805a6e826aea7b94538ee01f318c5221d2cf56ee28d4d71f",
+      "quote_sha256": "5564524353f7d9cc5339bb30fb2d7fc804f82a4e57b81e10a5730759fec5941b",
+      "prev_hash": "65c00ab6cb1d31acee679d719d60b8b07a7c4fd6ca04dcf092d67e1f71a841f6",
+      "entry_hash": "b8552c6a1f7e25f6d279152b04ed1662f03bca93a5c0802a8a835b441c736706"
+    },
+    {
+      "seq": 6,
+      "claim_id": "c6",
+      "action": "blocked",
+      "verdict": "contradicted",
+      "text_sha256": "170475c74cdeb1559bfb70eadb9555e15fd0bce7e22e89d85c3ecd4570af26fc",
+      "quote_sha256": "926fc63e7a9045c1eff72722d8cb9ad9505adfcb003202fefcce861aad9f4874",
+      "prev_hash": "b8552c6a1f7e25f6d279152b04ed1662f03bca93a5c0802a8a835b441c736706",
+      "entry_hash": "c58541112ddc69490bb0b9440778f0f670bcacd6d433a1b2adf5bdfe2ed898c4"
+    }
+  ],
+  "head_hash": "c58541112ddc69490bb0b9440778f0f670bcacd6d433a1b2adf5bdfe2ed898c4",
+  "receipt_digest": "sha256:ac520fedc5e67d75f5f3aaff78274d6a10842d659402c5d2da497735340d90ea"
+}
